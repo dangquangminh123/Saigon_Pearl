@@ -2,7 +2,7 @@ import type { Locale } from './i18n';
 import { routeFor } from './i18n';
 import type { Metadata } from 'next';
 
-export const brand = 'Saigon Pearl Purrs';
+export const brand = 'Saigon Purrs';
 
 // This must be a domain the project actually owns when launched publicly.
 export function siteUrl(): string {

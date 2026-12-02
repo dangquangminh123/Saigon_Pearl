@@ -96,7 +96,7 @@ export const newsCopy: Record<Locale, {
     },
     quote:
       'Đôi khi, một bát nước sạch và một sự quan tâm đúng lúc cũng là khởi đầu của một mái ấm.',
-    quoteCaption: 'Tinh thần Saigon Pearl Purrs',
+    quoteCaption: 'Tinh thần Saigon Purrs',
     galleryEyebrow: 'NHỮNG KHOẢNH KHẮC NHỎ',
     galleryTitle: 'Một góc nhìn gần hơn về các bé mèo',
     galleryDescription:
@@ -141,7 +141,7 @@ export const newsCopy: Record<Locale, {
     },
     quote:
       'Sometimes, a bowl of clean water and a little kindness can be the beginning of a safe home.',
-    quoteCaption: 'The spirit of Saigon Pearl Purrs',
+    quoteCaption: 'The spirit of Saigon Purrs',
     galleryEyebrow: 'LITTLE MOMENTS',
     galleryTitle: 'A closer look at the lives of community cats',
     galleryDescription:

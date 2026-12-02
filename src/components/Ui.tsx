@@ -31,19 +31,22 @@ export function SectionIntro({
   title,
   description,
   action,
+  eyebrowPosition = 'above',
   className = '',
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   action?: { href: string; label: string };
+  eyebrowPosition?: 'above' | 'below';
   className?: string;
 }) {
   return (
     <div className={`section-intro ${className}`}>
       <div className="section-intro-text">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        {eyebrow && eyebrowPosition === 'above' && <p className="eyebrow">{eyebrow}</p>}
         <h2 className="section-title">{title}</h2>
+        {eyebrow && eyebrowPosition === 'below' && <p className="section-subtitle">{eyebrow}</p>}
         {description && <p className="section-description">{description}</p>}
       </div>
       {action && (

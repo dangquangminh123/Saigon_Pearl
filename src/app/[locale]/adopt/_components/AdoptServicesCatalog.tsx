@@ -100,7 +100,7 @@ export function AdoptServicesCatalog({ content, locale }: Props) {
 
     const chosenPref = preference || content.subscribe.preferences[0] || '';
     const lines = [
-      `[Saigon Pearl Purrs — ${locale === 'vi' ? 'Đăng ký Nhận nuôi / Foster' : 'Adoption / Foster Inquiry'}]`,
+      `[Saigon Purrs — ${locale === 'vi' ? 'Đăng ký Nhận nuôi / Foster' : 'Adoption / Foster Inquiry'}]`,
       `${locale === 'vi' ? 'Họ và tên' : 'Full Name'}: ${cleanName || (locale === 'vi' ? 'Chưa cung cấp' : 'Not provided')}`,
       `${locale === 'vi' ? 'Liên hệ' : 'Contact'}: ${cleanContact}`,
       `${locale === 'vi' ? 'Nguyện vọng' : 'Preference'}: ${chosenPref}`,
@@ -110,7 +110,7 @@ export function AdoptServicesCatalog({ content, locale }: Props) {
     setCopied(false);
 
     if (configuredEmail) {
-      const subject = encodeURIComponent(`[Saigon Pearl Purrs] ${chosenPref}`);
+      const subject = encodeURIComponent(`[Saigon Purrs] ${chosenPref}`);
       window.location.href = `mailto:${configuredEmail}?subject=${subject}&body=${encodeURIComponent(body)}`;
     }
   };

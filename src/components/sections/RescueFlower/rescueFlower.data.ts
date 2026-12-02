@@ -88,7 +88,7 @@ export const rescueFlowerCopy: Record<Locale, {
     centerSubtitle: 'Every Paw Deserves a Home.',
     stepLabel: 'BƯỚC',
     actionLabel: 'Tìm hiểu thêm về',
-    ariaLabel: 'Tám hướng chung tay cùng cộng đồng cứu hộ mèo Saigon Pearl Purrs',
+    ariaLabel: 'Tám hướng chung tay cùng cộng đồng cứu hộ mèo Saigon Purrs',
   },
   en: {
     eyebrow: 'TOGETHER FOR EVERY LITTLE PAW',
@@ -98,7 +98,7 @@ export const rescueFlowerCopy: Record<Locale, {
     centerSubtitle: 'Every Paw Deserves a Home.',
     stepLabel: 'STEP',
     actionLabel: 'Learn more about',
-    ariaLabel: 'Eight ways to help community cats through Saigon Pearl Purrs',
+    ariaLabel: 'Eight ways to help community cats through Saigon Purrs',
   },
 };
 

@@ -10,7 +10,7 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { siteUrl } from '@/lib/site';
-import { beVietnamPro } from '@/lib/fonts';
+import { beVietnamPro, fraunces, patrickHand } from '@/lib/fonts';
 
 export const dynamicParams = false;
 export const viewport: Viewport = { themeColor: '#F7F4EE', width: 'device-width', initialScale: 1 };
@@ -32,7 +32,7 @@ export default async function LocaleLayout({ children, params }: {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Saigon Pearl Purrs',
+    name: 'Saigon Purrs',
     url: `${siteUrl()}/${locale}`,
     description: t.meta.home[1],
     slogan: 'Every Paw Deserves a Home.',
@@ -40,7 +40,7 @@ export default async function LocaleLayout({ children, params }: {
     availableLanguage: ['Vietnamese', 'English'],
   };
   return (
-    <html lang={locale} className={beVietnamPro.variable}>
+    <html lang={locale} className={`${beVietnamPro.variable} ${fraunces.variable} ${patrickHand.variable}`}>
       <body>
         <MotionProvider nonce={nonce}>
           <a href="#main" className="skip-link">{locale === 'vi' ? 'Chuyển đến nội dung chính' : 'Skip to main content'}</a>

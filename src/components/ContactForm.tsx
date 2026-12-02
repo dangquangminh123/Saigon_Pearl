@@ -27,7 +27,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
     const email = String(formData.get('email') || '');
     const message = String(formData.get('message') || '');
     const topicLabel = t.contact.topics.find((item) => item.value === topic)?.label || topic;
-    const subject = `Saigon Pearl Purrs — ${topicLabel}`;
+    const subject = `Saigon Purrs — ${topicLabel}`;
     const body = [
       `${t.contact.formName}: ${name}`,
       `${t.contact.formEmail}: ${email}`,

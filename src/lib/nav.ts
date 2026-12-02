@@ -1,13 +1,13 @@
 export const navigation = [
   { key: 'home', path: '' },
   { key: 'story', path: '/about' },
-  { key: 'cats', path: '/cats' },
-  { key: 'rescue', path: '/rescue' },
   { key: 'adopt', path: '/adopt' },
+  { key: 'rescue', path: '/rescue' },
   { key: 'join', path: '/get-involved' },
-  { key: 'support', path: '/support' },
   { key: 'news', path: '/news' },
   { key: 'contact', path: '/contact' },
+  { key: 'cats', path: '/cats' },
+  { key: 'support', path: '/support' },
 ] as const;
 
 export const staticPaths = [

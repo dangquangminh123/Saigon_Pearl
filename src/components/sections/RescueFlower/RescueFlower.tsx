@@ -41,13 +41,13 @@ export function RescueFlower({ locale }: { locale: Locale }) {
           {/* The stage holds the original radial geometry at desktop widths.
               Under 992px CSS changes the layout to a readable 2/1-column petal grid. */}
           <div className={styles.stage}>
-            <div className={styles.center} aria-label="Saigon Pearl Purrs">
+            <div className={styles.center} aria-label="Saigon Purrs">
               <span className={styles.centerShadow} aria-hidden="true" />
               <span className={styles.centerFill} aria-hidden="true" />
               <span className={styles.centerRing} aria-hidden="true" />
               <span className={styles.centerContent}>
                 <PawPrint className={styles.centerPaw} size={25} strokeWidth={1.8} aria-hidden="true" />
-                <strong className={styles.centerName}>Saigon Pearl <span>Purrs</span></strong>
+                <strong className={styles.centerName}>Saigon <span>Purrs</span></strong>
                 <span className={styles.centerShort}>{copy.centerLine}</span>
                 <span className={styles.centerTagline}>{copy.centerSubtitle}</span>
               </span>

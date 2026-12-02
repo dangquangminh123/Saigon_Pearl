@@ -60,16 +60,16 @@ export const rescueHeartCopy: Record<Locale, {
 }> = {
   vi: {
     heading: 'Cộng đồng Saigon Pearl cùng cứu hộ, chăm sóc và tìm mái ấm cho mèo',
-    diagramLabel: 'Bốn nguyên tắc cộng đồng Saigon Pearl Purrs cùng thực hiện để hỗ trợ mèo cần giúp đỡ',
+    diagramLabel: 'Bốn nguyên tắc cộng đồng Saigon Purrs cùng thực hiện để hỗ trợ mèo cần giúp đỡ',
     center: 'Vì mỗi bé mèo',
-    centerSmall: 'Saigon Pearl Purrs',
+    centerSmall: 'Saigon Purrs',
     mobileMore: 'Tìm hiểu bốn cách cùng chung tay',
   },
   en: {
-    heading: 'How Saigon Pearl Purrs supports community cats through rescue, care and adoption',
+    heading: 'How Saigon Purrs supports community cats through rescue, care and adoption',
     diagramLabel: 'Four community principles for helping cats in need at Saigon Pearl',
     center: 'Every paw matters',
-    centerSmall: 'Saigon Pearl Purrs',
+    centerSmall: 'Saigon Purrs',
     mobileMore: 'Four ways we can help together',
   },
 };

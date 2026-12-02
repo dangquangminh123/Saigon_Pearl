@@ -181,7 +181,7 @@ export function VerifiedDonationQR({ locale }: { locale: Locale }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={data.qrDataUrl}
-              alt={isVi ? 'Mã QR đóng góp của dự án Saigon Pearl Purrs' : 'Project donation QR code'}
+              alt={isVi ? 'Mã QR đóng góp của dự án Saigon Purrs' : 'Project donation QR code'}
               width={240}
               height={240}
               style={{ display: 'block', borderRadius: 10, maxWidth: '100%', height: 'auto' }}

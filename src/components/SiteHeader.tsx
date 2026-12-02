@@ -27,7 +27,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   // Close mobile navigation on viewport resize above mobile breakpoint
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 1040) {
+      if (window.innerWidth > 1080) {
         setMenuOpen(false);
       }
     };
@@ -52,8 +52,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     };
   }, [menuOpen]);
 
-  // Menu items filter (excluding support from regular text links because it is the CTA button)
-  const menuNav = navigation.filter((item) => item.key !== 'support');
+  // Menu items filter (matching editorial header bar; /cats & /support stay in hero/CTA & mobile drawer)
+  const menuNav = navigation.filter((item) => item.key !== 'support' && item.key !== 'cats');
 
   return (
     <>

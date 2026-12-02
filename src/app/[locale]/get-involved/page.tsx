@@ -271,8 +271,8 @@ export default async function JoinPage({ params }: Props) {
             </h2>
             <p className={styles.sectionSubtitle}>
               {isVi
-                ? 'Hành trình từ người ngoài thành người đồng hành thật sự của cộng đồng Saigon Pearl Purrs.'
-                : 'The journey from curious observer to a genuine Saigon Pearl Purrs community partner.'}
+                ? 'Hành trình từ người ngoài thành người đồng hành thật sự của cộng đồng Saigon Purrs.'
+                : 'The journey from curious observer to a genuine Saigon Purrs community partner.'}
             </p>
           </div>
 

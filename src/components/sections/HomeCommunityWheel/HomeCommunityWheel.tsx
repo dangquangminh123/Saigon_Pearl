@@ -110,7 +110,7 @@ export function HomeCommunityWheel({ locale }: { locale: Locale }) {
               <span className={styles.centerMask} aria-hidden="true" />
               <div className={styles.centerCopy}>
                 <PawPrint size={25} strokeWidth={2} className={styles.centerPaw} aria-hidden="true" />
-                <strong>Saigon Pearl <span>Purrs</span></strong>
+                <strong>Saigon <span>Purrs</span></strong>
                 <small>{copy.centerTagline}</small>
               </div>
             </div>

@@ -384,7 +384,7 @@ export const adoptServicesVi: AdoptContent = {
 
 export const adoptServicesEn: AdoptContent = {
   meta: {
-    title: 'Cat Adoption & Foster Services | Saigon Pearl Purrs',
+    title: 'Cat Adoption & Foster Services | Saigon Purrs',
     description: 'Saigon Pearl stray cat adoption process: non-profit, transparent, vet-checked, and lifelong community support for adopters.',
   },
   hero: {
