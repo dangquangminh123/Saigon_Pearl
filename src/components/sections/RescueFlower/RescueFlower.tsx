@@ -53,6 +53,65 @@ export function RescueFlower({ locale }: { locale: Locale }) {
               </span>
             </div>
 
+            <div className={styles.petalShells} aria-hidden="true">
+              {rescueFlowerSteps.map((item, index) => {
+                const shellVars = {
+                  '--petal-angle': `${index * 45}deg`,
+                  '--petal-delay': `${index * 72}ms`,
+                } as CSSProperties;
+
+                if (index === 0) {
+                  return (
+                    <div
+                      className={styles.shellOrbit}
+                      data-petal={item.number}
+                      data-half="right"
+                      style={shellVars}
+                      key={`${item.id}-right`}
+                    >
+                      <div className={styles.petalShell}>
+                        <span className={styles.petalStroke} />
+                        <span className={styles.petalFill} />
+                        <span className={styles.petalSheen} />
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div
+                    className={styles.shellOrbit}
+                    data-petal={item.number}
+                    style={shellVars}
+                    key={item.id}
+                  >
+                    <div className={styles.petalShell}>
+                      <span className={styles.petalStroke} />
+                      <span className={styles.petalFill} />
+                      <span className={styles.petalSheen} />
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* Cyclic pinwheel closure: Step 01's pre-cut concave left edge sits cleanly above Step 08's convex right side. */}
+              <div
+                className={styles.shellOrbit}
+                data-petal={rescueFlowerSteps[0].number}
+                data-half="left"
+                style={{
+                  '--petal-angle': '0deg',
+                  '--petal-delay': '0ms',
+                } as CSSProperties}
+              >
+                <div className={styles.petalShell}>
+                  <span className={styles.petalStroke} />
+                  <span className={styles.petalFill} />
+                  <span className={styles.petalSheen} />
+                </div>
+              </div>
+            </div>
+
             <div className={styles.petals}>
               {rescueFlowerSteps.map((item, index) => {
                 const Icon = ICONS[item.icon];

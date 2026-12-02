@@ -22,12 +22,12 @@
   --petal-w: 330px;
   --petal-h: 396px;
   --petal-r: 272px;
-  --text-r: 300px;
-  --icon-r: 198px;
+  --text-r: 310px;
+  --icon-r: 192px;
   --badge-r: 486px;
   --badge-w: 104px;
   --center-w: 276px;
-  --copy-w: 170px;
+  --copy-w: 162px;
   --copy-title: 15px;
   --copy-desc: 11.5px;
   --icon-size: 30px;
@@ -65,7 +65,19 @@
   margin-inline: auto;
   isolation: isolate;
 }
-.petals { position: absolute; inset: 0; z-index: 1; }
+.petalShells {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.petals {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.shellOrbit,
 .petalOrbit {
   --petal-fill: linear-gradient(160deg, #DCE5D7 2%, #C1D2BA 98%);
   --petal-stroke: linear-gradient(150deg, rgba(255,253,249,.92), rgba(155,120,98,.5));
@@ -80,14 +92,35 @@
 }
 
 /* Intentional light-to-earth/sage alternation; colors stay fixed across breakpoints. */
-.petalOrbit[data-petal='01'] { --petal-fill: linear-gradient(150deg, #DCE5D7, #BFCFB7); --leaf-fill: linear-gradient(135deg, #91A78A, #71866C); z-index: 1; }
-.petalOrbit[data-petal='02'] { --petal-fill: linear-gradient(150deg, #CEDDC7, #B0C3A9); --leaf-fill: linear-gradient(135deg, #A88D75, #816A57); z-index: 2; }
-.petalOrbit[data-petal='03'] { --petal-fill: linear-gradient(160deg, #4E6651, #344D3C); --leaf-fill: linear-gradient(135deg, #A1B396, #728A70); --petal-text: #FFFDF9; --petal-desc: #F0F2EC; z-index: 3; }
-.petalOrbit[data-petal='04'] { --petal-fill: linear-gradient(145deg, #688A70, #486A54); --leaf-fill: linear-gradient(135deg, #A78F7D, #786351); --petal-text: #FFFDF9; --petal-desc: #F0F2EC; z-index: 4; }
-.petalOrbit[data-petal='05'] { --petal-fill: linear-gradient(150deg, #9BB599, #729B7C); --leaf-fill: linear-gradient(135deg, #C0AA94, #927562); z-index: 5; }
-.petalOrbit[data-petal='06'] { --petal-fill: linear-gradient(160deg, #CAD9C5, #AFC4A7); --leaf-fill: linear-gradient(135deg, #859C7F, #667E62); z-index: 6; }
-.petalOrbit[data-petal='07'] { --petal-fill: linear-gradient(160deg, #DCE5D7, #BCCFB7); --leaf-fill: linear-gradient(135deg, #B49B82, #8C725E); z-index: 7; }
-.petalOrbit[data-petal='08'] { --petal-fill: linear-gradient(155deg, #BFC9AD, #8BA37F); --leaf-fill: linear-gradient(135deg, #91A78A, #6D8466); z-index: 8; }
+.petalOrbit[data-petal='01'], .shellOrbit[data-petal='01'] { --petal-fill: linear-gradient(150deg, #DCE5D7, #BFCFB7); --leaf-fill: linear-gradient(135deg, #91A78A, #71866C); }
+.petalOrbit[data-petal='02'], .shellOrbit[data-petal='02'] { --petal-fill: linear-gradient(150deg, #CEDDC7, #B0C3A9); --leaf-fill: linear-gradient(135deg, #A88D75, #816A57); }
+.petalOrbit[data-petal='03'], .shellOrbit[data-petal='03'] { --petal-fill: linear-gradient(160deg, #4E6651, #344D3C); --leaf-fill: linear-gradient(135deg, #A1B396, #728A70); --petal-text: #FFFDF9; --petal-desc: #F0F2EC; }
+.petalOrbit[data-petal='04'], .shellOrbit[data-petal='04'] { --petal-fill: linear-gradient(145deg, #688A70, #486A54); --leaf-fill: linear-gradient(135deg, #A78F7D, #786351); --petal-text: #FFFDF9; --petal-desc: #F0F2EC; }
+.petalOrbit[data-petal='05'], .shellOrbit[data-petal='05'] { --petal-fill: linear-gradient(150deg, #9BB599, #729B7C); --leaf-fill: linear-gradient(135deg, #C0AA94, #927562); }
+.petalOrbit[data-petal='06'], .shellOrbit[data-petal='06'] { --petal-fill: linear-gradient(160deg, #CAD9C5, #AFC4A7); --leaf-fill: linear-gradient(135deg, #859C7F, #667E62); }
+.petalOrbit[data-petal='07'], .shellOrbit[data-petal='07'] { --petal-fill: linear-gradient(160deg, #DCE5D7, #BCCFB7); --leaf-fill: linear-gradient(135deg, #B49B82, #8C725E); }
+.petalOrbit[data-petal='08'], .shellOrbit[data-petal='08'] { --petal-fill: linear-gradient(155deg, #BFC9AD, #8BA37F); --leaf-fill: linear-gradient(135deg, #91A78A, #6D8466); }
+
+/* True cyclic 8-petal pinwheel order: 01(right) < 02 < ... < 08 < 01(left). */
+.shellOrbit[data-petal='01'][data-half='right'] {
+  z-index: 1;
+  clip-path: inset(0 0 50% calc(50% + var(--petal-w) * 0.14));
+}
+.shellOrbit[data-petal='02'] { z-index: 2; }
+.shellOrbit[data-petal='03'] { z-index: 3; }
+.shellOrbit[data-petal='04'] { z-index: 4; }
+.shellOrbit[data-petal='05'] { z-index: 5; }
+.shellOrbit[data-petal='06'] { z-index: 6; }
+.shellOrbit[data-petal='07'] { z-index: 7; }
+.shellOrbit[data-petal='08'] { z-index: 8; }
+.shellOrbit[data-petal='01'][data-half='left'] {
+  z-index: 9;
+  clip-path: inset(0 calc(50% - var(--petal-w) * 0.14 - 1px) 50% 0);
+}
+
+@media (min-width: 992px) {
+  .petalOrbit > .petalShell { display: none; }
+}
 
 .petalShell {
   position: absolute;
@@ -231,6 +264,30 @@
 .centerTagline { font-size: 9.5px; line-height: 1.3; font-weight: 700; color: var(--sp-earth); margin-top: 4px; }
 
 /* Hover transforms ONLY masked shape layers, never an unmasked rectangle. */
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+  .stage:has(.petalOrbit[data-petal='01'] .textLink:hover, .petalOrbit[data-petal='01']:focus-within) .shellOrbit[data-petal='01'] .petalShell,
+  .stage:has(.petalOrbit[data-petal='02'] .textLink:hover, .petalOrbit[data-petal='02']:focus-within) .shellOrbit[data-petal='02'] .petalShell,
+  .stage:has(.petalOrbit[data-petal='03'] .textLink:hover, .petalOrbit[data-petal='03']:focus-within) .shellOrbit[data-petal='03'] .petalShell,
+  .stage:has(.petalOrbit[data-petal='04'] .textLink:hover, .petalOrbit[data-petal='04']:focus-within) .shellOrbit[data-petal='04'] .petalShell,
+  .stage:has(.petalOrbit[data-petal='05'] .textLink:hover, .petalOrbit[data-petal='05']:focus-within) .shellOrbit[data-petal='05'] .petalShell,
+  .stage:has(.petalOrbit[data-petal='06'] .textLink:hover, .petalOrbit[data-petal='06']:focus-within) .shellOrbit[data-petal='06'] .petalShell,
+  .stage:has(.petalOrbit[data-petal='07'] .textLink:hover, .petalOrbit[data-petal='07']:focus-within) .shellOrbit[data-petal='07'] .petalShell,
+  .stage:has(.petalOrbit[data-petal='08'] .textLink:hover, .petalOrbit[data-petal='08']:focus-within) .shellOrbit[data-petal='08'] .petalShell {
+    transform: translate(-50%, -50%) scale(var(--petal-hover));
+    filter: drop-shadow(12px 18px 17px rgba(69,61,53,.24));
+  }
+  .stage:has(.petalOrbit[data-petal='01'] .textLink:hover, .petalOrbit[data-petal='01']:focus-within) .shellOrbit[data-petal='01'] .petalSheen,
+  .stage:has(.petalOrbit[data-petal='02'] .textLink:hover, .petalOrbit[data-petal='02']:focus-within) .shellOrbit[data-petal='02'] .petalSheen,
+  .stage:has(.petalOrbit[data-petal='03'] .textLink:hover, .petalOrbit[data-petal='03']:focus-within) .shellOrbit[data-petal='03'] .petalSheen,
+  .stage:has(.petalOrbit[data-petal='04'] .textLink:hover, .petalOrbit[data-petal='04']:focus-within) .shellOrbit[data-petal='04'] .petalSheen,
+  .stage:has(.petalOrbit[data-petal='05'] .textLink:hover, .petalOrbit[data-petal='05']:focus-within) .shellOrbit[data-petal='05'] .petalSheen,
+  .stage:has(.petalOrbit[data-petal='06'] .textLink:hover, .petalOrbit[data-petal='06']:focus-within) .shellOrbit[data-petal='06'] .petalSheen,
+  .stage:has(.petalOrbit[data-petal='07'] .textLink:hover, .petalOrbit[data-petal='07']:focus-within) .shellOrbit[data-petal='07'] .petalSheen,
+  .stage:has(.petalOrbit[data-petal='08'] .textLink:hover, .petalOrbit[data-petal='08']:focus-within) .shellOrbit[data-petal='08'] .petalSheen {
+    opacity: 1;
+    animation: flowerShine 900ms ease-out both;
+  }
+}
 @media (hover: hover) and (pointer: fine) {
   .petalOrbit:has(.textLink:hover) .petalShell,
   .petalOrbit:focus-within .petalShell {
@@ -256,8 +313,8 @@
   .section {
     --stage-w: 1040px; --stage-h: 960px;
     --petal-w: 300px; --petal-h: 360px;
-    --petal-r: 248px; --text-r: 284px; --icon-r: 186px; --badge-r: 432px;
-    --badge-w: 96px; --center-w: 252px; --copy-w: 154px;
+    --petal-r: 248px; --text-r: 286px; --icon-r: 178px; --badge-r: 432px;
+    --badge-w: 96px; --center-w: 252px; --copy-w: 148px;
     --copy-title: 14px; --copy-desc: 10.8px; --icon-size: 28px;
   }
 }
@@ -266,8 +323,8 @@
   .section {
     --stage-w: 940px; --stage-h: 860px;
     --petal-w: 268px; --petal-h: 320px;
-    --petal-r: 220px; --text-r: 252px; --icon-r: 166px; --badge-r: 386px;
-    --badge-w: 86px; --center-w: 228px; --copy-w: 136px;
+    --petal-r: 220px; --text-r: 254px; --icon-r: 158px; --badge-r: 386px;
+    --badge-w: 86px; --center-w: 228px; --copy-w: 132px;
     --copy-title: 12.5px; --copy-desc: 9.8px; --icon-size: 25px;
     padding: 66px 13px 62px;
   }
@@ -282,9 +339,10 @@
     --center-w: 240px; --copy-w: 194px; --copy-title: 16px;
     --copy-desc: 12.8px; --icon-size: 29px; --petal-hover: 1.007;
     padding: 62px 18px 70px; }
+  .petalShells { display: none; }
   .stage { width: min(100%, 770px); height: auto; display: flex; flex-direction: column; align-items: center; }
   .center { position: relative; top: auto; left: auto; transform: none; margin: 15px auto 26px; flex: 0 0 auto; }
-  .petals { position: relative; inset: auto; width: 100%; display: grid;
+  .petals { position: relative; inset: auto; width: 100%; pointer-events: auto; display: grid;
     grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 15px; row-gap: 25px; }
   .petalOrbit { position: relative; inset: auto; transform: none; width: 100%; height: 346px; }
   .petalShell { top: 53%; left: 50%; transform: translate(-50%,-50%); }
