@@ -81,12 +81,12 @@ export default async function HomePage({ params }: Props) {
       <section className="hero">
         <div className="hero-photo">
           <Image
-            src="/images/hero-clean.webp"
-            alt={locale === 'vi' ? 'Ảnh minh họa một bé mèo mướp đang nằm nghỉ ngoài trời' : 'Illustrative photo of a relaxed tabby cat outdoors'}
+            src="/images/hero-banner.jpg"
+            alt={locale === 'vi' ? 'Ảnh minh họa một bé mèo mướp đang nằm nghỉ trên thành gỗ ngoài trời' : 'Illustrative photo of a relaxed tabby cat resting on a wooden rail outdoors'}
             fill
             priority
-            sizes="(max-width: 768px) 100vw, 68vw"
-            className="cover-image"
+            sizes="100vw"
+            className="cover-image hero-banner-img"
           />
         </div>
 
@@ -123,9 +123,11 @@ export default async function HomePage({ params }: Props) {
               </div>
             </EditorialReveal>
           </div>
+        </div>
 
-          {/* Handwritten Callout Script on Hero Right (matching mockup) */}
-          <FloatingBadge className="hero-script-note">
+        {/* Handwritten Callout Script anchored in the far-right dark foliage zone (matching mockup) */}
+        <FloatingBadge className="hero-script-note">
+          <div className="hero-script-inner">
             {locale === 'vi' ? (
               <p className="hero-script-lines">
                 <span>Cùng nhau</span>
@@ -145,8 +147,8 @@ export default async function HomePage({ params }: Props) {
               </p>
             )}
             <Heart size={28} fill="currentColor" className="hero-script-heart" aria-hidden="true" />
-          </FloatingBadge>
-        </div>
+          </div>
+        </FloatingBadge>
       </section>
 
       {/* 2. Four Pillars */}
@@ -163,7 +165,7 @@ export default async function HomePage({ params }: Props) {
                   aria-label={`${item.title}: ${item.description}`}
                 >
                   <div className="pillar-illustration" aria-hidden="true">
-                    <Icon className="pillar-svg" width={54} height={54} />
+                    <Icon className="pillar-svg" width={62} height={62} />
                   </div>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>

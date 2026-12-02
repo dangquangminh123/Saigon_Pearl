@@ -544,21 +544,19 @@ img { display: block; }
 }
 
 /* ==========================================================================
-   Hero Section
+   Hero Section (Seamless 100% Full-Bleed Widescreen Banner)
    ========================================================================== */
 .hero {
-  min-height: 510px;
+  min-height: clamp(500px, 37vw, 660px);
   position: relative;
   overflow: hidden;
-  background: linear-gradient(96deg, #F0F4EE 0%, #F5F6EF 42%, #314E34 82%, #1D3823 100%);
+  background: #F4F5EF;
 }
 .hero-photo {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  left: auto;
-  width: min(58vw, 760px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
 }
 .hero-photo::before {
@@ -566,46 +564,42 @@ img { display: block; }
   position: absolute;
   inset: 0;
   z-index: 1;
-  background:
-    linear-gradient(90deg, #F4F6EF 0%, rgba(244, 246, 239, 0.92) 15%, rgba(245, 246, 239, 0.36) 35%, rgba(245, 246, 239, 0) 56%);
-}
-.hero-photo::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(264deg, rgba(16, 42, 24, 0.76) 0%, rgba(20, 48, 28, 0.4) 28%, rgba(20, 48, 28, 0) 56%);
+    radial-gradient(ellipse 52% 88% at 22% 46%, rgba(247, 248, 244, 0.88) 0%, rgba(247, 248, 244, 0.52) 62%, rgba(247, 248, 244, 0) 100%),
+    linear-gradient(270deg, rgba(12, 34, 18, 0.48) 0%, rgba(16, 40, 22, 0.22) 16%, rgba(16, 40, 22, 0) 32%);
 }
-.hero-photo img {
-  object-position: 52% 88%;
+.hero-photo::after {
+  display: none;
+}
+.hero-photo img.hero-banner-img {
+  object-fit: cover;
+  object-position: center 58%;
 }
 .hero-inner {
   position: relative;
   z-index: 2;
-  min-height: 515px;
+  min-height: clamp(500px, 37vw, 660px);
   display: flex;
   align-items: center;
-  justify-content: space-between;
 }
 .hero-copy {
   max-width: 575px;
-  padding: 64px 0 70px;
+  padding: 58px 0 74px;
 }
 .hero-eyebrow {
-  color: #274838;
-  font-size: 11px;
+  color: #1F4231;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   margin-bottom: 14px;
 }
 .display-heading {
   font-family: var(--font-display), var(--font-be-vietnam), sans-serif;
-  font-size: clamp(38px, 4.4vw, 56px);
+  font-size: clamp(40px, 4.3vw, 58px);
   line-height: 1.08;
   font-weight: 700;
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   color: var(--forest);
   max-width: 650px;
 }
@@ -625,11 +619,12 @@ img { display: block; }
   transform: rotate(10deg) translateY(-1px);
 }
 .hero-description {
-  line-height: 1.72;
-  font-size: 15px;
-  color: #36302B;
+  line-height: 1.68;
+  font-size: 15.5px;
+  font-weight: 450;
+  color: #2B2520;
   margin: 0 0 26px;
-  max-width: 470px;
+  max-width: 475px;
 }
 .hero-buttons {
   display: flex;
@@ -637,34 +632,37 @@ img { display: block; }
   gap: 14px;
 }
 
-/* Handwritten script note floating on Hero Right (matching mockup) */
+/* Handwritten script note anchored in the far-right dark foliage zone */
 .hero-script-note {
   position: absolute;
-  right: 1.5%;
-  top: 15%;
+  right: clamp(30px, 4.2vw, 96px);
+  top: 20%;
   z-index: 3;
   pointer-events: none;
-  transform: rotate(-7deg);
+}
+.hero-script-inner {
+  position: relative;
+  transform: rotate(-8deg);
 }
 .hero-script-lines {
   margin: 0;
   font-family: var(--font-hand), cursive, sans-serif;
-  font-size: clamp(21px, 2.05vw, 27px);
+  font-size: clamp(22px, 1.95vw, 30px);
   line-height: 1.18;
   color: #FFFDF8;
   text-align: center;
-  text-shadow: 0 2px 12px rgba(14, 32, 18, 0.55);
+  text-shadow: 0 2px 14px rgba(10, 26, 14, 0.65);
 }
 .hero-script-lines span {
   display: block;
 }
 .hero-script-heart {
   position: absolute;
-  right: -28px;
+  right: -30px;
   bottom: 24px;
   color: #FAECD8;
   transform: rotate(16deg);
-  filter: drop-shadow(0 2px 8px rgba(14, 32, 18, 0.36));
+  filter: drop-shadow(0 2px 8px rgba(10, 26, 14, 0.45));
 }
 
 /* ==========================================================================
@@ -672,7 +670,7 @@ img { display: block; }
    ========================================================================== */
 .pillars-section {
   background: #FAF6F0;
-  padding: 46px 0 52px;
+  padding: 44px 0 50px;
   border-bottom: 1px solid rgba(229, 222, 213, 0.45);
 }
 .pillars-grid {
@@ -686,17 +684,17 @@ img { display: block; }
   content: '';
   position: absolute;
   left: 0;
-  top: 14px;
-  bottom: 14px;
+  top: 12px;
+  bottom: 12px;
   width: 1px;
-  background: #E5DDD2;
+  background: #E2D9CE;
 }
 .pillar {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 6px 20px;
+  padding: 4px 20px;
   position: relative;
   cursor: pointer;
   text-decoration: none;
@@ -705,14 +703,14 @@ img { display: block; }
 
 /* Soft Blush Organic Circle Icon Container */
 .pillar-illustration {
-  width: 84px;
-  height: 84px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 46% 44%, #FADDD0 0%, #F9E7DF 68%, rgba(249, 231, 223, 0.35) 100%);
+  background: radial-gradient(circle at 46% 44%, #FADBD0 0%, #F9E6DE 68%, rgba(249, 230, 222, 0.35) 100%);
   color: var(--brand-red);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   transition: all 0.32s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
 }
@@ -738,17 +736,17 @@ img { display: block; }
 
 .pillar h3 {
   margin: 0 0 7px;
-  font-size: 20px;
+  font-size: 22.5px;
   font-weight: 700;
   font-family: var(--font-display), var(--font-be-vietnam), sans-serif;
   color: var(--forest);
 }
 .pillar p {
-  max-width: 225px;
+  max-width: 245px;
   margin: 0;
-  color: #4D453E;
+  color: #3D3630;
   line-height: 1.55;
-  font-size: 12.8px;
+  font-size: 13.8px;
 }
 
 /* ==========================================================================
@@ -2112,9 +2110,12 @@ img { display: block; }
   .hero-photo {
     position: relative;
     inset: auto;
-    height: 260px;
+    height: 270px;
     width: 100%;
     order: 1;
+  }
+  .hero-photo img.hero-banner-img {
+    object-position: 66% 60%;
   }
   .hero-photo::before,
   .hero-photo::after {
