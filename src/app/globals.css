@@ -547,14 +547,18 @@ img { display: block; }
    Hero Section
    ========================================================================== */
 .hero {
-  min-height: 515px;
+  min-height: 510px;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(96deg, #F1F4EE 0%, #F5F6EF 36%, #D7E3D2 100%);
+  background: linear-gradient(96deg, #F0F4EE 0%, #F5F6EF 42%, #314E34 82%, #1D3823 100%);
 }
 .hero-photo {
   position: absolute;
-  inset: 0 0 0 36%;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: auto;
+  width: min(58vw, 760px);
   overflow: hidden;
 }
 .hero-photo::before {
@@ -563,7 +567,7 @@ img { display: block; }
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, #F3F5EF 0%, rgba(243, 245, 239, 0.92) 13%, rgba(245, 246, 239, 0.46) 30%, rgba(245, 246, 239, 0) 50%);
+    linear-gradient(90deg, #F4F6EF 0%, rgba(244, 246, 239, 0.92) 15%, rgba(245, 246, 239, 0.36) 35%, rgba(245, 246, 239, 0) 56%);
 }
 .hero-photo::after {
   content: '';
@@ -571,10 +575,11 @@ img { display: block; }
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(ellipse at 86% 42%, rgba(16, 38, 22, 0.44) 0%, rgba(16, 38, 22, 0.16) 44%, transparent 72%);
+  background:
+    linear-gradient(264deg, rgba(16, 42, 24, 0.76) 0%, rgba(20, 48, 28, 0.4) 28%, rgba(20, 48, 28, 0) 56%);
 }
 .hero-photo img {
-  object-position: 52% 45%;
+  object-position: 52% 88%;
 }
 .hero-inner {
   position: relative;
@@ -705,12 +710,11 @@ img { display: block; }
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #F8E6DE;
+  background: radial-gradient(circle at 46% 44%, #FADDD0 0%, #F9E7DF 68%, rgba(249, 231, 223, 0.35) 100%);
   color: var(--brand-red);
   margin-bottom: 16px;
   transition: all 0.32s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(196, 41, 39, 0.06);
 }
 .pillar-illustration .pillar-svg {
   transition: all 0.3s ease;
@@ -751,8 +755,23 @@ img { display: block; }
    Cats Section (Cards & Favorite Button)
    ========================================================================== */
 .cats-home-section {
-  padding: 64px 0 76px;
+  position: relative;
+  padding: 64px 0 88px;
   background: #F7EDE5;
+}
+.cats-wave-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 44px;
+  line-height: 0;
+  pointer-events: none;
+}
+.cats-wave-bottom svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .cat-grid {
   display: grid;
@@ -779,7 +798,7 @@ img { display: block; }
 }
 .cat-image-wrap {
   position: relative;
-  aspect-ratio: 1.36;
+  aspect-ratio: 1.43;
   overflow: hidden;
   background: #E4DFD6;
 }
@@ -851,8 +870,8 @@ img { display: block; }
    Story Section (Organic Pebble Photo + Copy + Blush Handwritten Cloud)
    ========================================================================== */
 .story-section {
-  background: #F7F8F1;
-  padding: 72px 0 80px;
+  background: #FAF6F0;
+  padding: 64px 0 78px;
   position: relative;
 }
 .story-grid {
@@ -869,7 +888,9 @@ img { display: block; }
   aspect-ratio: 451 / 256;
   position: relative;
   width: 100%;
-  overflow: visible;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 82%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 82%, transparent 100%);
 }
 .story-blob-image {
   width: 100%;
@@ -1049,31 +1070,35 @@ img { display: block; }
 .action-card {
   display: grid;
   grid-template-columns: 43% 57%;
-  min-height: 182px;
+  min-height: 184px;
   height: 100%;
-  background: #FDF8F3;
+  background: linear-gradient(135deg, #FFFDFB 0%, #F9ECE4 100%);
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(222, 206, 194, 0.72);
-  box-shadow: 0 6px 20px rgba(61, 45, 35, 0.06);
+  border: 1px solid rgba(224, 204, 192, 0.78);
+  box-shadow: 0 8px 22px rgba(61, 42, 32, 0.07);
   transition: transform 0.26s var(--ease-out-quart), box-shadow 0.26s ease, border-color 0.26s ease;
   text-decoration: none;
 }
 .action-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(196, 62, 54, 0.35);
-  box-shadow: 0 14px 30px rgba(61, 45, 35, 0.11);
+  border-color: rgba(196, 62, 54, 0.38);
+  box-shadow: 0 16px 32px rgba(61, 42, 32, 0.13);
 }
 .action-image {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 180px;
+  min-height: 182px;
   overflow: hidden;
+  border-radius: 13px;
   background: var(--sage);
 }
-.action-card:hover .cover-image {
-  transform: scale(1.06);
+.action-image .cover-image {
+  transform: scale(1.03);
+}
+.action-card:hover .action-image .cover-image {
+  transform: scale(1.09);
 }
 .action-copy {
   padding: 16px 14px 15px 14px;

@@ -196,6 +196,12 @@ export default async function HomePage({ params }: Props) {
             ))}
           </div>
         </div>
+        {/* Subtle organic wave transition into Our Story matching mockup */}
+        <div className="cats-wave-bottom" aria-hidden="true">
+          <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+            <path d="M0,28 C280,54 560,0 920,22 C1160,36 1320,24 1440,12 L1440,48 L0,48 Z" fill="#FAF6F0" />
+          </svg>
+        </div>
       </section>
 
       {/* 4. Our Story */}
