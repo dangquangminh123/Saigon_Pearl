@@ -82,7 +82,7 @@ export const rescueFlowerCopy: Record<Locale, {
 }> = {
   vi: {
     eyebrow: 'CÙNG NHAU VÌ NHỮNG BÀN CHÂN BÉ NHỎ',
-    title: '8 cách cộng đồng Saigon Pearl cùng chăm sóc và tìm mái ấm cho mèo',
+    title: '8 cách cộng đồng Saigon Purrs cùng chăm sóc và tìm mái ấm cho mèo',
     intro: 'Từ một lời báo tin đến một mái ấm an toàn: hành trình cứu hộ và nhận nuôi mèo bắt đầu từ sự quan tâm của mỗi người.',
     centerLine: 'Vì mỗi bé mèo',
     centerSubtitle: 'Every Paw Deserves a Home.',
@@ -92,7 +92,7 @@ export const rescueFlowerCopy: Record<Locale, {
   },
   en: {
     eyebrow: 'TOGETHER FOR EVERY LITTLE PAW',
-    title: '8 ways the Saigon Pearl community can help cats find safety and a home',
+    title: '8 ways the Saigon Purrs community can help cats find safety and a home',
     intro: 'From reporting a cat in need to opening a safe home: rescue and responsible adoption begin with small acts of care.',
     centerLine: 'For every paw',
     centerSubtitle: 'Every Paw Deserves a Home.',

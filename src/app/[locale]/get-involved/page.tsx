@@ -142,7 +142,7 @@ export default async function JoinPage({ params }: Props) {
      ----------------------------------------------------------------------- */
   const faqs = isVi ? [
     {
-      q: 'Tôi không phải cư dân Saigon Pearl có thể tình nguyện không?',
+      q: 'Tôi ở khu vực khác trong TP.HCM có thể tình nguyện cùng Saigon Purrs không?',
       a: 'Hoàn toàn được! Chúng tôi chào đón mọi người yêu mèo tại TP.HCM. Một số vai trò như chụp ảnh, viết nội dung hay thiết kế có thể thực hiện hoàn toàn từ xa mà không cần có mặt trực tiếp.',
     },
     {
@@ -159,7 +159,7 @@ export default async function JoinPage({ params }: Props) {
     },
   ] : [
     {
-      q: 'Can I volunteer if I do not live in Saigon Pearl?',
+      q: 'Can I volunteer with Saigon Purrs from other areas in HCMC?',
       a: 'Absolutely! We welcome cat lovers across HCMC. Some roles — photography, content writing, design — can be done remotely without needing to be on-site.',
     },
     {
@@ -203,8 +203,8 @@ export default async function JoinPage({ params }: Props) {
               <span className={styles.heroBadge}>
                 <Users size={15} />
                 {isVi
-                  ? 'Cộng Đồng Cư Dân Saigon Pearl — Phi Lợi Nhuận'
-                  : 'Saigon Pearl Resident Community — Non-Profit'}
+                  ? 'Cộng Đồng Saigon Purrs — Phi Lợi Nhuận'
+                  : 'Saigon Purrs Community — Non-Profit'}
               </span>
             </div>
 

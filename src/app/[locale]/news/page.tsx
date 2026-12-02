@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale,
     '/news',
     locale === 'vi'
-      ? 'Góc chia sẻ mèo, cứu hộ & nhận nuôi Saigon Pearl'
-      : 'Cat Stories, Rescue & Adoption Guides at Saigon Pearl',
+      ? 'Góc chia sẻ mèo, cứu hộ & nhận nuôi Saigon Purrs'
+      : 'Cat Stories, Rescue & Adoption Guides at Saigon Purrs',
     copy.heroDescription
   );
 }

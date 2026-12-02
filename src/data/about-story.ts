@@ -38,7 +38,7 @@ type StoryCopy = {
 };
 
 // Ảnh bên dưới đã có trong repository, nhưng CHỈ LÀ ẢNH MINH HỌA.
-// Khi được đồng ý sử dụng ảnh thật tại Saigon Pearl, thay đường dẫn ở đây.
+// Khi được đồng ý sử dụng ảnh thật tại Saigon Purrs, thay đường dẫn ở đây.
 export const aboutStory: Record<Locale, StoryCopy> = {
   vi: {
     breadcrumb: 'Câu chuyện',
@@ -49,7 +49,7 @@ export const aboutStory: Record<Locale, StoryCopy> = {
     introEyebrow: 'CHÚNG MÌNH LÀ AI?',
     introTitle: 'Một cộng đồng bắt đầu ngay nơi chúng ta sống.',
     introText: [
-      'Saigon Purrs là một sáng kiến cộng đồng phi lợi nhuận hướng tới kết nối cư dân yêu mèo tại Saigon Pearl, TP. Hồ Chí Minh.',
+      'Saigon Purrs là một sáng kiến cộng đồng phi lợi nhuận hướng tới kết nối cư dân yêu mèo tại Saigon Purrs, TP. Hồ Chí Minh.',
       'Chúng mình mong muốn cùng nhau hỗ trợ mèo cộng đồng bằng những việc thiết thực: quan sát đúng cách, kết nối chăm sóc y tế khi cần, tìm người nuôi dưỡng và chia sẻ thông tin có trách nhiệm.',
       'Đây không chỉ là câu chuyện cứu hộ. Đó còn là cách hàng xóm tin tưởng, tôn trọng và hỗ trợ nhau vì những sinh linh bé nhỏ.',
     ],
@@ -74,7 +74,7 @@ export const aboutStory: Record<Locale, StoryCopy> = {
     galleryEyebrow: 'NHỮNG KHOẢNH KHẮC ĐÁNG TRÂN TRỌNG',
     galleryTitle: 'Một góc nhìn gần hơn về thế giới của các bé mèo',
     galleryLead: 'Không cần hình ảnh cầu kỳ. Điều chạm đến trái tim là những khoảnh khắc giản dị, gần gũi và chân thực.',
-    galleryNotice: 'Ảnh hiện tại chỉ để minh họa bố cục. Chưa phải ảnh hay hồ sơ cứu hộ được xác minh tại Saigon Pearl.',
+    galleryNotice: 'Ảnh hiện tại chỉ để minh họa bố cục. Chưa phải ảnh hay hồ sơ cứu hộ được xác minh tại Saigon Purrs.',
     gallery: [
       { src: '/images/hero-clean.webp', alt: 'Ảnh mèo ngoài trời dùng để minh họa', caption: 'Một góc bình yên' },
       { src: '/images/cat-mochi.webp', alt: 'Ảnh minh họa một bé mèo nhỏ', caption: 'Một ánh nhìn tò mò' },
@@ -106,7 +106,7 @@ export const aboutStory: Record<Locale, StoryCopy> = {
     introEyebrow: 'WHO WE ARE',
     introTitle: 'A community that starts where we live.',
     introText: [
-      'Saigon Purrs is a nonprofit community initiative designed to bring cat-loving residents together in Saigon Pearl, Ho Chi Minh City.',
+      'Saigon Purrs is a nonprofit community initiative designed to bring cat-loving residents together in Saigon Purrs, Ho Chi Minh City.',
       'We hope to support community cats through practical acts: safe observation, appropriate veterinary connections, foster care and responsible information sharing.',
       'This is more than rescue. It is about building trust and solidarity among neighbors, with compassion for every little life.',
     ],
@@ -131,7 +131,7 @@ export const aboutStory: Record<Locale, StoryCopy> = {
     galleryEyebrow: 'MOMENTS THAT MATTER',
     galleryTitle: 'A closer look at the world of community cats',
     galleryLead: 'Real emotion comes from everyday moments, captured simply and honestly.',
-    galleryNotice: 'Current images are illustrative layout placeholders, not verified photographs or rescue records from Saigon Pearl.',
+    galleryNotice: 'Current images are illustrative layout placeholders, not verified photographs or rescue records from Saigon Purrs.',
     gallery: [
       { src: '/images/hero-clean.webp', alt: 'Illustrative photo of a cat outdoors', caption: 'A quiet corner' },
       { src: '/images/cat-mochi.webp', alt: 'Illustrative photo of a young cat', caption: 'A curious gaze' },

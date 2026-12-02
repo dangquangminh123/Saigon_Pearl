@@ -93,15 +93,15 @@ export interface AdoptContent {
 
 export const adoptServicesVi: AdoptContent = {
   meta: {
-    title: 'Dịch Vụ & Kết Nối Nhận Nuôi Mèo Saigon Pearl',
-    description: 'Quy trình kết nối nhận nuôi mèo hoang tại Saigon Pearl: phi lợi nhuận, minh bạch, kiểm tra y tế và đồng hành trọn đời cùng người nhận nuôi.',
+    title: 'Dịch Vụ & Kết Nối Nhận Nuôi Mèo Saigon Purrs',
+    description: 'Quy trình kết nối nhận nuôi mèo hoang tại Saigon Purrs: phi lợi nhuận, minh bạch, kiểm tra y tế và đồng hành trọn đời cùng người nhận nuôi.',
   },
   hero: {
     breadcrumbHome: 'Trang chủ',
     breadcrumbCurrent: 'Nhận nuôi',
-    badge: 'Dự án Cứu Hộ Phi Lợi Nhuận — Cư Dân Saigon Pearl',
+    badge: 'Dự án Cứu Hộ Phi Lợi Nhuận — Cộng Đồng Saigon Purrs',
     title: 'Dịch Vụ & Kết Nối Nhận Nuôi Mèo',
-    subtitle: 'Mỗi bé mèo được giải cứu tại khuôn viên Saigon Pearl đều xứng đáng có một cơ hội thứ hai để sống khỏe mạnh, an toàn và được yêu thương trong một mái ấm trọn đời.',
+    subtitle: 'Mỗi bé mèo được giải cứu bởi cộng đồng Saigon Purrs đều xứng đáng có một cơ hội thứ hai để sống khỏe mạnh, an toàn và được yêu thương trong một mái ấm trọn đời.',
     stats: [
       { value: '50+', label: 'Bé mèo đã có mái ấm' },
       { value: '100%', label: 'Được tiêm phòng & triệt sản' },
@@ -127,11 +127,11 @@ export const adoptServicesVi: AdoptContent = {
       badgeText: 'Thấu hiểu tính cách',
       shortDesc: 'Tìm kiếm bé mèo có tính cách, độ tuổi và mức độ năng động tương thích nhất với lối sống và không gian căn hộ của bạn.',
       fullDetails: {
-        overview: 'Không phải bé mèo nào cũng thích hợp với mọi môi trường. Nhóm cứu hộ Saigon Pearl dành thời gian quan sát thói quen, mức độ nhút nhát hay hiếu động của từng bé để tư vấn người bạn bốn chân phù hợp nhất với gia đình bạn.',
+        overview: 'Không phải bé mèo nào cũng thích hợp với mọi môi trường. Nhóm cứu hộ Saigon Purrs dành thời gian quan sát thói quen, mức độ nhút nhát hay hiếu động của từng bé để tư vấn người bạn bốn chân phù hợp nhất với gia đình bạn.',
         highlights: [
           'Phân tích điều kiện sống: căn hộ chung cư, nhà phố có ban công, thời gian bạn ở nhà.',
           'Đánh giá tương thích với trẻ nhỏ, người cao tuổi hoặc thú cưng hiện có trong nhà.',
-          'Hỗ trợ buổi gặp mặt thử trực tiếp tại Saigon Pearl trước khi quyết định nhận nuôi.',
+          'Hỗ trợ buổi gặp mặt thử trực tiếp tại Saigon Purrs trước khi quyết định nhận nuôi.',
         ],
         commitment: 'Chúng tôi ưu tiên sự hòa hợp dài lâu để tránh tối đa trường hợp bé bị trả lại gây sang chấn tâm lý.',
         tips: 'Hãy chia sẻ chân thực về lịch làm việc và kỳ vọng của bạn, đội ngũ sẽ tìm đúng người bạn tri kỷ cho bạn.',
@@ -147,7 +147,7 @@ export const adoptServicesVi: AdoptContent = {
       badgeText: '100% Khỏe mạnh',
       shortDesc: '100% các bé mèo được bác sĩ thú y thăm khám kỹ lưỡng, xét nghiệm bệnh truyền nhiễm, tẩy giun sán và tiêm ngừa trước khi về nhà mới.',
       fullDetails: {
-        overview: 'Mỗi bé mèo khi được cứu hộ từ bụi cây hay hầm xe Saigon Pearl đều được đưa thẳng tới phòng khám thú y đối tác để cách ly kiểm dịch, chữa trị triệt để các bệnh ngoài da và hô hấp.',
+        overview: 'Mỗi bé mèo khi được cứu hộ từ bụi cây hay hầm xe Saigon Purrs đều được đưa thẳng tới phòng khám thú y đối tác để cách ly kiểm dịch, chữa trị triệt để các bệnh ngoài da và hô hấp.',
         highlights: [
           'Xét nghiệm nhanh FPV (giảm bạch cầu), FeLV (ung thư bạch cầu) và FIV (suy giảm miễn dịch).',
           'Tẩy sạch ve rận, bọ chét bằng thuốc nhỏ gáy định kỳ và xổ giun sán đường ruột.',
@@ -167,7 +167,7 @@ export const adoptServicesVi: AdoptContent = {
       badgeText: 'Kiểm soát nhân đạo',
       shortDesc: 'Cam kết triệt sản tất cả mèo đến tuổi trước khi về nhà mới, giúp bé sống thọ hơn, loại bỏ hành vi kêu gào và nguy cơ bỏ nhà đi.',
       fullDetails: {
-        overview: 'Triệt sản là cốt lõi của chương trình cứu hộ nhân đạo tại Saigon Pearl nhằm chấm dứt vòng lặp sinh sản vô gia cư và bảo vệ sức khỏe cho chính bé mèo.',
+        overview: 'Triệt sản là cốt lõi của chương trình cứu hộ nhân đạo tại Saigon Purrs nhằm chấm dứt vòng lặp sinh sản vô gia cư và bảo vệ sức khỏe cho chính bé mèo.',
         highlights: [
           'Thực hiện bởi bác sĩ ngoại khoa nhiều kinh nghiệm với đường mổ thẩm mỹ, hạn chế đau đớn.',
           'Hỗ trợ chăm sóc hậu phẫu 5-7 ngày đến khi vết thương lành hẳn mới bàn giao.',
@@ -194,7 +194,7 @@ export const adoptServicesVi: AdoptContent = {
           'Ghi chép chi tiết tính nết, món ăn yêu thích và tật xấu nhỏ để báo trước cho người nhận nuôi.',
         ],
         commitment: 'Đảm bảo bé mèo khi về nhà bạn đã hoàn toàn sẵn sàng trở thành thành viên gia đình hạnh phúc.',
-        tips: 'Cư dân Saigon Pearl có thể đăng ký làm gia đình foster ngắn hạn để giúp đỡ nhóm cứu hộ.',
+        tips: 'Cư dân Saigon Purrs có thể đăng ký làm gia đình foster ngắn hạn để giúp đỡ nhóm cứu hộ.',
       },
     },
     {
@@ -213,7 +213,7 @@ export const adoptServicesVi: AdoptContent = {
           'Món đồ chơi hoặc chiếc khăn lót ổ quen mùi giúp bé bớt bỡ ngỡ trong phòng mới.',
           'Cẩm nang in màu "Tuần đầu tiên đón mèo về nhà: Những điều nên và không nên làm".',
         ],
-        commitment: 'Miễn phí hoàn toàn như một món quà mừng tân gia ấm áp từ cư dân Saigon Pearl gửi tới bạn và bé.',
+        commitment: 'Miễn phí hoàn toàn như một món quà mừng tân gia ấm áp từ cư dân Saigon Purrs gửi tới bạn và bé.',
         tips: 'Trộn dần thức ăn mới với thức ăn cũ trong 7 ngày để hệ tiêu hóa của bé thích nghi tốt nhất.',
       },
     },
@@ -265,12 +265,12 @@ export const adoptServicesVi: AdoptContent = {
       iconName: 'Users',
       image: '/images/cta-community.webp',
       badgeText: 'Luôn bên bạn',
-      shortDesc: 'Gia nhập nhóm cư dân yêu mèo Saigon Pearl, chia sẻ kinh nghiệm nuôi dạy, kết nối bác sĩ thú y thân thiết và cứu trợ khẩn cấp.',
+      shortDesc: 'Gia nhập nhóm cư dân yêu mèo Saigon Purrs, chia sẻ kinh nghiệm nuôi dạy, kết nối bác sĩ thú y thân thiết và cứu trợ khẩn cấp.',
       fullDetails: {
-        overview: 'Khi nhận nuôi một bé mèo từ Saigon Pearl, bạn chính thức trở thành một phần của gia đình chung chúng tôi. Nhóm Zalo gắn kết thường xuyên chia sẻ hình ảnh lớn lên của các bé.',
+        overview: 'Khi nhận nuôi một bé mèo từ Saigon Purrs, bạn chính thức trở thành một phần của gia đình chung chúng tôi. Nhóm Zalo gắn kết thường xuyên chia sẻ hình ảnh lớn lên của các bé.',
         highlights: [
           'Cộng đồng hơn 200 cư dân yêu mèo sẵn sàng hỗ trợ trông hộ (cat-sitting) khi bạn đi du lịch hoặc công tác.',
-          'Danh sách phòng khám thú y đối tác có chính sách trợ giá khám chữa bệnh cho mèo cứu hộ Saigon Pearl.',
+          'Danh sách phòng khám thú y đối tác có chính sách trợ giá khám chữa bệnh cho mèo cứu hộ Saigon Purrs.',
           'Gặp gỡ giao lưu định kỳ và cùng tham gia các chiến dịch chăm sóc mèo trong khu dân cư.',
         ],
         commitment: 'Bạn không bao giờ phải đơn độc trên hành trình chăm sóc người bạn bốn chân.',
@@ -357,11 +357,11 @@ export const adoptServicesVi: AdoptContent = {
     title: 'Những Câu Hỏi Thường Gặp Về Nhận Nuôi',
     faqs: [
       {
-        q: 'Nhận nuôi mèo tại Saigon Pearl có mất phí không?',
+        q: 'Nhận nuôi mèo tại Saigon Purrs có mất phí không?',
         a: 'Hoàn toàn KHÔNG mất phí mua bán mèo. Dự án hoạt động 100% phi lợi nhuận vì phúc lợi động vật. Chi phí cứu hộ, khám bệnh và triệt sản ban đầu đều do quỹ cư dân và mạnh thường quân tài trợ.',
       },
       {
-        q: 'Tôi không ở Saigon Pearl thì có được nhận nuôi không?',
+        q: 'Tôi ở các quận khác trong TP.HCM thì có được nhận nuôi không?',
         a: 'ĐƯỢC. Chúng tôi chào đón tất cả các gia đình và bạn trẻ có tình yêu thương tại TP.HCM và các khu vực lân cận, miễn là bạn đáp ứng được tiêu chí an toàn (lưới ban công, nuôi trong nhà, cam kết yêu thương).',
       },
       {
@@ -385,14 +385,14 @@ export const adoptServicesVi: AdoptContent = {
 export const adoptServicesEn: AdoptContent = {
   meta: {
     title: 'Cat Adoption & Foster Services | Saigon Purrs',
-    description: 'Saigon Pearl stray cat adoption process: non-profit, transparent, vet-checked, and lifelong community support for adopters.',
+    description: 'Saigon Purrs stray cat adoption process: non-profit, transparent, vet-checked, and lifelong community support for adopters.',
   },
   hero: {
     breadcrumbHome: 'Home',
     breadcrumbCurrent: 'Adopt',
-    badge: 'Non-Profit Community Initiative — Saigon Pearl Residents',
+    badge: 'Non-Profit Community Initiative — Saigon Purrs Community',
     title: 'Cat Adoption & Foster Services',
-    subtitle: 'Every cat rescued within Saigon Pearl deserves a second chance to live safely, healthily, and happily in a permanent, loving home.',
+    subtitle: 'Every cat rescued with Saigon Purrs deserves a second chance to live safely, healthily, and happily in a permanent, loving home.',
     stats: [
       { value: '50+', label: 'Cats found forever homes' },
       { value: '100%', label: 'Vaccinated & Neutered' },
@@ -422,7 +422,7 @@ export const adoptServicesEn: AdoptContent = {
         highlights: [
           'Living condition analysis: condo layout, balcony safety, hours spent at home.',
           'Compatibility assessment with kids, elders, or existing pets in your house.',
-          'Pre-adoption meet-and-greet in Saigon Pearl before finalizing.',
+          'Pre-adoption meet-and-greet in Saigon Purrs before finalizing.',
         ],
         commitment: 'We prioritize long-term compatibility to prevent behavioral distress or returns.',
         tips: 'Be transparent about your routine and expectations so we can guide you to the right furry soulmate.',
@@ -458,7 +458,7 @@ export const adoptServicesEn: AdoptContent = {
       badgeText: 'Ethical Control',
       shortDesc: 'We ensure all age-eligible cats are neutered or spayed before adoption to promote lifelong health and end homeless kitten cycles.',
       fullDetails: {
-        overview: 'Spay/neuter is at the heart of ethical rescue at Saigon Pearl, safeguarding feline well-being and preventing reproductive distress.',
+        overview: 'Spay/neuter is at the heart of ethical rescue at Saigon Purrs, safeguarding feline well-being and preventing reproductive distress.',
         highlights: [
           'Performed by skilled veterinary surgeons with minimal-stress cosmetic incisions.',
           'Post-operative care for 5-7 days until full wound closure before rehoming.',
@@ -485,7 +485,7 @@ export const adoptServicesEn: AdoptContent = {
           'Detailed notes on individual quirks and dietary preferences.',
         ],
         commitment: 'Ensuring your new companion arrives confident, loved, and ready to bond.',
-        tips: 'Saigon Pearl residents can apply to become temporary foster parents.',
+        tips: 'Saigon Purrs residents can apply to become temporary foster parents.',
       },
     },
     {
@@ -556,9 +556,9 @@ export const adoptServicesEn: AdoptContent = {
       iconName: 'Users',
       image: '/images/cta-community.webp',
       badgeText: 'Always With You',
-      shortDesc: 'Join our warm community of over 200 Saigon Pearl cat lovers for pet-sitting swaps, clinic discounts, and lifelong advice.',
+      shortDesc: 'Join our warm community of over 200 Saigon Purrs cat lovers for pet-sitting swaps, clinic discounts, and lifelong advice.',
       fullDetails: {
-        overview: 'Adopting from Saigon Pearl makes you part of our extended family. Our community chat connects you with experienced neighbours and reliable vets.',
+        overview: 'Adopting from Saigon Purrs makes you part of our extended family. Our community chat connects you with experienced neighbours and reliable vets.',
         highlights: [
           'A network of 200+ local neighbors ready for vacation cat-sitting swaps.',
           'Special clinic discounts at trusted veterinary partners.',
@@ -648,11 +648,11 @@ export const adoptServicesEn: AdoptContent = {
     title: 'Frequently Asked Questions About Adoption',
     faqs: [
       {
-        q: 'Is there an adoption fee for Saigon Pearl cats?',
+        q: 'Is there an adoption fee for Saigon Purrs cats?',
         a: 'Absolutely ZERO commercial adoption fee. We operate 100% non-profit. All rescue, vet care, and sterilization costs are covered by community donations.',
       },
       {
-        q: 'Can I adopt if I do not live inside Saigon Pearl?',
+        q: 'Can I adopt from other districts in Ho Chi Minh City?',
         a: 'YES! We warmly welcome adopters across Ho Chi Minh City and nearby areas, as long as you meet our indoor safety standards (balcony netting, loving commitment).',
       },
       {

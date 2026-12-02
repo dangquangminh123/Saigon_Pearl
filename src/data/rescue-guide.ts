@@ -43,7 +43,7 @@ export const rescueData: Record<Locale, RescueData> = {
     titlePrefix: 'Cẩm nang',
     titleHighlight: 'cứu hộ & chăm sóc',
     subtitle:
-      'Hướng dẫn quan sát, nhận diện triệu chứng bệnh ở mèo hoang, xử lý sơ cấp cứu ban đầu an toàn và quy trình phối hợp đưa bé đến thú y tại Saigon Pearl.',
+      'Hướng dẫn quan sát, nhận diện triệu chứng bệnh ở mèo hoang, xử lý sơ cấp cứu ban đầu an toàn và quy trình phối hợp đưa bé đến thú y tại Saigon Purrs.',
     filterCategories: [
       { key: 'all', label: 'Tất cả hướng dẫn' },
       { key: 'symptoms', label: 'Dấu hiệu nguy cấp' },
@@ -54,10 +54,10 @@ export const rescueData: Record<Locale, RescueData> = {
     readMore: 'Đọc hướng dẫn →',
     featuredBadge: 'HƯỚNG DẪN KHẨN CẤP TIÊU ĐIỂM',
     faqTitle: 'Xử lý tình huống khẩn cấp thường gặp',
-    faqSubtitle: 'Những thắc mắc phổ biến khi phát hiện mèo hoang bị thương hoặc cần giúp đỡ tại Saigon Pearl.',
+    faqSubtitle: 'Những thắc mắc phổ biến khi phát hiện mèo hoang bị thương hoặc cần giúp đỡ tại Saigon Purrs.',
     faqs: [
       {
-        question: 'Khi thấy mèo bị thương ở hầm xe hoặc khuôn viên Saigon Pearl, việc đầu tiên cần làm là gì?',
+        question: 'Khi thấy mèo bị thương ở hầm xe hoặc khuôn viên khu dân cư, việc đầu tiên cần làm là gì?',
         answer:
           'Giữ khoảng cách an toàn, bình tĩnh quan sát. Không cố đuổi bắt hoặc ôm ghì khiến mèo hoảng loạn tấn công hoặc chạy trốn vào gầm máy xe. Chụp lại ảnh/video rõ vị trí, biểu hiện rồi liên hệ ngay ban quản lý hoặc nhóm cư dân tình nguyện để được hỗ trợ lồng vận chuyển chuyên dụng.',
       },
@@ -72,7 +72,7 @@ export const rescueData: Record<Locale, RescueData> = {
           'Dùng một chiếc khăn tắm dày hoặc chăn mỏng trùm nhẹ lên toàn bộ cơ thể bé từ phía sau để che tầm nhìn, sau đó nhẹ nhàng bế cả bọc đặt vào lồng vận chuyển (carrier) đã lót sẵn khăn mềm. Tránh dùng tay không bắt trực tiếp khi mèo đang đau đớn.',
       },
       {
-        question: 'Kinh phí cứu hộ và điều trị y tế cho các bé mèo tại Saigon Pearl được vận hành ra sao?',
+        question: 'Kinh phí cứu hộ và điều trị y tế cho các bé mèo tại Saigon Purrs được vận hành ra sao?',
         answer:
           'Dự án hoạt động phi lợi nhuận dựa trên sự đóng góp minh bạch của cư dân. Mọi khoản chi phí thú y, hóa đơn, hồ sơ bệnh án và tiến trình điều trị đều được lưu trữ đầy đủ, đối chiếu chứng từ trước khi công bố trên trang Minh bạch.',
       },
@@ -92,7 +92,7 @@ export const rescueData: Record<Locale, RescueData> = {
     titlePrefix: 'Handbook for',
     titleHighlight: 'rescue & care',
     subtitle:
-      'Guides on observing cats, recognizing critical illness symptoms, safe initial first aid, and community rescue protocols at Saigon Pearl.',
+      'Guides on observing cats, recognizing critical illness symptoms, safe initial first aid, and community rescue protocols at Saigon Purrs.',
     filterCategories: [
       { key: 'all', label: 'All Guides' },
       { key: 'symptoms', label: 'Critical Symptoms' },
@@ -103,7 +103,7 @@ export const rescueData: Record<Locale, RescueData> = {
     readMore: 'Read guide →',
     featuredBadge: 'FEATURED EMERGENCY GUIDE',
     faqTitle: 'Frequently Asked Emergency Questions',
-    faqSubtitle: 'Common questions when finding an injured or distressed stray cat around Saigon Pearl.',
+    faqSubtitle: 'Common questions when finding an injured or distressed stray cat around Saigon Purrs.',
     faqs: [
       {
         question: 'What is the very first step when finding an injured cat in the basement or garden?',
@@ -121,7 +121,7 @@ export const rescueData: Record<Locale, RescueData> = {
           'Use a large, thick towel or blanket to gently cover the cat from behind to obscure its vision, then gently wrap and guide it into a secure carrier pre-lined with soft fabric. Never attempt bare-handed capture when a cat is in severe pain.',
       },
       {
-        question: 'How are veterinary treatment funds handled for Saigon Pearl cats?',
+        question: 'How are veterinary treatment funds handled for Saigon Purrs cats?',
         answer:
           'The project operates completely non-profit on voluntary resident support. All clinic invoices, medical charts, and expense receipts are verified and published openly on our Transparency page.',
       },
@@ -216,8 +216,8 @@ export const guideArticles: GuideArticle[] = [
       en: 'TNR & Vaccination',
     },
     title: {
-      vi: 'Chương trình TNR: Vì sao triệt sản nhân đạo là giải pháp bền vững cho Saigon Pearl',
-      en: 'TNR Program: Why humane trap-neuter-return is the lasting solution for Saigon Pearl',
+      vi: 'Chương trình TNR: Vì sao triệt sản nhân đạo là giải pháp bền vững cho Saigon Purrs',
+      en: 'TNR Program: Why humane trap-neuter-return is the lasting solution for Saigon Purrs',
     },
     summary: {
       vi: 'Bẫy nhân đạo, triệt sản y tế, bấm tai đánh dấu và thả về môi trường cũ giúp kiểm soát đàn mèo văn minh và giảm xung đột cộng đồng.',

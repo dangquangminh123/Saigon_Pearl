@@ -87,7 +87,7 @@ export const newsCopy: Record<Locale, {
     empty: 'Chưa có bài phù hợp. Hãy thử từ khóa hoặc chủ đề khác.',
     loadMore: 'Xem thêm bài viết',
     read: 'Đọc câu chuyện',
-    imagePlaceholder: 'Ảnh minh họa — chưa xác minh tại Saigon Pearl',
+    imagePlaceholder: 'Ảnh minh họa — chưa xác minh tại Saigon Purrs',
     category: {
       all: 'Tất cả',
       adoption: 'Nhận nuôi & mái ấm',
@@ -103,7 +103,7 @@ export const newsCopy: Record<Locale, {
       'Những bức ảnh chân thật giúp câu chuyện của từng bé được lắng nghe. Chúng mình sẽ thay ảnh minh họa bằng tư liệu cộng đồng đã được phép sử dụng.',
     galleryCaptions: ['Một ánh nhìn bình yên', 'Mỗi bé một câu chuyện', 'Cùng nhau quan tâm'],
     galleryNotice:
-      'Lưu ý: đây là ảnh minh họa trong bản xây dựng, chưa phải ảnh mèo cứu hộ được xác minh tại Saigon Pearl.',
+      'Lưu ý: đây là ảnh minh họa trong bản xây dựng, chưa phải ảnh mèo cứu hộ được xác minh tại Saigon Purrs.',
     ctaEyebrow: 'BẠN CŨNG CÓ THỂ CHUNG TAY',
     ctaTitle: 'Mỗi bé mèo đều xứng đáng có cơ hội tìm được mái ấm.',
     ctaDescription:
@@ -132,7 +132,7 @@ export const newsCopy: Record<Locale, {
     empty: 'No matching stories yet. Try another topic or keyword.',
     loadMore: 'Load more stories',
     read: 'Read story',
-    imagePlaceholder: 'Illustrative photo — not verified as Saigon Pearl',
+    imagePlaceholder: 'Illustrative photo — not verified as Saigon Purrs',
     category: {
       all: 'All stories',
       adoption: 'Adoption & homes',
@@ -148,7 +148,7 @@ export const newsCopy: Record<Locale, {
       'Authentic photos help each cat’s story be heard. Our sample imagery will be replaced with consent-cleared community photos.',
     galleryCaptions: ['A peaceful glance', 'A story in every paw', 'Caring together'],
     galleryNotice:
-      'Note: these are illustrative build-stage photos, not verified rescue photographs from Saigon Pearl.',
+      'Note: these are illustrative build-stage photos, not verified rescue photographs from Saigon Purrs.',
     ctaEyebrow: 'YOU CAN BE PART OF THE STORY',
     ctaTitle: 'Every cat deserves a chance at a safe, loving home.',
     ctaDescription:

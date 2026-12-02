@@ -18,8 +18,8 @@ export const STORY_SCENES: StoryScene[] = [
     step: '01',
     tag: { vi: 'Cảnh 01 • Nhịp sống ven sông', en: 'Scene 01 • Riverside Sanctuary' },
     title: {
-      vi: 'Mỗi sinh linh nhỏ tại Saigon Pearl đều có một câu chuyện đáng lắng nghe',
-      en: 'Every quiet paw around Saigon Pearl carries a story worth hearing',
+      vi: 'Mỗi sinh linh nhỏ tại Saigon Purrs đều có một câu chuyện đáng lắng nghe',
+      en: 'Every quiet paw around Saigon Purrs carries a story worth hearing',
     },
     caption: {
       vi: 'Ghi chép thực địa, theo dõi khu vực sinh hoạt và giữ khoảng cách an toàn để các bé mèo luôn bình tâm.',
