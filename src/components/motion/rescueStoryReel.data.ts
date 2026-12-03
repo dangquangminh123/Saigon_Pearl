@@ -54,8 +54,8 @@ export const STORY_SCENES: StoryScene[] = [
       vi: 'Ảnh minh họa hai bé mèo quấn quýt ấm áp',
       en: 'Illustrative photo of two cats resting warmly together',
     },
-    ctaLabel: { vi: 'Xem cẩm nang cứu hộ', en: 'Explore rescue guide' },
-    ctaPath: '/rescue',
+    ctaLabel: { vi: 'Tìm hiểu thêm', en: 'Learn more' },
+    ctaPath: '/about',
   },
   {
     id: 'profiles',

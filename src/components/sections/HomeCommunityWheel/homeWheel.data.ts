@@ -15,7 +15,7 @@ export type HomeWheelIcon =
 export type HomeWheelStep = {
   number: string;
   icon: HomeWheelIcon;
-  href: '/rescue' | '/adopt' | '/transparency' | '/get-involved';
+  href: '/about' | '/adopt' | '/transparency' | '/get-involved' | '/contact' | '/news';
   title: TranslatedText;
   description: TranslatedText;
 };
@@ -59,7 +59,7 @@ export const homeWheelCopy: Record<Locale, {
  */
 export const homeWheelSteps: readonly HomeWheelStep[] = [
   {
-    number: '01', icon: 'eye', href: '/rescue',
+    number: '01', icon: 'eye', href: '/contact',
     title: { vi: 'Nhận ra tín hiệu', en: 'Notice the signs' },
     description: {
       vi: 'Quan sát và chia sẻ khi một bé mèo có dấu hiệu cần được giúp đỡ.',
@@ -67,7 +67,7 @@ export const homeWheelSteps: readonly HomeWheelStep[] = [
     },
   },
   {
-    number: '02', icon: 'clipboard', href: '/rescue',
+    number: '02', icon: 'clipboard', href: '/contact',
     title: { vi: 'Ghi nhận thông tin', en: 'Check the details' },
     description: {
       vi: 'Xác minh vị trí, tình trạng và điều kiện tiếp cận an toàn.',
@@ -75,7 +75,7 @@ export const homeWheelSteps: readonly HomeWheelStep[] = [
     },
   },
   {
-    number: '03', icon: 'shield', href: '/rescue',
+    number: '03', icon: 'shield', href: '/get-involved',
     title: { vi: 'Cứu hộ nhân đạo', en: 'Rescue with care' },
     description: {
       vi: 'Ưu tiên an toàn và phương pháp cứu hộ nhẹ nhàng, phù hợp.',
@@ -83,7 +83,7 @@ export const homeWheelSteps: readonly HomeWheelStep[] = [
     },
   },
   {
-    number: '04', icon: 'stethoscope', href: '/rescue',
+    number: '04', icon: 'stethoscope', href: '/adopt',
     title: { vi: 'Kết nối thú y', en: 'Seek vet advice' },
     description: {
       vi: 'Tìm hỗ trợ chuyên môn khi mèo cần kiểm tra hoặc điều trị.',
@@ -91,7 +91,7 @@ export const homeWheelSteps: readonly HomeWheelStep[] = [
     },
   },
   {
-    number: '05', icon: 'heart', href: '/rescue',
+    number: '05', icon: 'heart', href: '/about',
     title: { vi: 'Chăm sóc hồi phục', en: 'Care & recovery' },
     description: {
       vi: 'Tạo môi trường yên tĩnh, kiên nhẫn và quan sát sự hồi phục.',

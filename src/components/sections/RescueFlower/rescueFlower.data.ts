@@ -4,14 +4,14 @@ export type FlowerStep = {
   id: string;
   number: string;
   icon: 'hand-heart' | 'life-buoy' | 'stethoscope' | 'house' | 'paw-print' | 'clipboard-list' | 'users-round' | 'heart';
-  href: '/rescue' | '/adopt' | '/get-involved' | '/transparency' | '/about';
+  href: '/adopt' | '/get-involved' | '/transparency' | '/about' | '/contact';
   title: Record<Locale, string>;
   description: Record<Locale, string>;
 };
 
 export const rescueFlowerSteps: readonly FlowerStep[] = [
   {
-    id: 'daily-care', number: '01', icon: 'hand-heart', href: '/rescue',
+    id: 'daily-care', number: '01', icon: 'hand-heart', href: '/get-involved',
     title: { vi: 'Chăm sóc mỗi ngày', en: 'Everyday care' },
     description: {
       vi: 'Cùng quan sát, chăm sóc phù hợp và giữ môi trường an toàn cho mèo cộng đồng.',
@@ -19,7 +19,7 @@ export const rescueFlowerSteps: readonly FlowerStep[] = [
     },
   },
   {
-    id: 'rescue', number: '02', icon: 'life-buoy', href: '/rescue',
+    id: 'rescue', number: '02', icon: 'life-buoy', href: '/contact',
     title: { vi: 'Kết nối cứu hộ', en: 'Rescue support' },
     description: {
       vi: 'Chia sẻ thông tin đáng tin cậy khi phát hiện một bé mèo đang gặp nguy hiểm.',
@@ -27,7 +27,7 @@ export const rescueFlowerSteps: readonly FlowerStep[] = [
     },
   },
   {
-    id: 'health', number: '03', icon: 'stethoscope', href: '/rescue',
+    id: 'health', number: '03', icon: 'stethoscope', href: '/adopt',
     title: { vi: 'Ưu tiên sức khỏe', en: 'Health comes first' },
     description: {
       vi: 'Khuyến khích chăm sóc thú y, phòng bệnh và triệt sản khi điều kiện cho phép.',

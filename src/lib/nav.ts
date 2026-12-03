@@ -2,7 +2,6 @@ export const navigation = [
   { key: 'home', path: '' },
   { key: 'story', path: '/about' },
   { key: 'adopt', path: '/adopt' },
-  { key: 'rescue', path: '/rescue' },
   { key: 'join', path: '/get-involved' },
   { key: 'news', path: '/news' },
   { key: 'contact', path: '/contact' },
@@ -11,6 +10,6 @@ export const navigation = [
 ] as const;
 
 export const staticPaths = [
-  '', '/about', '/cats', '/rescue', '/adopt', '/get-involved',
+  '', '/about', '/cats', '/adopt', '/get-involved',
   '/support', '/transparency', '/news', '/contact',
 ] as const;
