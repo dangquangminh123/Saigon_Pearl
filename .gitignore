@@ -3,6 +3,7 @@ node_modules
 out
 .env*
 !.env.example
+!backend/.env.example
 .vercel
 *.tsbuildinfo
 .DS_Store
@@ -13,5 +14,10 @@ npm-debug.log*
 private-keys/
 .schemathesis*
 hawk-*.log
+backend/node_modules
+backend/dist
+backend/coverage
+backend/.local-storage
+uploads/
 
 

@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { isLocale, routeFor, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/lib/dictionaries';
 import { pageMetadata } from '@/lib/site';
+import { fetchPublicHomeContent, resolveSafeNextImageSrc } from '@/lib/api/server';
 import { cats } from '@/data/cats';
 import { CatCard } from '@/components/CatCard';
 import { ButtonLink, SectionIntro } from '@/components/Ui';
@@ -66,13 +67,47 @@ export default async function HomePage({ params }: Props) {
   if (!isLocale(value)) notFound();
   const locale: Locale = value;
   const t = getDictionary(locale);
+  const dynamicHome = await fetchPublicHomeContent();
+
+  const heroBannerSrc = resolveSafeNextImageSrc(
+    dynamicHome?.hero?.slots?.banner,
+    '/images/hero-banner.jpg',
+  );
+  const storyPhotoSrc = resolveSafeNextImageSrc(
+    dynamicHome?.story?.slots?.story_photo,
+    '/images/story.webp',
+  );
+  const catSlotMap: Record<string, string | undefined> = {
+    mochi: dynamicHome?.featured_cats?.slots?.cat_mochi,
+    sunny: dynamicHome?.featured_cats?.slots?.cat_sunny,
+    luna: dynamicHome?.featured_cats?.slots?.cat_luna,
+    oreo: dynamicHome?.featured_cats?.slots?.cat_oreo,
+  };
 
   const pillarIcons = [FindHomeIcon, CommunityIcon];
 
   const actions = [
-    { path: '/adopt', image: '/images/cta-adopt.webp' },
-    { path: '/get-involved', image: '/images/cta-community.webp' },
-    { path: '/news', image: '/images/cta-news.webp' },
+    {
+      path: '/adopt',
+      image: resolveSafeNextImageSrc(
+        dynamicHome?.actions?.slots?.action_adopt,
+        '/images/cta-adopt.webp',
+      ),
+    },
+    {
+      path: '/get-involved',
+      image: resolveSafeNextImageSrc(
+        dynamicHome?.actions?.slots?.action_join,
+        '/images/cta-community.webp',
+      ),
+    },
+    {
+      path: '/news',
+      image: resolveSafeNextImageSrc(
+        dynamicHome?.actions?.slots?.action_news,
+        '/images/cta-news.webp',
+      ),
+    },
   ];
 
   return (
@@ -81,11 +116,12 @@ export default async function HomePage({ params }: Props) {
       <section className="hero">
         <div className="hero-photo">
           <Image
-            src="/images/hero-banner.jpg"
+            src={heroBannerSrc}
             alt={locale === 'vi' ? 'Ảnh minh họa một bé mèo mướp đang nằm nghỉ trên thành gỗ ngoài trời' : 'Illustrative photo of a relaxed tabby cat resting on a wooden rail outdoors'}
             fill
             priority
             sizes="100vw"
+            unoptimized={heroBannerSrc.startsWith('/backend/')}
             className="cover-image hero-banner-img"
           />
         </div>
@@ -191,11 +227,17 @@ export default async function HomePage({ params }: Props) {
             />
           </EditorialReveal>
           <div className="cat-grid">
-            {cats.map((cat, idx) => (
-              <EditorialReveal key={cat.slug} delay={idx * 0.07} y={24}>
-                <CatCard cat={cat} locale={locale} />
-              </EditorialReveal>
-            ))}
+            {cats.map((cat, idx) => {
+              const resolvedCatImage = resolveSafeNextImageSrc(
+                catSlotMap[cat.slug],
+                cat.image,
+              );
+              return (
+                <EditorialReveal key={cat.slug} delay={idx * 0.07} y={24}>
+                  <CatCard cat={{ ...cat, image: resolvedCatImage }} locale={locale} />
+                </EditorialReveal>
+              );
+            })}
           </div>
         </div>
         {/* Subtle organic wave transition into Our Story matching mockup */}
@@ -221,10 +263,11 @@ export default async function HomePage({ params }: Props) {
             </div>
             <div className="story-photo">
               <Image
-                src="/images/story.webp"
+                src={storyPhotoSrc}
                 alt={locale === 'vi' ? 'Ảnh minh họa hai chú mèo bên cây xanh' : 'Illustrative photo of two cats in greenery'}
                 fill
                 sizes="(max-width: 768px) 94vw, 44vw"
+                unoptimized={storyPhotoSrc.startsWith('/backend/')}
                 className="story-blob-image"
               />
             </div>
@@ -354,6 +397,7 @@ export default async function HomePage({ params }: Props) {
                       alt={locale === 'vi' ? 'Hình ảnh mèo minh họa' : 'Illustrative cat photo'}
                       fill
                       sizes="(max-width: 600px) 42vw, (max-width: 1040px) 24vw, 14vw"
+                      unoptimized={actions[index].image.startsWith('/backend/')}
                       className="cover-image"
                     />
                   </div>

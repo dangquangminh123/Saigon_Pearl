@@ -13,6 +13,8 @@ import { articles } from '@/data/articles';
 import { newsCopy, topicForArticle, newsEditorial } from '@/data/news-editorial';
 import { isLocale, routeFor } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/site';
+import { fetchPublicFacebookPosts } from '@/lib/api/server';
+import { FacebookNewsSection } from './_components/FacebookPostCard';
 import { NewsExplorer } from './_components/NewsExplorer';
 import { NewsReveal } from './_components/NewsReveal';
 import styles from './news.module.css';
@@ -37,6 +39,7 @@ export default async function NewsPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const copy = newsCopy[locale];
+  const fbPostsResult = await fetchPublicFacebookPosts();
   const featured = articles[0];
   const remaining = featured
     ? articles.filter((item) => item.slug !== featured.slug)
@@ -196,6 +199,9 @@ export default async function NewsPage({ params }: Props) {
           </div>
         </NewsReveal>
       </section>
+
+      {/* 7. Dynamic Facebook Community Posts added via Admin Dashboard */}
+      <FacebookNewsSection locale={locale} result={fbPostsResult} />
     </div>
   );
 }
