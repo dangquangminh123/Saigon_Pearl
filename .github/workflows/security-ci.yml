@@ -2,7 +2,7 @@ name: Security & Quality CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'feature/**']
   pull_request:
     branches: [main]
 
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   verify-and-build:
-    name: Typecheck, i18n, Security Gates & Build
+    name: Frontend — Typecheck, i18n, Contracts, Security & Build
     runs-on: ubuntu-latest
     env:
       NEXT_PUBLIC_SITE_URL: https://saigonpearlpurrs.example
@@ -35,6 +35,9 @@ jobs:
       - name: Verify i18n dictionaries
         run: npm run verify:i18n
 
+      - name: Verify frontend/backend boundary & DTO contracts
+        run: npm run verify:contracts
+
       - name: Run TypeScript typecheck
         run: npm run typecheck
 
@@ -42,6 +45,49 @@ jobs:
         run: npm run verify:security
 
       - name: Build production bundle
+        run: npm run build
+
+  backend-verify-and-build:
+    name: Backend (NestJS) — Prisma, Typecheck, Unit/E2E & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      NODE_ENV: test
+      FRONTEND_ORIGIN: http://localhost:3000
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/saigon_purrs_test
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/saigon_purrs_test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies cleanly
+        run: npm ci
+
+      - name: Audit backend production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Generate Prisma Client
+        run: npx prisma generate
+
+      - name: Run backend TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run backend unit tests
+        run: npm test
+
+      - name: Run backend HTTP E2E & security guard tests
+        run: npm run test:e2e
+
+      - name: Build NestJS production bundle
         run: npm run build
 
   codeql:
