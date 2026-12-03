@@ -7,8 +7,6 @@ import {
   MessageCircleHeart,
   Home,
   Users,
-  AlertCircle,
-  ChevronDown,
   ArrowRight,
   PawPrint,
   PhoneCall,
@@ -89,45 +87,6 @@ export default async function JoinPage({ params }: Props) {
       title: 'Grow Together',
       desc: 'Join our community group, receive cat updates, and help spread this meaningful story far and wide.',
       icon: <HeartHandshake size={24} />,
-    },
-  ];
-
-  /* -------------------------------------------------------------------------
-     FAQs about joining
-     ----------------------------------------------------------------------- */
-  const faqs = isVi ? [
-    {
-      q: 'Tôi có thể tham gia tình nguyện từ xa cùng Saigon Purrs không?',
-      a: 'Hoàn toàn được! Chúng tôi chào đón mọi người yêu mèo ở khắp nơi. Một số vai trò như viết nội dung, dịch thuật hay thiết kế có thể thực hiện hoàn toàn từ xa mà không cần có mặt trực tiếp.',
-    },
-    {
-      q: 'Tôi bận rộn, chỉ có thể dành 1-2 giờ mỗi tuần được không?',
-      a: 'Mọi đóng góp đều quý giá. Một bức ảnh chân thực, một bài chia sẻ đúng lúc hay một lần đưa mèo đi khám đều tạo ra sự khác biệt lớn. Không cần phải tham gia toàn thời gian.',
-    },
-    {
-      q: 'Tôi có thể nhận nuôi tạm thời (foster) mà không nhận nuôi vĩnh viễn không?',
-      a: 'Được, và điều đó rất có ý nghĩa! Foster giúp các bé mèo hồi phục và làm quen với cuộc sống gia đình trước khi tìm được mái ấm lâu dài. Nhóm sẽ hỗ trợ thức ăn và hướng dẫn trong suốt giai đoạn này.',
-    },
-    {
-      q: 'Nếu tôi muốn đóng góp thức ăn hoặc vật dụng thì làm sao?',
-      a: 'Vui lòng liên hệ trước để biết nhu cầu thực tế hiện tại. Nhóm sẽ hướng dẫn loại thức ăn phù hợp và cách thức gửi hỗ trợ an toàn, bảo mật nơi sinh hoạt của các bé mèo.',
-    },
-  ] : [
-    {
-      q: 'Can I volunteer remotely with Saigon Purrs?',
-      a: 'Absolutely! We welcome cat lovers everywhere. Roles such as content writing, translation, and design can be done remotely without needing to be on-site.',
-    },
-    {
-      q: 'I can only spare 1-2 hours per week. Is that enough?',
-      a: 'Every contribution matters. A well-taken photo, a timely social share, or a vet transport run makes a huge difference. Full-time commitment is never required.',
-    },
-    {
-      q: 'Can I be a temporary foster without committing to permanent adoption?',
-      a: 'Yes, and it is incredibly meaningful! Fostering helps cats heal and learn household life before finding a permanent home. Our team provides food and guidance throughout.',
-    },
-    {
-      q: 'I want to donate food or supplies. How do I do that?',
-      a: 'Please contact us first to understand current real needs. We will guide you on the right food types and safe coordination options without exposing sensitive cat care areas.',
     },
   ];
 
@@ -255,39 +214,7 @@ export default async function JoinPage({ params }: Props) {
       </section>
 
       {/* ===================================================================
-          4. FAQ ACCORDION
-          =================================================================== */}
-      <section className={styles.faqSection}>
-        <div className={styles.container}>
-          <EditorialReveal className={styles.sectionHeader} y={18}>
-            <span className={styles.eyebrow}>
-              <AlertCircle size={15} />
-              {isVi ? 'Hỏi đáp nhanh' : 'FAQ'}
-            </span>
-            <h2 className={styles.sectionTitle}>
-              {isVi ? 'Câu Hỏi Thường Gặp Về Việc Tham Gia' : 'Common Questions About Getting Involved'}
-            </h2>
-          </EditorialReveal>
-          <div className={styles.faqList}>
-            {faqs.map((faq, idx) => (
-              <EditorialReveal key={idx} delay={idx * 0.04} y={14}>
-                <details className={styles.faqItem}>
-                  <summary className={styles.faqSummary}>
-                    <span>{faq.q}</span>
-                    <span className={styles.faqIcon}>
-                      <ChevronDown size={18} />
-                    </span>
-                  </summary>
-                  <p className={styles.faqBody}>{faq.a}</p>
-                </details>
-              </EditorialReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          6. BOTTOM CTA DARK CARD
+          4. BOTTOM CTA DARK CARD
           =================================================================== */}
       <section className={styles.ctaSection}>
         <div className={styles.container}>
