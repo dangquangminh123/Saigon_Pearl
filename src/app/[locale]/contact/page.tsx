@@ -10,8 +10,8 @@ import { EditorialReveal } from '@/components/motion/EditorialMotion';
 
 function FacebookIcon({ size = 16 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" stroke="none">
-      <path d="M15.2 4.5h2.6V1h-3.1C11.4 1 9.8 2.9 9.8 6.1v2.6H7v3.6h2.8V23h3.9V12.3h3.1l.6-3.6h-3.7V6.4c0-1.1.4-1.9 1.5-1.9z" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+      <path d="M14.8 4.5h2.6V1h-3.1C11 1 9.4 2.9 9.4 6.1v2.6H6.6v3.6h2.8V23h3.9V12.3h3.1l.6-3.6h-3.7V6.4c0-1.1.4-1.9 1.5-1.9z" />
     </svg>
   );
 }

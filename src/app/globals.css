@@ -1228,16 +1228,26 @@ img { display: block; }
   gap: 10px;
 }
 .social-icon-btn {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 0;
   background: #58504A;
   color: #FFFFFF;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  padding: 0;
+  flex-shrink: 0;
   transition: all 0.25s ease;
   text-decoration: none;
+}
+.social-icon-btn svg {
+  display: block;
+  margin: 0 !important;
+  color: currentColor !important;
+  flex-shrink: 0;
 }
 .social-icon-btn:hover {
   background: var(--brand-red);
@@ -1460,7 +1470,8 @@ img { display: block; }
   padding: 32px 28px;
   color: var(--forest);
 }
-.contact-aside svg {
+.contact-aside > svg {
+  display: block;
   color: var(--terracotta);
   margin-bottom: 16px;
 }
