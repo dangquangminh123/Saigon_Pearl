@@ -247,11 +247,23 @@
   pointer-events: none;
 }
 
-/* 4-Columns Grid (Wanzor style-2 layout, proportioned for editorial balance) */
+/* Centered 3-Columns Grid (adapts cleanly to 3, 2, or 1 filtered program) */
 .servicesGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1020px;
+  margin-inline: auto;
+  gap: 28px 24px;
+}
+
+.servicesGrid[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 672px;
+}
+
+.servicesGrid[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 324px;
 }
 
 /* Master Image Box (Elementor image-box-style-2) */
@@ -1084,8 +1096,15 @@
    10. RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1100px) {
-  .servicesGrid {
-    grid-template-columns: repeat(2, 1fr);
+  .servicesGrid,
+  .servicesGrid[data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 680px;
+    gap: 40px 24px;
+  }
+  .servicesGrid[data-count="1"] {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 340px;
     gap: 40px 24px;
   }
   .processGrid {
@@ -1107,7 +1126,9 @@
     font-size: 14.5px;
     margin-bottom: 22px;
   }
-  .servicesGrid {
+  .servicesGrid,
+  .servicesGrid[data-count="2"],
+  .servicesGrid[data-count="1"] {
     grid-template-columns: 1fr;
     max-width: 380px;
     margin: 0 auto;

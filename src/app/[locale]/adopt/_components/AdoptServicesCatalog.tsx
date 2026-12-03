@@ -4,14 +4,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  HeartHandshake,
   Stethoscope,
   ShieldCheck,
-  Home,
-  Gift,
-  Sparkles,
   FileCheck,
-  Users,
   ArrowRight,
   X,
   Send,
@@ -130,22 +125,12 @@ export function AdoptServicesCatalog({ content, locale }: Props) {
   // Icon mapping
   const renderIcon = (iconName: AdoptServiceItem['iconName'], size = 26) => {
     switch (iconName) {
-      case 'HeartHandshake':
-        return <HeartHandshake size={size} />;
       case 'Stethoscope':
         return <Stethoscope size={size} />;
       case 'ShieldCheck':
         return <ShieldCheck size={size} />;
-      case 'Home':
-        return <Home size={size} />;
-      case 'Gift':
-        return <Gift size={size} />;
-      case 'Sparkles':
-        return <Sparkles size={size} />;
       case 'FileCheck':
         return <FileCheck size={size} />;
-      case 'Users':
-        return <Users size={size} />;
       default:
         return <PawPrint size={size} />;
     }
@@ -165,7 +150,7 @@ export function AdoptServicesCatalog({ content, locale }: Props) {
               {locale === 'vi' ? 'Hệ thống hỗ trợ' : 'Support System'}
             </span>
             <h2 className={styles.sectionTitle}>
-              {locale === 'vi' ? '8 Chương Trình Kết Nối & Bảo Trợ Nhận Nuôi' : '8 Adoption & Welfare Support Programs'}
+              {locale === 'vi' ? 'Chương Trình Kết Nối & Bảo Trợ Nhận Nuôi' : 'Adoption & Welfare Support Programs'}
             </h2>
             <p className={styles.sectionSubtitle}>
               {locale === 'vi'
@@ -210,8 +195,8 @@ export function AdoptServicesCatalog({ content, locale }: Props) {
             })}
           </div>
 
-          {/* 4-Columns Grid */}
-          <motion.div layout className={styles.servicesGrid}>
+          {/* Centered 3-Columns Grid */}
+          <motion.div layout className={styles.servicesGrid} data-count={filteredServices.length}>
             <AnimatePresence mode="popLayout" initial={false}>
               {filteredServices.map((service, idx) => (
                 <motion.article

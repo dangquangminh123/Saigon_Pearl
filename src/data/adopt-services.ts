@@ -1,9 +1,9 @@
 export interface AdoptServiceItem {
   id: string;
-  category: 'medical' | 'consultation' | 'foster' | 'support';
+  category: 'medical' | 'support';
   tag: string;
   title: string;
-  iconName: 'HeartHandshake' | 'Stethoscope' | 'ShieldCheck' | 'Home' | 'Gift' | 'Sparkles' | 'FileCheck' | 'Users';
+  iconName: 'Stethoscope' | 'ShieldCheck' | 'FileCheck';
   image: string;
   shortDesc: string;
   badgeText: string;
@@ -111,32 +111,10 @@ export const adoptServicesVi: AdoptContent = {
   },
   filterTabs: [
     { id: 'all', label: 'Tất cả chương trình' },
-    { id: 'consultation', label: 'Tư vấn & Ghép đôi' },
     { id: 'medical', label: 'Y tế & Triệt sản' },
-    { id: 'foster', label: 'Foster & Xã hội hóa' },
     { id: 'support', label: 'Hỗ trợ & Hậu nhận nuôi' },
   ],
   services: [
-    {
-      id: 'matchmaking',
-      category: 'consultation',
-      tag: 'Kết nối gia đình',
-      title: 'Tư Vấn &\nGhép Đôi Phù Hợp',
-      iconName: 'HeartHandshake',
-      image: '/images/cat-mochi.webp',
-      badgeText: 'Thấu hiểu tính cách',
-      shortDesc: 'Tìm kiếm bé mèo có tính cách, độ tuổi và mức độ năng động tương thích nhất với lối sống và không gian căn hộ của bạn.',
-      fullDetails: {
-        overview: 'Không phải bé mèo nào cũng thích hợp với mọi môi trường. Nhóm cứu hộ Saigon Purrs dành thời gian quan sát thói quen, mức độ nhút nhát hay hiếu động của từng bé để tư vấn người bạn bốn chân phù hợp nhất với gia đình bạn.',
-        highlights: [
-          'Phân tích điều kiện sống: căn hộ chung cư, nhà phố có ban công, thời gian bạn ở nhà.',
-          'Đánh giá tương thích với trẻ nhỏ, người cao tuổi hoặc thú cưng hiện có trong nhà.',
-          'Hỗ trợ buổi gặp mặt thử trực tiếp tại Saigon Purrs trước khi quyết định nhận nuôi.',
-        ],
-        commitment: 'Chúng tôi ưu tiên sự hòa hợp dài lâu để tránh tối đa trường hợp bé bị trả lại gây sang chấn tâm lý.',
-        tips: 'Hãy chia sẻ chân thực về lịch làm việc và kỳ vọng của bạn, đội ngũ sẽ tìm đúng người bạn tri kỷ cho bạn.',
-      },
-    },
     {
       id: 'medical-clearance',
       category: 'medical',
@@ -178,66 +156,6 @@ export const adoptServicesVi: AdoptContent = {
       },
     },
     {
-      id: 'foster-care',
-      category: 'foster',
-      tag: 'Hơi ấm gia đình',
-      title: 'Nhà Nuôi Tạm\n& Xã Hội Hóa',
-      iconName: 'Home',
-      image: '/images/cat-oreo.webp',
-      badgeText: 'Phục hồi tâm lý',
-      shortDesc: 'Mạng lưới gia đình cư dân nhận nuôi tạm (foster), giúp các bé làm quen với tiếng người, tiếng máy hút bụi và nếp sống trong nhà.',
-      fullDetails: {
-        overview: 'Nhiều bé mèo hoang từng sợ người hoặc hoảng loạn sau tai nạn. Giai đoạn foster trong nhà cư dân chính là liều thuốc chữa lành tuyệt vời nhất để bé mở lòng tin tưởng con người.',
-        highlights: [
-          'Luyện thói quen đi vệ sinh đúng chậu cát 100%.',
-          'Làm quen với đồ đạc, tiếng ồn gia đình và việc được bế ẵm, chải lông mỗi ngày.',
-          'Ghi chép chi tiết tính nết, món ăn yêu thích và tật xấu nhỏ để báo trước cho người nhận nuôi.',
-        ],
-        commitment: 'Đảm bảo bé mèo khi về nhà bạn đã hoàn toàn sẵn sàng trở thành thành viên gia đình hạnh phúc.',
-        tips: 'Cư dân Saigon Purrs có thể đăng ký làm gia đình foster ngắn hạn để giúp đỡ nhóm cứu hộ.',
-      },
-    },
-    {
-      id: 'starter-kit',
-      category: 'support',
-      tag: 'Hành trang về nhà',
-      title: 'Gói Quà Khởi Đầu\n& Dinh Dưỡng Quen',
-      iconName: 'Gift',
-      image: '/images/cta-care.webp',
-      badgeText: 'Quà tặng tân gia',
-      shortDesc: 'Tặng kèm thức ăn hạt quen thuộc của bé, cát vệ sinh sinh học, món đồ chơi thân quen và cẩm nang hướng dẫn tuần đầu tiên.',
-      fullDetails: {
-        overview: 'Đổi môi trường sống dễ làm mèo bị căng thẳng và rối loạn tiêu hóa. Gói starter kit của cộng đồng giúp bé cảm nhận được sự thân thuộc ngay trong những ngày đầu tiên về nhà mới.',
-        highlights: [
-          'Túi thức ăn hạt và pate đúng loại bé đang ăn tại trạm cứu hộ đủ dùng trong 1-2 tuần.',
-          'Món đồ chơi hoặc chiếc khăn lót ổ quen mùi giúp bé bớt bỡ ngỡ trong phòng mới.',
-          'Cẩm nang in màu "Tuần đầu tiên đón mèo về nhà: Những điều nên và không nên làm".',
-        ],
-        commitment: 'Miễn phí hoàn toàn như một món quà mừng tân gia ấm áp từ cư dân Saigon Purrs gửi tới bạn và bé.',
-        tips: 'Trộn dần thức ăn mới với thức ăn cũ trong 7 ngày để hệ tiêu hóa của bé thích nghi tốt nhất.',
-      },
-    },
-    {
-      id: 'behavior-guide',
-      category: 'consultation',
-      tag: 'Thích nghi êm dịu',
-      title: 'Hướng Dẫn Hòa Nhập\n& Hành Vi Thú Cưng',
-      iconName: 'Sparkles',
-      image: '/images/cat-mochi.webp',
-      badgeText: 'Quy tắc 3-3-3',
-      shortDesc: 'Áp dụng quy tắc vàng 3 ngày – 3 tuần – 3 tháng để giúp bé mèo mới vượt qua sợ hãi và chung sống hòa thuận với thú cưng cũ.',
-      fullDetails: {
-        overview: 'Nuôi mèo là cả một nghệ thuật lắng nghe ngôn ngữ cơ thể. Đội ngũ tình nguyện viên sẽ hướng dẫn bạn phương pháp cách ly an toàn ban đầu và từng bước giới thiệu bé với các thành viên khác.',
-        highlights: [
-          'Quy tắc 3 ngày đầu xả stress trong không gian phòng kín yên tĩnh.',
-          'Kỹ thuật tráo mùi hương (scent swapping) để mèo cũ và mèo mới làm quen nhau không cắn xé.',
-          'Cách nhận biết dấu hiệu căng thẳng (tai cụp, đuôi vẫy mạnh, trốn gầm giường) và cách giải tỏa.',
-        ],
-        commitment: 'Luôn túc trực qua Zalo/Điện thoại để gỡ rối các khúc mắc tâm lý của bé trong tháng đầu.',
-        tips: 'Đừng vội vàng bế ẵm hay ép bé ra ngoài; sự kiên nhẫn dịu dàng sẽ được đền đáp bằng tình yêu vô điều kiện.',
-      },
-    },
-    {
       id: 'transparent-agreement',
       category: 'support',
       tag: 'Trách nhiệm cam kết',
@@ -255,26 +173,6 @@ export const adoptServicesVi: AdoptContent = {
         ],
         commitment: 'Mọi hoạt động đều vì lợi ích cao nhất của bé mèo, minh bạch trước cộng đồng.',
         tips: 'Chuẩn bị trước ảnh chụp ban công đã có lưới bảo vệ để hồ sơ nhận nuôi được duyệt nhanh chóng.',
-      },
-    },
-    {
-      id: 'lifelong-network',
-      category: 'support',
-      tag: 'Cộng đồng đồng hành',
-      title: 'Mạng Lưới Hỗ Trợ\nTrọn Đời Sau Nhận Nuôi',
-      iconName: 'Users',
-      image: '/images/cta-community.webp',
-      badgeText: 'Luôn bên bạn',
-      shortDesc: 'Gia nhập nhóm cư dân yêu mèo Saigon Purrs, chia sẻ kinh nghiệm nuôi dạy, kết nối bác sĩ thú y thân thiết và cứu trợ khẩn cấp.',
-      fullDetails: {
-        overview: 'Khi nhận nuôi một bé mèo từ Saigon Purrs, bạn chính thức trở thành một phần của gia đình chung chúng tôi. Nhóm Zalo gắn kết thường xuyên chia sẻ hình ảnh lớn lên của các bé.',
-        highlights: [
-          'Cộng đồng hơn 200 cư dân yêu mèo sẵn sàng hỗ trợ trông hộ (cat-sitting) khi bạn đi du lịch hoặc công tác.',
-          'Danh sách phòng khám thú y đối tác có chính sách trợ giá khám chữa bệnh cho mèo cứu hộ Saigon Purrs.',
-          'Gặp gỡ giao lưu định kỳ và cùng tham gia các chiến dịch chăm sóc mèo trong khu dân cư.',
-        ],
-        commitment: 'Bạn không bao giờ phải đơn độc trên hành trình chăm sóc người bạn bốn chân.',
-        tips: 'Hãy gửi ảnh cập nhật của bé lên nhóm cộng đồng; đó là niềm động viên lớn nhất đối với các tình nguyện viên!',
       },
     },
   ],
@@ -338,12 +236,10 @@ export const adoptServicesVi: AdoptContent = {
     description: 'Nhập thông tin bên dưới để chuẩn bị nội dung đăng ký ngay trên trình duyệt của bạn trước khi gửi qua kênh liên hệ chính thức của nhóm.',
     namePlaceholder: 'Họ và tên của bạn',
     contactPlaceholder: 'Số điện thoại / Zalo hoặc Email',
-    preferencePlaceholder: 'Nhu cầu của bạn (nhận nuôi / foster / cần tư vấn)',
+    preferencePlaceholder: 'Nhu cầu của bạn (nhận nuôi)',
     preferences: [
       'Muốn nhận nuôi mèo con (dưới 6 tháng)',
       'Muốn nhận nuôi mèo trưởng thành (ngoan, điềm tĩnh)',
-      'Đăng ký làm gia đình foster tạm thời',
-      'Cần tư vấn thêm về điều kiện nhận nuôi',
     ],
     submitButton: 'Soạn Nội Dung Đăng Ký',
     successMessage: 'Bạn đã hoàn tất biểu mẫu trên trình duyệt; thông tin CHƯA được tự động gửi hoặc lưu lên máy chủ. Vui lòng sao chép nội dung bên dưới hoặc gửi qua ứng dụng email khi kênh tiếp nhận chính thức được công bố.',
@@ -402,32 +298,10 @@ export const adoptServicesEn: AdoptContent = {
   },
   filterTabs: [
     { id: 'all', label: 'All Programs' },
-    { id: 'consultation', label: 'Consultation & Matching' },
     { id: 'medical', label: 'Medical & TNR' },
-    { id: 'foster', label: 'Foster & Socialization' },
     { id: 'support', label: 'Aftercare & Community' },
   ],
   services: [
-    {
-      id: 'matchmaking',
-      category: 'consultation',
-      tag: 'Family Connection',
-      title: 'Consultation &\nPerfect Matchmaking',
-      iconName: 'HeartHandshake',
-      image: '/images/cat-mochi.webp',
-      badgeText: 'Personality First',
-      shortDesc: 'Finding a cat whose personality, energy level, and age perfectly align with your apartment lifestyle and family routine.',
-      fullDetails: {
-        overview: 'Not every cat fits every household. Our team observes each cat’s unique habits and temperament to introduce the most compatible companion for you.',
-        highlights: [
-          'Living condition analysis: condo layout, balcony safety, hours spent at home.',
-          'Compatibility assessment with kids, elders, or existing pets in your house.',
-          'Pre-adoption meet-and-greet in Saigon Purrs before finalizing.',
-        ],
-        commitment: 'We prioritize long-term compatibility to prevent behavioral distress or returns.',
-        tips: 'Be transparent about your routine and expectations so we can guide you to the right furry soulmate.',
-      },
-    },
     {
       id: 'medical-clearance',
       category: 'medical',
@@ -469,66 +343,6 @@ export const adoptServicesEn: AdoptContent = {
       },
     },
     {
-      id: 'foster-care',
-      category: 'foster',
-      tag: 'Home Warmth',
-      title: 'Temporary Foster\n& Socialization',
-      iconName: 'Home',
-      image: '/images/cat-oreo.webp',
-      badgeText: 'Emotional Healing',
-      shortDesc: 'A network of resident foster homes helps cats get accustomed to human voices, home appliances, and peaceful indoor life.',
-      fullDetails: {
-        overview: 'Stray cats may initially fear humans. Being fostered in home environments heals past trauma and teaches them to trust human touch again.',
-        highlights: [
-          '100% litter box reliability training in home settings.',
-          'Acclimatization to daily household noises, grooming, and human handling.',
-          'Detailed notes on individual quirks and dietary preferences.',
-        ],
-        commitment: 'Ensuring your new companion arrives confident, loved, and ready to bond.',
-        tips: 'Saigon Purrs residents can apply to become temporary foster parents.',
-      },
-    },
-    {
-      id: 'starter-kit',
-      category: 'support',
-      tag: 'Homecoming Pack',
-      title: 'Adoption Starter Kit\n& Familiar Nutrition',
-      iconName: 'Gift',
-      image: '/images/cta-care.webp',
-      badgeText: 'Housewarming Gift',
-      shortDesc: 'Complimentary starter pack containing familiar kibble, eco litter, favorite toy, and a 7-day adjustment handbook.',
-      fullDetails: {
-        overview: 'Sudden dietary or environmental changes cause stress and stomach upset. Our starter kit provides comfort and familiar scents during the first crucial week.',
-        highlights: [
-          'A 1-2 week supply of familiar food and canned pate.',
-          'Familiar scent towel or toy from their foster home to ease transition anxiety.',
-          'Illustrated "First Week at Home: Do’s & Don’ts" guide.',
-        ],
-        commitment: 'Provided entirely free as a housewarming gesture from our resident group.',
-        tips: 'Transition to any new diet gradually over 7 days to preserve healthy digestion.',
-      },
-    },
-    {
-      id: 'behavior-guide',
-      category: 'consultation',
-      tag: 'Smooth Transition',
-      title: 'Acclimation Strategy\n& Behavioral Support',
-      iconName: 'Sparkles',
-      image: '/images/cat-mochi.webp',
-      badgeText: '3-3-3 Rule',
-      shortDesc: 'Applying the 3 days – 3 weeks – 3 months rule to help the cat relax and integrate harmoniously with existing family pets.',
-      fullDetails: {
-        overview: 'Feline bonding requires gentle patience. Our volunteer team guides you through safe room setup and scent swapping techniques.',
-        highlights: [
-          '3-day quiet isolation protocol for decompression.',
-          'Scent swapping routine to introduce new and existing pets peacefully.',
-          'Recognizing body language (flattened ears, tail swishes) and soothing remedies.',
-        ],
-        commitment: 'Available via WhatsApp/Zalo to troubleshoot behavioral adjustments.',
-        tips: 'Never rush direct contact; gentle patience unlocks boundless feline affection.',
-      },
-    },
-    {
       id: 'transparent-agreement',
       category: 'support',
       tag: 'Responsible Oath',
@@ -546,26 +360,6 @@ export const adoptServicesEn: AdoptContent = {
         ],
         commitment: 'Everything is governed solely by animal welfare and transparency.',
         tips: 'Prepare photos of your secured balcony or window mesh for prompt application review.',
-      },
-    },
-    {
-      id: 'lifelong-network',
-      category: 'support',
-      tag: 'Community Bond',
-      title: 'Lifelong Resident\nSupport Network',
-      iconName: 'Users',
-      image: '/images/cta-community.webp',
-      badgeText: 'Always With You',
-      shortDesc: 'Join our warm community of over 200 Saigon Purrs cat lovers for pet-sitting swaps, clinic discounts, and lifelong advice.',
-      fullDetails: {
-        overview: 'Adopting from Saigon Purrs makes you part of our extended family. Our community chat connects you with experienced neighbours and reliable vets.',
-        highlights: [
-          'A network of 200+ local neighbors ready for vacation cat-sitting swaps.',
-          'Special clinic discounts at trusted veterinary partners.',
-          'Regular community meetups and celebration of adoption updates.',
-        ],
-        commitment: 'You will never navigate feline parenthood alone.',
-        tips: 'Sharing photos of your cat’s progress is the greatest reward for our rescue team!',
       },
     },
   ],
@@ -629,12 +423,10 @@ export const adoptServicesEn: AdoptContent = {
     description: 'Fill in your details below to compose your adoption or foster inquiry locally in your browser before sending it through our official contact channel.',
     namePlaceholder: 'Your full name',
     contactPlaceholder: 'Phone number / WhatsApp or Email',
-    preferencePlaceholder: 'Your interest (adoption / fostering / guidance)',
+    preferencePlaceholder: 'Your interest (adoption)',
     preferences: [
       'Adopt a playful kitten (under 6 months)',
       'Adopt a calm adult cat',
-      'Register as a temporary foster family',
-      'Need adoption consultation first',
     ],
     submitButton: 'Prepare Inquiry Text',
     successMessage: 'You have completed the form in your browser; your information has NOT been automatically sent or stored on a server. Please copy the prepared text below or send it via your email app once an official contact channel is published.',
