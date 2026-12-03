@@ -47,9 +47,9 @@ export const aboutStory: Record<Locale, StoryCopy> = {
     lead: 'Mỗi bé mèo đều xứng đáng được sống an toàn, được chăm sóc tử tế và có cơ hội tìm thấy mái ấm.',
     heroFootnote: 'Every Paw Deserves a Home.',
     introEyebrow: 'CHÚNG MÌNH LÀ AI?',
-    introTitle: 'Một cộng đồng bắt đầu ngay nơi chúng ta sống.',
+    introTitle: 'Một cộng đồng bắt đầu từ lòng yêu thương.',
     introText: [
-      'Saigon Purrs là một sáng kiến cộng đồng phi lợi nhuận hướng tới kết nối cư dân yêu mèo tại Saigon Purrs, TP. Hồ Chí Minh.',
+      'Saigon Purrs là một sáng kiến cộng đồng phi lợi nhuận hướng tới kết nối những người yêu mèo giàu lòng nhân ái.',
       'Chúng mình mong muốn cùng nhau hỗ trợ mèo cộng đồng bằng những việc thiết thực: quan sát đúng cách, kết nối chăm sóc y tế khi cần, tìm người nuôi dưỡng và chia sẻ thông tin có trách nhiệm.',
       'Đây không chỉ là câu chuyện cứu hộ. Đó còn là cách hàng xóm tin tưởng, tôn trọng và hỗ trợ nhau vì những sinh linh bé nhỏ.',
     ],
@@ -104,9 +104,9 @@ export const aboutStory: Record<Locale, StoryCopy> = {
     lead: 'Every cat deserves safety, compassionate care, and a chance to find a loving home.',
     heroFootnote: 'Every Paw Deserves a Home.',
     introEyebrow: 'WHO WE ARE',
-    introTitle: 'A community that starts where we live.',
+    introTitle: 'A community built on everyday kindness.',
     introText: [
-      'Saigon Purrs is a nonprofit community initiative designed to bring cat-loving residents together in Saigon Purrs, Ho Chi Minh City.',
+      'Saigon Purrs is a nonprofit community initiative designed to bring compassionate cat lovers together.',
       'We hope to support community cats through practical acts: safe observation, appropriate veterinary connections, foster care and responsible information sharing.',
       'This is more than rescue. It is about building trust and solidarity among neighbors, with compassion for every little life.',
     ],

@@ -186,7 +186,7 @@ export function AdoptServicesCatalog({ content, locale }: Props) {
                     <motion.span
                       layoutId="adoptFilterPill"
                       className={styles.filterPillBg}
-                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      transition={{ type: 'spring', stiffness: 520, damping: 38, mass: 0.6 }}
                     />
                   )}
                   <span style={{ position: 'relative', zIndex: 1 }}>{tab.label}</span>
@@ -195,69 +195,72 @@ export function AdoptServicesCatalog({ content, locale }: Props) {
             })}
           </div>
 
-          {/* Centered 3-Columns Grid */}
-          <motion.div layout className={styles.servicesGrid} data-count={filteredServices.length}>
+          {/* Centered GPU-Composited Flex Grid */}
+          <div className={styles.servicesGrid}>
             <AnimatePresence mode="popLayout" initial={false}>
-              {filteredServices.map((service, idx) => (
-                <motion.article
+              {filteredServices.map((service) => (
+                <motion.div
                   key={service.id}
-                  layout={!shouldReduce}
-                  initial={shouldReduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
+                  layout={shouldReduce ? false : 'position'}
+                  initial={shouldReduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={
                     shouldReduce
                       ? { opacity: 0 }
-                      : { opacity: 0, scale: 0.95, transition: { duration: 0.16, ease: [0.4, 0, 1, 1] } }
+                      : { opacity: 0, y: -6, scale: 0.96, transition: { duration: 0.16, ease: [0.32, 0, 0.67, 0] } }
                   }
                   transition={{
-                    duration: 0.28,
-                    delay: shouldReduce ? 0 : Math.min(idx * 0.035, 0.2),
-                    ease: [0.22, 1, 0.36, 1],
+                    layout: { type: 'spring', stiffness: 460, damping: 36, mass: 0.65 },
+                    opacity: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+                    scale: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
+                    y: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
                   }}
-                  className={styles.masterImageBox}
+                  className={styles.serviceMotionCell}
                 >
-                  {/* Thumb on top (circle) */}
-                  <div className={styles.thumb}>
-                    <div className={styles.thumbInner}>
-                      <Image
-                        src={service.image}
-                        alt={service.title}
-                        width={240}
-                        height={240}
-                        className={styles.thumbImg}
-                        loading="lazy"
-                      />
-                    </div>
-                    {/* Badge Icon on edge */}
-                    <div className={styles.iconWrap}>
-                      <div className={styles.masterIcon} title={service.tag}>
-                        {renderIcon(service.iconName, 22)}
+                  <article className={styles.masterImageBox}>
+                    {/* Thumb on top (circle) */}
+                    <div className={styles.thumb}>
+                      <div className={styles.thumbInner}>
+                        <Image
+                          src={service.image}
+                          alt={service.title}
+                          width={240}
+                          height={240}
+                          className={styles.thumbImg}
+                          loading="lazy"
+                        />
+                      </div>
+                      {/* Badge Icon on edge */}
+                      <div className={styles.iconWrap}>
+                        <div className={styles.masterIcon} title={service.tag}>
+                          {renderIcon(service.iconName, 22)}
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Content body */}
-                  <div className={`${styles.contentWrap} sp-sheen-surface`}>
-                    <span className={styles.cardTag}>{service.tag}</span>
-                    <h3 className={styles.headline}>{service.title}</h3>
-                    <p className={styles.desc}>{service.shortDesc}</p>
+                    {/* Content body */}
+                    <div className={`${styles.contentWrap} sp-sheen-surface`}>
+                      <span className={styles.cardTag}>{service.tag}</span>
+                      <h3 className={styles.headline}>{service.title}</h3>
+                      <p className={styles.desc}>{service.shortDesc}</p>
 
-                    {/* Button at bottom revealed on hover */}
-                    <div className={styles.urlWrap}>
-                      <button
-                        type="button"
-                        className={styles.masterButton}
-                        onClick={() => setSelectedService(service)}
-                      >
-                        <span>{locale === 'vi' ? 'Xem chi tiết' : 'Learn More'}</span>
-                        <ArrowRight size={15} />
-                      </button>
+                      {/* Button at bottom */}
+                      <div className={styles.urlWrap}>
+                        <button
+                          type="button"
+                          className={styles.masterButton}
+                          onClick={() => setSelectedService(service)}
+                        >
+                          <span>{locale === 'vi' ? 'Xem chi tiết' : 'Learn More'}</span>
+                          <ArrowRight size={15} />
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                </motion.article>
+                  </article>
+                </motion.div>
               ))}
             </AnimatePresence>
-          </motion.div>
+          </div>
         </div>
       </section>
 

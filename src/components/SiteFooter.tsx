@@ -1,32 +1,15 @@
 import Link from 'next/link';
-import { Heart } from 'lucide-react';
+import { Heart, Mail } from 'lucide-react';
 import { Brand } from './Brand';
 import { navigation } from '@/lib/nav';
 import { routeFor, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/lib/dictionaries';
-
-function InstagramIcon({ size = 18 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
+import { contactEmail } from '@/lib/site';
 
 function FacebookIcon({ size = 18 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" stroke="none">
       <path d="M15.2 4.5h2.6V1h-3.1C11.4 1 9.8 2.9 9.8 6.1v2.6H7v3.6h2.8V23h3.9V12.3h3.1l.6-3.6h-3.7V6.4c0-1.1.4-1.9 1.5-1.9z" />
-    </svg>
-  );
-}
-
-function YoutubeIcon({ size = 18 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" stroke="none">
-      <path d="M21.8 7.2a2.7 2.7 0 0 0-1.9-1.9C18.2 4.8 12 4.8 12 4.8s-6.2 0-7.9.5a2.7 2.7 0 0 0-1.9 1.9C1.8 8.9 1.8 12 1.8 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.9.5 7.9.5s6.2 0 7.9-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.3V8.7L15.6 12 10 15.3z" />
     </svg>
   );
 }
@@ -52,6 +35,7 @@ function BotanicalCorner({ flip = false }: { flip?: boolean }) {
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const footerNav = navigation.filter((item) => item.key !== 'support' && item.key !== 'cats');
+  const gmailHref = contactEmail ? `mailto:${contactEmail}` : 'mailto:saigonpurrs@gmail.com';
 
   return (
     <footer className="site-footer">
@@ -67,14 +51,11 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           ))}
         </nav>
         <div className="footer-socials" aria-label="Social links">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-icon-btn" aria-label="Instagram">
-            <InstagramIcon size={17} />
-          </a>
           <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-icon-btn" aria-label="Facebook">
             <FacebookIcon size={16} />
           </a>
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon-btn" aria-label="Youtube">
-            <YoutubeIcon size={17} />
+          <a href={gmailHref} className="social-icon-btn" aria-label="Gmail">
+            <Mail size={16} strokeWidth={2} />
           </a>
         </div>
       </div>

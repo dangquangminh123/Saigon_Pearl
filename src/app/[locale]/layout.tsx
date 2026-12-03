@@ -36,7 +36,6 @@ export default async function LocaleLayout({ children, params }: {
     url: `${siteUrl()}/${locale}`,
     description: t.meta.home[1],
     slogan: 'Every Paw Deserves a Home.',
-    areaServed: { '@type': 'Place', name: 'Saigon Pearl, Ho Chi Minh City, Vietnam' },
     availableLanguage: ['Vietnamese', 'English'],
   };
   return (

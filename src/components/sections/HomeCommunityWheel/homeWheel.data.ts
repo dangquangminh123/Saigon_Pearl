@@ -31,23 +31,23 @@ export const homeWheelCopy: Record<Locale, {
 }> = {
   vi: {
     eyebrow: 'SAIGON PURRS · EVERY PAW DESERVES A HOME',
-    title: '8 cách chung tay vì mèo hoang tại Saigon Pearl',
+    title: '8 cách chung tay vì mèo hoang cùng Saigon Purrs',
     description:
       'Từ phát hiện một bé mèo cần giúp đỡ đến chăm sóc và kết nối nhận nuôi: mỗi hành động nhỏ đều có thể góp phần tạo nên một mái ấm an toàn.',
     center: 'Saigon Purrs',
     centerTagline: 'Mỗi bé mèo xứng đáng có một mái ấm',
     detailLabel: 'Tìm hiểu thêm',
-    imageLabel: 'Sơ đồ tám hoạt động cộng đồng giúp cứu hộ, chăm sóc và kết nối nhận nuôi mèo tại Saigon Pearl',
+    imageLabel: 'Sơ đồ tám hoạt động cộng đồng giúp cứu hộ, chăm sóc và kết nối nhận nuôi mèo cùng Saigon Purrs',
   },
   en: {
     eyebrow: 'SAIGON PURRS · EVERY PAW DESERVES A HOME',
-    title: '8 ways to help community cats at Saigon Pearl',
+    title: '8 ways to help community cats with Saigon Purrs',
     description:
       'From noticing a cat in need to providing care and connecting responsible adopters, every small action can help create a safer future.',
     center: 'Saigon Purrs',
     centerTagline: 'Every Paw Deserves a Home.',
     detailLabel: 'Learn more',
-    imageLabel: 'Eight-part community infographic on rescuing, caring for, and finding homes for cats in Saigon Pearl',
+    imageLabel: 'Eight-part community infographic on rescuing, caring for, and finding homes for cats with Saigon Purrs',
   },
 };
 

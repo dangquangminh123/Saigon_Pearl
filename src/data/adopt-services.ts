@@ -125,7 +125,7 @@ export const adoptServicesVi: AdoptContent = {
       badgeText: '100% Khỏe mạnh',
       shortDesc: '100% các bé mèo được bác sĩ thú y thăm khám kỹ lưỡng, xét nghiệm bệnh truyền nhiễm, tẩy giun sán và tiêm ngừa trước khi về nhà mới.',
       fullDetails: {
-        overview: 'Mỗi bé mèo khi được cứu hộ từ bụi cây hay hầm xe Saigon Purrs đều được đưa thẳng tới phòng khám thú y đối tác để cách ly kiểm dịch, chữa trị triệt để các bệnh ngoài da và hô hấp.',
+        overview: 'Mỗi bé mèo sau khi được cứu hộ đều được đưa thẳng tới phòng khám thú y đối tác để cách ly kiểm dịch, chữa trị triệt để các bệnh ngoài da và hô hấp.',
         highlights: [
           'Xét nghiệm nhanh FPV (giảm bạch cầu), FeLV (ung thư bạch cầu) và FIV (suy giảm miễn dịch).',
           'Tẩy sạch ve rận, bọ chét bằng thuốc nhỏ gáy định kỳ và xổ giun sán đường ruột.',
@@ -168,7 +168,7 @@ export const adoptServicesVi: AdoptContent = {
         overview: 'Hợp đồng nhận nuôi phi thương mại nhằm khẳng định trách nhiệm nhân đạo: cam kết làm lưới an toàn ban công, không thả rông, không bán lại và cho phép cứu hộ nhận lại nếu hoàn cảnh gia đình thay đổi bất khả kháng.',
         highlights: [
           'Không phát sinh bất kỳ khoản phí thương mại nào đối với việc nhận nuôi.',
-          'Quy định rõ ràng về an toàn ban công / cửa sổ căn hộ cao tầng tại TP.HCM.',
+          'Quy định rõ ràng về an toàn ban công / cửa sổ đối với căn hộ cao tầng.',
           'Quyền được hỗ trợ trọn đời: nếu người nhận nuôi gặp biến cố không thể tiếp tục chăm sóc, nhóm sẽ nhận lại bé mà không phán xét.',
         ],
         commitment: 'Mọi hoạt động đều vì lợi ích cao nhất của bé mèo, minh bạch trước cộng đồng.',
@@ -257,8 +257,8 @@ export const adoptServicesVi: AdoptContent = {
         a: 'Hoàn toàn KHÔNG mất phí mua bán mèo. Dự án hoạt động 100% phi lợi nhuận vì phúc lợi động vật. Chi phí cứu hộ, khám bệnh và triệt sản ban đầu đều do quỹ cư dân và mạnh thường quân tài trợ.',
       },
       {
-        q: 'Tôi ở các quận khác trong TP.HCM thì có được nhận nuôi không?',
-        a: 'ĐƯỢC. Chúng tôi chào đón tất cả các gia đình và bạn trẻ có tình yêu thương tại TP.HCM và các khu vực lân cận, miễn là bạn đáp ứng được tiêu chí an toàn (lưới ban công, nuôi trong nhà, cam kết yêu thương).',
+        q: 'Tôi ở xa thì có thể đăng ký nhận nuôi không?',
+        a: 'ĐƯỢC. Chúng tôi chào đón tất cả các gia đình và bạn trẻ có tình yêu thương, miễn là thuận tiện trao đổi trực tiếp và đáp ứng tiêu chí an toàn (lưới ban công, nuôi trong nhà, cam kết yêu thương).',
       },
       {
         q: 'Nếu mèo mới về nhà không hòa thuận với thú cưng cũ thì làm sao?',
@@ -312,7 +312,7 @@ export const adoptServicesEn: AdoptContent = {
       badgeText: '100% Vet Cleared',
       shortDesc: 'Every rescued cat undergoes thorough veterinary checks, viral screenings, deworming, and core vaccination before placement.',
       fullDetails: {
-        overview: 'Cats rescued from basements or landscaping are immediately admitted to our partner clinic for medical quarantine and treatment of any health concerns.',
+        overview: 'Every rescued cat is immediately admitted to our partner veterinary clinic for medical quarantine and treatment of any health concerns.',
         highlights: [
           'Rapid testing for FPV (Panleukopenia), FeLV, and FIV.',
           'Comprehensive external flea/tick treatment and internal parasite deworming.',
@@ -444,8 +444,8 @@ export const adoptServicesEn: AdoptContent = {
         a: 'Absolutely ZERO commercial adoption fee. We operate 100% non-profit. All rescue, vet care, and sterilization costs are covered by community donations.',
       },
       {
-        q: 'Can I adopt from other districts in Ho Chi Minh City?',
-        a: 'YES! We warmly welcome adopters across Ho Chi Minh City and nearby areas, as long as you meet our indoor safety standards (balcony netting, loving commitment).',
+        q: 'Can I still apply to adopt if I live further away?',
+        a: 'YES! We warmly welcome loving adopters wherever direct coordination is practical, as long as you meet our indoor safety standards (balcony netting, loving commitment).',
       },
       {
         q: 'What if the new cat does not get along with my existing pets?',

@@ -97,8 +97,8 @@ export default async function JoinPage({ params }: Props) {
      ----------------------------------------------------------------------- */
   const faqs = isVi ? [
     {
-      q: 'Tôi ở khu vực khác trong TP.HCM có thể tình nguyện cùng Saigon Purrs không?',
-      a: 'Hoàn toàn được! Chúng tôi chào đón mọi người yêu mèo tại TP.HCM. Một số vai trò như chụp ảnh, viết nội dung hay thiết kế có thể thực hiện hoàn toàn từ xa mà không cần có mặt trực tiếp.',
+      q: 'Tôi có thể tham gia tình nguyện từ xa cùng Saigon Purrs không?',
+      a: 'Hoàn toàn được! Chúng tôi chào đón mọi người yêu mèo ở khắp nơi. Một số vai trò như viết nội dung, dịch thuật hay thiết kế có thể thực hiện hoàn toàn từ xa mà không cần có mặt trực tiếp.',
     },
     {
       q: 'Tôi bận rộn, chỉ có thể dành 1-2 giờ mỗi tuần được không?',
@@ -110,12 +110,12 @@ export default async function JoinPage({ params }: Props) {
     },
     {
       q: 'Nếu tôi muốn đóng góp thức ăn hoặc vật dụng thì làm sao?',
-      a: 'Vui lòng liên hệ trước để biết nhu cầu thực tế hiện tại. Nhóm sẽ hướng dẫn loại thức ăn phù hợp, địa điểm và thời gian thuận tiện để trao nhận, đảm bảo không lãng phí đồ đạc.',
+      a: 'Vui lòng liên hệ trước để biết nhu cầu thực tế hiện tại. Nhóm sẽ hướng dẫn loại thức ăn phù hợp và cách thức gửi hỗ trợ an toàn, bảo mật nơi sinh hoạt của các bé mèo.',
     },
   ] : [
     {
-      q: 'Can I volunteer with Saigon Purrs from other areas in HCMC?',
-      a: 'Absolutely! We welcome cat lovers across HCMC. Some roles — photography, content writing, design — can be done remotely without needing to be on-site.',
+      q: 'Can I volunteer remotely with Saigon Purrs?',
+      a: 'Absolutely! We welcome cat lovers everywhere. Roles such as content writing, translation, and design can be done remotely without needing to be on-site.',
     },
     {
       q: 'I can only spare 1-2 hours per week. Is that enough?',
@@ -127,7 +127,7 @@ export default async function JoinPage({ params }: Props) {
     },
     {
       q: 'I want to donate food or supplies. How do I do that?',
-      a: 'Please contact us first to understand current real needs. We will guide you on the right food types, drop-off locations, and timing to ensure nothing goes to waste.',
+      a: 'Please contact us first to understand current real needs. We will guide you on the right food types and safe coordination options without exposing sensitive cat care areas.',
     },
   ];
 
