@@ -123,13 +123,6 @@ export const dictionaries = {
         { title: 'Gặp gỡ phù hợp', description: 'Nếu điều kiện cho phép, sắp xếp buổi gặp để cả người và mèo làm quen an toàn.' },
         { title: 'Đón về & đồng hành', description: 'Chuẩn bị nhà cửa, theo dõi sức khỏe và giữ liên hệ để hỗ trợ trong giai đoạn đầu.' },
       ],
-      faqTitle: 'Những điều thường được hỏi',
-      faqs: [
-        { q: 'Tôi cần chuẩn bị gì trước khi nhận nuôi?', a: 'Nên có khay vệ sinh, đồ ăn phù hợp, chỗ ngủ, lồng vận chuyển, nhà ở an toàn và kế hoạch chăm sóc thú y.' },
-        { q: 'Nếu đang ở căn hộ thì có nhận nuôi được không?', a: 'Có thể, khi điều kiện sống cho phép và bạn bảo đảm an toàn cửa sổ, ban công, cùng sự đồng thuận của người cùng sống.' },
-        { q: 'Có yêu cầu kiểm tra thông tin không?', a: 'Quy trình chính thức sẽ được nhóm công bố khi vận hành. Mục tiêu là ghép bé với mái ấm phù hợp, tôn trọng thông tin cá nhân.' },
-        { q: 'Các bé trên trang này đã sẵn sàng nhận nuôi chưa?', a: 'Chưa thể xác nhận. Các hồ sơ hiện hiển thị chỉ là dữ liệu minh họa, chưa phải danh sách nhận nuôi đang hoạt động.' },
-      ],
       cta: 'Xem các hồ sơ mẫu',
     },
     join: {
@@ -334,13 +327,6 @@ export const dictionaries = {
         { title: 'Discuss your home', description: 'Talk about your living space, schedule, experience, and long-term responsibilities.' },
         { title: 'Meet thoughtfully', description: 'When possible, arrange a safe visit so you and the cat can get to know each other.' },
         { title: 'Welcome & stay connected', description: 'Prepare your home, monitor well-being and stay in touch during the transition.' },
-      ],
-      faqTitle: 'Frequently asked questions',
-      faqs: [
-        { q: 'What should I prepare before adoption?', a: 'You should have a litter box, suitable food, bedding, a carrier, a safe home, and a veterinary care plan.' },
-        { q: 'Can a cat live happily in an apartment?', a: 'Yes, if the home is appropriate and windows or balconies are secured, with everyone in the household on board.' },
-        { q: 'Will there be an application or screening?', a: 'The real process will be published when the project launches. The goal is a good fit while respecting personal information.' },
-        { q: 'Are cats shown here ready to adopt?', a: 'Not confirmed. The current profiles are illustrative examples, not an active adoption directory.' },
       ],
       cta: 'View sample cat profiles',
     },

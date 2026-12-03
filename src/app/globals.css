@@ -1409,18 +1409,6 @@ img { display: block; }
 .step-number { font-family: var(--font-be-vietnam), -apple-system, BlinkMacSystemFont, sans-serif; font-style: italic; font-size: 28px; color: var(--terracotta); margin-bottom: 18px; }
 .content-heading { font-family: var(--font-be-vietnam), -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.2; color: var(--forest); margin: 0 0 26px; max-width: 770px; }
 
-/* FAQ */
-.faq-list { max-width: 900px; display: grid; gap: 12px; }
-.faq-item { background: #FFFEFC; border: 1px solid #E5DED4; border-radius: 12px; padding: 0 20px; }
-.faq-item summary {
-  list-style: none; display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; padding: 18px 0; cursor: pointer; color: var(--forest); font-size: 15px; font-weight: 700;
-}
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: '+'; font-size: 21px; color: var(--terracotta); }
-.faq-item[open] summary::after { content: '−'; }
-.faq-item p { color: #5C554E; font-size: 14px; line-height: 1.75; margin: 0 0 18px; }
-
 /* Catalog & Search */
 .catalog-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
 .catalog-search {

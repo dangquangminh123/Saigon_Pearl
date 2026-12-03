@@ -22,11 +22,6 @@ export interface AdoptStep {
   iconName: 'FileText' | 'MessageCircleHeart' | 'HomeCheck' | 'HeartHandshake';
 }
 
-export interface AdoptFaq {
-  q: string;
-  a: string;
-}
-
 export interface AdoptContent {
   meta: {
     title: string;
@@ -77,11 +72,6 @@ export interface AdoptContent {
     copiedLabel: string;
     editButton: string;
     note: string;
-  };
-  faqSection: {
-    eyebrow: string;
-    title: string;
-    faqs: AdoptFaq[];
   };
   ctaBottom: {
     title: string;
@@ -248,28 +238,6 @@ export const adoptServicesVi: AdoptContent = {
     editButton: 'Chỉnh sửa lại thông tin',
     note: 'Dự án phi lợi nhuận 100%. Thông tin bạn nhập chỉ dùng để soạn nội dung ngay trên trình duyệt của bạn; website hiện không tự động thu thập hay lưu trữ dữ liệu cá nhân trên máy chủ.',
   },
-  faqSection: {
-    eyebrow: 'Hỏi đáp nhanh',
-    title: 'Những Câu Hỏi Thường Gặp Về Nhận Nuôi',
-    faqs: [
-      {
-        q: 'Nhận nuôi mèo tại Saigon Purrs có mất phí không?',
-        a: 'Hoàn toàn KHÔNG mất phí mua bán mèo. Dự án hoạt động 100% phi lợi nhuận vì phúc lợi động vật. Chi phí cứu hộ, khám bệnh và triệt sản ban đầu đều do quỹ cư dân và mạnh thường quân tài trợ.',
-      },
-      {
-        q: 'Tôi ở xa thì có thể đăng ký nhận nuôi không?',
-        a: 'ĐƯỢC. Chúng tôi chào đón tất cả các gia đình và bạn trẻ có tình yêu thương, miễn là thuận tiện trao đổi trực tiếp và đáp ứng tiêu chí an toàn (lưới ban công, nuôi trong nhà, cam kết yêu thương).',
-      },
-      {
-        q: 'Nếu mèo mới về nhà không hòa thuận với thú cưng cũ thì làm sao?',
-        a: 'Đội ngũ cứu hộ sẽ hướng dẫn bạn phương pháp cách ly 2 tuần đầu và kỹ thuật tráo mùi hương để làm quen từng bước. Nếu sau 1 tháng thử thách bé thực sự không thể hòa nhập, nhóm sẽ nhận lại bé và tìm phương án phù hợp hơn.',
-      },
-      {
-        q: 'Tôi chưa từng nuôi mèo bao giờ, có được nhận nuôi không?',
-        a: 'Hoàn toàn được! Nhóm sẽ ưu tiên ghép đôi cho bạn một bé mèo tính cách thân thiện, quấn người, dễ gần, đồng thời hướng dẫn bạn toàn bộ kiến thức từ cách chọn cát, thức ăn đến cách chơi đùa với bé.',
-      },
-    ],
-  },
   ctaBottom: {
     title: 'Bạn Đã Sẵn Sàng Mở Lòng Đón Một Bé Mèo?',
     desc: 'Hãy ghé xem danh sách các bé mèo đáng yêu đang nóng lòng chờ đợi mái ấm gia đình đầu tiên của cuộc đời mình.',
@@ -434,28 +402,6 @@ export const adoptServicesEn: AdoptContent = {
     copiedLabel: 'Copied to clipboard',
     editButton: 'Edit information',
     note: '100% non-profit. Information you enter is used solely to compose text in your browser; this website does not automatically collect or store personal data on any server.',
-  },
-  faqSection: {
-    eyebrow: 'FAQ',
-    title: 'Frequently Asked Questions About Adoption',
-    faqs: [
-      {
-        q: 'Is there an adoption fee for Saigon Purrs cats?',
-        a: 'Absolutely ZERO commercial adoption fee. We operate 100% non-profit. All rescue, vet care, and sterilization costs are covered by community donations.',
-      },
-      {
-        q: 'Can I still apply to adopt if I live further away?',
-        a: 'YES! We warmly welcome loving adopters wherever direct coordination is practical, as long as you meet our indoor safety standards (balcony netting, loving commitment).',
-      },
-      {
-        q: 'What if the new cat does not get along with my existing pets?',
-        a: 'We provide a 2-week safe isolation and scent-swapping protocol. If after a patient trial the match proves unsuitable, we welcome the cat back with open arms.',
-      },
-      {
-        q: 'I am a first-time cat parent. Can I still adopt?',
-        a: 'Certainly! We will match you with an easygoing, affectionate cat and guide you through every step of supplies, nutrition, and care.',
-      },
-    ],
   },
   ctaBottom: {
     title: 'Ready to Open Your Heart and Home?',
