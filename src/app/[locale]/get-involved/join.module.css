@@ -133,8 +133,10 @@
 
 .waysGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1040px;
+  margin-inline: auto;
 }
 
 .wayCard {
@@ -405,9 +407,8 @@
    5. FAQ ACCORDION
    ========================================================================== */
 .faqSection {
-  background: #FFFEFB;
-  padding: 80px 0;
-  border-top: 1px solid rgba(155, 120, 98, 0.12);
+  background: #F7F4EE;
+  padding: 80px 0 20px;
 }
 
 .faqList {
@@ -419,7 +420,7 @@
 }
 
 .faqItem {
-  background: #F7F4EE;
+  background: #FFFEFB;
   border-radius: 18px;
   border: 1px solid rgba(155, 120, 98, 0.14);
   overflow: hidden;
@@ -589,8 +590,10 @@
 /* ==========================================================================
    7. RESPONSIVE
    ========================================================================== */
-@media (max-width: 1100px) {
+@media (max-width: 960px) {
   .waysGrid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+@media (max-width: 1100px) {
   .processGrid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .processGrid::before { display: none; }
   .commitmentsGrid { grid-template-columns: repeat(2, 1fr); gap: 16px; }

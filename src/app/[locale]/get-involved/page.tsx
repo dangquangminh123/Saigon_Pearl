@@ -3,24 +3,16 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import {
   HeartHandshake,
-  Languages,
-  House,
-  PackagePlus,
   FileText,
   MessageCircleHeart,
   Home,
   Users,
-  ShieldCheck,
   AlertCircle,
   ChevronDown,
   ArrowRight,
   PawPrint,
   PhoneCall,
-  CheckCircle2,
   Camera,
-  UserCheck,
-  Clock,
-  Handshake,
 } from 'lucide-react';
 import { isLocale, routeFor } from '@/lib/i18n';
 import { getDictionary } from '@/lib/dictionaries';
@@ -101,45 +93,6 @@ export default async function JoinPage({ params }: Props) {
   ];
 
   /* -------------------------------------------------------------------------
-     Commitments (volunteer expectations)
-     ----------------------------------------------------------------------- */
-  const commitments = isVi ? [
-    {
-      title: '1. Đúng giờ & Đáng tin cậy',
-      desc: 'Khi đã cam kết nhiệm vụ (như đưa mèo đi khám), hãy thực hiện đúng hẹn. Nếu phát sinh bất ngờ, thông báo sớm để kịp điều chỉnh.',
-    },
-    {
-      title: '2. Tôn trọng mèo và con người',
-      desc: 'Không chụp ảnh mèo đang đau đớn hay hoảng loạn để đăng lên mạng xã hội. Tôn trọng quyền riêng tư của các cư dân và tình nguyện viên khác.',
-    },
-    {
-      title: '3. Minh bạch & Không tự ý quyên góp',
-      desc: 'Tuyệt đối không tự thu tiền nhân danh nhóm cứu hộ khi chưa được ủy quyền chính thức. Mọi chi phí phát sinh cần ghi chép và báo cáo rõ ràng.',
-    },
-    {
-      title: '4. Học hỏi & Chia sẻ có trách nhiệm',
-      desc: 'Trước khi chia sẻ thông tin về bé mèo lên mạng, xác nhận lại với đội nhóm để đảm bảo tính chính xác và tránh lo lắng không cần thiết cho cộng đồng.',
-    },
-  ] : [
-    {
-      title: '1. Be Punctual & Reliable',
-      desc: 'When you commit to a task (e.g., vet transport), follow through. If something comes up, inform the team early so arrangements can be adjusted.',
-    },
-    {
-      title: '2. Respect Cats and People',
-      desc: 'Do not photograph cats in distress or pain for social media. Respect the privacy of residents, volunteers, and families involved.',
-    },
-    {
-      title: '3. Transparency — No Unauthorized Fundraising',
-      desc: 'Never collect money on behalf of the rescue group without formal authorization. All costs must be documented and reported transparently.',
-    },
-    {
-      title: '4. Share Responsibly',
-      desc: 'Confirm information with the core team before posting about cats online. Accuracy matters, and misinformation can cause unnecessary concern.',
-    },
-  ];
-
-  /* -------------------------------------------------------------------------
      FAQs about joining
      ----------------------------------------------------------------------- */
   const faqs = isVi ? [
@@ -179,7 +132,7 @@ export default async function JoinPage({ params }: Props) {
   ];
 
   /* Icon map for ways */
-  const wayIcons = [HeartHandshake, Camera, Home, PackagePlus];
+  const wayIcons = [HeartHandshake, Camera, Home];
 
   return (
     <div data-page="get-involved" className={styles.joinPage}>
@@ -302,49 +255,7 @@ export default async function JoinPage({ params }: Props) {
       </section>
 
       {/* ===================================================================
-          4. VOLUNTEER COMMITMENTS / GOLDEN REQUIREMENTS
-          =================================================================== */}
-      <section className={styles.requirementsSection}>
-        <div className={styles.container}>
-          <EditorialReveal className={styles.reqBox} y={20}>
-            <div className={styles.reqHeader}>
-              <span className={styles.eyebrow}>
-                <ShieldCheck size={16} />
-                {isVi ? 'Cam kết tình nguyện' : 'Volunteer Commitments'}
-              </span>
-              <h2 className={styles.sectionTitle}>
-                {isVi ? 'Những Cam Kết Cần Thiết Khi Tham Gia' : 'What We Ask of Our Volunteers'}
-              </h2>
-              <p className={styles.sectionSubtitle}>
-                {isVi
-                  ? 'Để cộng đồng hoạt động bền vững, lành mạnh và minh bạch, mỗi thành viên cần tuân thủ 4 cam kết sau:'
-                  : 'For our community to remain sustainable, healthy, and transparent, we ask each member to honor 4 key commitments:'}
-              </p>
-            </div>
-            <ShapeSpotlightGroup count={commitments.length} className={styles.reqGrid}>
-              {commitments.map((item, idx) => (
-                <ShapeSpotlightItem
-                  key={idx}
-                  index={idx}
-                  className={styles.reqItem}
-                  label={`${item.title}: ${item.desc}`}
-                >
-                  <div className={styles.reqIcon}>
-                    <CheckCircle2 size={22} />
-                  </div>
-                  <div>
-                    <h4 className={styles.reqTitle}>{item.title}</h4>
-                    <p className={styles.reqDesc}>{item.desc}</p>
-                  </div>
-                </ShapeSpotlightItem>
-              ))}
-            </ShapeSpotlightGroup>
-          </EditorialReveal>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          5. FAQ ACCORDION
+          4. FAQ ACCORDION
           =================================================================== */}
       <section className={styles.faqSection}>
         <div className={styles.container}>
