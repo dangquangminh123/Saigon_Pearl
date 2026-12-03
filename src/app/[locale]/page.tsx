@@ -121,6 +121,7 @@ export default async function HomePage({ params }: Props) {
             fill
             priority
             sizes="100vw"
+            unoptimized={heroBannerSrc.startsWith('/backend/')}
             className="cover-image hero-banner-img"
           />
         </div>
@@ -266,6 +267,7 @@ export default async function HomePage({ params }: Props) {
                 alt={locale === 'vi' ? 'Ảnh minh họa hai chú mèo bên cây xanh' : 'Illustrative photo of two cats in greenery'}
                 fill
                 sizes="(max-width: 768px) 94vw, 44vw"
+                unoptimized={storyPhotoSrc.startsWith('/backend/')}
                 className="story-blob-image"
               />
             </div>
@@ -395,6 +397,7 @@ export default async function HomePage({ params }: Props) {
                       alt={locale === 'vi' ? 'Hình ảnh mèo minh họa' : 'Illustrative cat photo'}
                       fill
                       sizes="(max-width: 600px) 42vw, (max-width: 1040px) 24vw, 14vw"
+                      unoptimized={actions[index].image.startsWith('/backend/')}
                       className="cover-image"
                     />
                   </div>

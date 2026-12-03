@@ -31,8 +31,11 @@ export class AdminSessionGuard implements CanActivate {
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const req = context.switchToHttp().getRequest<AdminRequest>();
     const rawToken = req.cookies?.[this.env.sessionCookieName];
+    const uaHeader =
+      typeof req.headers['user-agent'] === 'string' ? req.headers['user-agent'] : undefined;
     req.adminAuth = await this.authService.validateSessionToken(
       typeof rawToken === 'string' ? rawToken : undefined,
+      uaHeader,
     );
     return true;
   }

@@ -1,19 +1,23 @@
 'use client';
 
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   ExternalLink,
-  Image as ImageIcon,
-  LayoutDashboard,
   Layers,
+  LayoutDashboard,
   LogOut,
   Menu,
   Newspaper,
+  ShieldCheck,
   X,
 } from 'lucide-react';
-import { adminBrowserFetch } from '@/lib/api/browser';
+import {
+  adminBrowserFetch,
+  silentRefreshAdminSession,
+  subscribeCsrfTokenRefresh,
+} from '@/lib/api/browser';
 import type { AdminIdentityDto } from '@/lib/api/contracts';
 import styles from '../../app/admin/admin.module.css';
 
@@ -34,14 +38,41 @@ export function useAdminSession(): AdminSessionContextValue {
 
 const NAV_ITEMS = [
   { href: '/admin', label: 'Tổng quan', icon: LayoutDashboard },
-  { href: '/admin/news', label: 'Tin Facebook', icon: Newspaper },
   { href: '/admin/content', label: 'Ảnh Trang Chủ', icon: Layers },
-  { href: '/admin/media', label: 'Kho Ảnh', icon: ImageIcon },
+  { href: '/admin/news', label: 'Tin Facebook', icon: Newspaper },
+  { href: '/admin/security', label: 'Bảo mật', icon: ShieldCheck },
 ] as const;
+
+export function SessionRefreshBootstrap() {
+  const router = useRouter();
+
+  useEffect(() => {
+    let active = true;
+    void silentRefreshAdminSession().then((csrf) => {
+      if (!active) return;
+      if (csrf) {
+        router.refresh();
+      } else {
+        router.replace('/admin/login');
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [router]);
+
+  return (
+    <div className={styles.centeredScreen}>
+      <p style={{ fontSize: 14, color: 'var(--text-secondary)', margin: 0 }}>
+        Đang gia hạn phiên bảo mật...
+      </p>
+    </div>
+  );
+}
 
 export function AdminShell({
   admin,
-  csrfToken,
+  csrfToken: initialCsrfToken,
   children,
 }: {
   admin: AdminIdentityDto;
@@ -52,6 +83,17 @@ export function AdminShell({
   const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [csrfToken, setCsrfToken] = useState(initialCsrfToken);
+
+  useEffect(() => {
+    setCsrfToken(initialCsrfToken);
+  }, [initialCsrfToken]);
+
+  useEffect(() => {
+    return subscribeCsrfTokenRefresh((nextCsrf) => {
+      setCsrfToken(nextCsrf);
+    });
+  }, []);
 
   const handleLogout = async () => {
     setLoggingOut(true);
@@ -61,7 +103,7 @@ export function AdminShell({
         csrfToken,
       });
     } catch {
-      // Even if network fails, navigate back to login check
+      // Navigate back to login regardless
     } finally {
       router.replace('/admin/login');
       router.refresh();
@@ -85,7 +127,7 @@ export function AdminShell({
         >
           <div className={styles.sidebarBrand}>
             <p className={styles.sidebarBrandTitle}>Saigon Purrs</p>
-            <p className={styles.sidebarBrandSub}>Quản trị nội dung & hình ảnh</p>
+            <p className={styles.sidebarBrandSub}>Quản trị hệ thống</p>
           </div>
 
           <nav className={styles.navList}>
@@ -99,7 +141,7 @@ export function AdminShell({
                   className={`${styles.navItem} ${active ? styles.navItemActive : ''}`}
                   onClick={() => setDrawerOpen(false)}
                 >
-                  <Icon size={18} />
+                  <Icon size={17} />
                   <span>{label}</span>
                 </Link>
               );
@@ -107,46 +149,61 @@ export function AdminShell({
           </nav>
 
           <div className={styles.sidebarFooter}>
-            <div className={styles.adminEmailTag} title={admin.email}>
-              Đang đăng nhập: <strong>{admin.email}</strong>
+            <div className={styles.adminAccountBox}>
+              <span className={styles.adminAccountLabel}>Tài khoản</span>
+              <span className={styles.adminAccountEmail} title={admin.email}>
+                {admin.email}
+              </span>
             </div>
+
+            <a
+              href="/vi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.btnSecondary}
+            >
+              <span>Xem website</span>
+              <ExternalLink size={14} />
+            </a>
+
             <button
               type="button"
               className={styles.btnGhost}
               onClick={handleLogout}
               disabled={loggingOut}
             >
-              <LogOut size={16} />
+              <LogOut size={15} />
               <span>{loggingOut ? 'Đang thoát...' : 'Đăng xuất'}</span>
             </button>
           </div>
         </aside>
 
         <div className={styles.mainArea}>
-          <header className={styles.topbar}>
+          <header className={styles.mobileBar}>
             <button
               type="button"
               className={styles.mobileMenuBtn}
               aria-label={drawerOpen ? 'Đóng menu' : 'Mở menu'}
+              aria-expanded={drawerOpen}
               onClick={() => setDrawerOpen((v) => !v)}
             >
-              {drawerOpen ? <X size={20} /> : <Menu size={20} />}
+              {drawerOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
-
-            <div className={styles.topbarActions}>
-              <a
-                href="/vi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.btnSecondary}
-              >
-                <span>Xem website</span>
-                <ExternalLink size={15} />
-              </a>
-            </div>
+            <span className={styles.sidebarBrandTitle}>Saigon Purrs</span>
+            <a
+              href="/vi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.btnGhost}
+              aria-label="Mở website công khai"
+            >
+              <ExternalLink size={15} />
+            </a>
           </header>
 
-          <main className={styles.pageContent}>{children}</main>
+          <main id="admin-main" className={styles.pageContent}>
+            {children}
+          </main>
         </div>
       </div>
     </AdminSessionContext.Provider>

@@ -1,5 +1,5 @@
-import { AdminMediaManager } from '@/features/admin/media/AdminMediaManager';
+import { redirect } from 'next/navigation';
 
-export default function AdminMediaPage() {
-  return <AdminMediaManager />;
+export default function AdminMediaRedirectPage() {
+  redirect('/admin/content');
 }

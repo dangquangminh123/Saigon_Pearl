@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { AlertCircle, Lock, PawPrint, RefreshCw } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff, PawPrint, RefreshCw } from 'lucide-react';
 import { AdminApiClientError, adminBrowserFetch } from '@/lib/api/browser';
 import type { AuthSessionResponseDto } from '@/lib/api/contracts';
 import styles from '../../../app/admin/admin.module.css';
@@ -11,6 +11,7 @@ export function LoginForm({ backendUnconfigured }: { backendUnconfigured: boolea
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -40,35 +41,31 @@ export function LoginForm({ backendUnconfigured }: { backendUnconfigured: boolea
   return (
     <div className={styles.centeredScreen}>
       <div className={styles.authCard}>
-        <span className={styles.brandBadge}>
-          <PawPrint size={14} />
-          Saigon Purrs Admin
-        </span>
-        <h1 className={styles.authTitle}>Đăng nhập Quản trị</h1>
-        <p className={styles.authSubtitle}>
-          Quản lý danh sách bài viết Facebook và cập nhật hình ảnh hiển thị trên Trang chủ.
+        <p className={styles.brandEyebrow}>
+          <PawPrint size={13} />
+          <span>Saigon Purrs</span>
         </p>
+        <h1 className={styles.authTitle}>Đăng nhập</h1>
 
         {backendUnconfigured && (
           <div className={styles.alertInfo} role="status">
-            <AlertCircle size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+            <AlertCircle size={17} style={{ flexShrink: 0, marginTop: 2 }} />
             <span>
-              Biến môi trường <code>BACKEND_ORIGIN</code> chưa được cấu hình. Hãy trỏ{' '}
-              <code>BACKEND_ORIGIN</code> tới máy chủ NestJS trước khi đăng nhập.
+              Chưa cấu hình biến môi trường <code>BACKEND_ORIGIN</code> tới máy chủ API.
             </span>
           </div>
         )}
 
         {errorMsg && (
           <div className={styles.alertError} role="alert">
-            <AlertCircle size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+            <AlertCircle size={17} style={{ flexShrink: 0, marginTop: 2 }} />
             <span>{errorMsg}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className={styles.formGrid}>
           <label className={styles.fieldLabel} htmlFor="admin-email">
-            Email quản trị
+            Email
             <input
               id="admin-email"
               type="email"
@@ -76,7 +73,7 @@ export function LoginForm({ backendUnconfigured }: { backendUnconfigured: boolea
               autoComplete="username"
               maxLength={254}
               className={styles.input}
-              placeholder="admin@saigonpurrs.org"
+              placeholder="admin@gmail.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -84,73 +81,72 @@ export function LoginForm({ backendUnconfigured }: { backendUnconfigured: boolea
 
           <label className={styles.fieldLabel} htmlFor="admin-password">
             Mật khẩu
-            <input
-              id="admin-password"
-              type="password"
-              required
-              autoComplete="current-password"
-              minLength={8}
-              maxLength={256}
-              className={styles.input}
-              placeholder="Nhập mật khẩu của bạn"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <div className={styles.inputWrap}>
+              <input
+                id="admin-password"
+                type={showPassword ? 'text' : 'password'}
+                required
+                autoComplete="current-password"
+                minLength={8}
+                maxLength={256}
+                className={`${styles.input} ${styles.inputWithSuffix}`}
+                placeholder="•••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <button
+                type="button"
+                className={styles.passwordToggle}
+                aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                onClick={() => setShowPassword((prev) => !prev)}
+              >
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+            </div>
           </label>
 
           <button
             type="submit"
-            className={styles.btnPrimary}
+            className={`${styles.btnPrimary} ${styles.btnLg} ${styles.btnFull}`}
             disabled={submitting || backendUnconfigured}
-            style={{ marginTop: 6, width: '100%', padding: '12px 18px' }}
           >
-            <Lock size={16} />
-            <span>{submitting ? 'Đang xác thực...' : 'Đăng nhập vào Dashboard'}</span>
+            <span>{submitting ? 'Đang đăng nhập...' : 'Đăng nhập'}</span>
           </button>
         </form>
-
-        <div style={{ marginTop: 20, textAlign: 'center' }}>
-          <a href="/vi" className={styles.btnGhost} style={{ width: '100%' }}>
-            Quay về trang công khai Saigon Purrs
-          </a>
-        </div>
       </div>
     </div>
   );
 }
 
-export function AdminUpstreamFallback({ reason }: { reason: 'unconfigured' | 'upstream_unavailable' }) {
+export function AdminUpstreamFallback({
+  reason,
+}: {
+  reason: 'unconfigured' | 'upstream_unavailable';
+}) {
   const router = useRouter();
   return (
     <div className={styles.centeredScreen}>
       <div className={styles.authCard}>
-        <span className={styles.brandBadge}>
-          <PawPrint size={14} />
-          Saigon Purrs Admin
-        </span>
+        <p className={styles.brandEyebrow}>
+          <PawPrint size={13} />
+          <span>Saigon Purrs</span>
+        </p>
         <h1 className={styles.authTitle}>
-          {reason === 'unconfigured'
-            ? 'Chưa kết nối máy chủ Backend'
-            : 'Máy chủ API đang khởi động'}
+          {reason === 'unconfigured' ? 'Chưa kết nối Backend' : 'Máy chủ đang khởi động'}
         </h1>
         <p className={styles.authSubtitle}>
           {reason === 'unconfigured'
-            ? 'Vui lòng cấu hình biến môi trường BACKEND_ORIGIN trên môi trường chạy Next.js để kích hoạt Admin Dashboard.'
-            : 'Máy chủ Render có thể đang thức dậy sau thời gian nghỉ (cold start). Phiên đăng nhập của bạn vẫn được giữ nguyên — hãy bấm thử lại sau vài giây.'}
+            ? 'Vui lòng cấu hình biến môi trường BACKEND_ORIGIN trên môi trường chạy Next.js.'
+            : 'Máy chủ API có thể đang thức dậy sau thời gian nghỉ. Hãy bấm thử lại sau vài giây.'}
         </p>
-        <div className={styles.formGrid}>
-          <button
-            type="button"
-            className={styles.btnPrimary}
-            onClick={() => router.refresh()}
-          >
-            <RefreshCw size={16} />
-            <span>Thử kết nối lại</span>
-          </button>
-          <a href="/vi" className={styles.btnGhost}>
-            Về trang chủ Saigon Purrs
-          </a>
-        </div>
+        <button
+          type="button"
+          className={`${styles.btnPrimary} ${styles.btnLg} ${styles.btnFull}`}
+          onClick={() => router.refresh()}
+        >
+          <RefreshCw size={15} />
+          <span>Thử lại</span>
+        </button>
       </div>
     </div>
   );

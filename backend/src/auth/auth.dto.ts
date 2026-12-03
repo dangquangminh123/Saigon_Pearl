@@ -12,3 +12,15 @@ export class LoginDto {
   @MaxLength(256)
   password: string;
 }
+
+export class ChangePasswordDto {
+  @IsString({ message: 'Vui lòng nhập mật khẩu hiện tại.' })
+  @MinLength(8, { message: 'Mật khẩu hiện tại phải từ 8 ký tự trở lên.' })
+  @MaxLength(256)
+  currentPassword: string;
+
+  @IsString({ message: 'Vui lòng nhập mật khẩu mới.' })
+  @MinLength(8, { message: 'Mật khẩu mới phải từ 8 ký tự trở lên.' })
+  @MaxLength(256)
+  newPassword: string;
+}

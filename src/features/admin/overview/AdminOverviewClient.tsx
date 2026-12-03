@@ -2,12 +2,12 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Image as ImageIcon, Layers, Newspaper, RefreshCw } from 'lucide-react';
+import { ArrowRight, Layers, Newspaper, RefreshCw, ShieldCheck } from 'lucide-react';
 import { adminBrowserFetch } from '@/lib/api/browser';
 import type {
+  ActiveAdminSessionItemDto,
   AdminSectionItemDto,
   FacebookPostItemDto,
-  MediaAssetItemDto,
 } from '@/lib/api/contracts';
 import styles from '../../../app/admin/admin.module.css';
 
@@ -15,7 +15,7 @@ export function AdminOverviewClient() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [newsCount, setNewsCount] = useState(0);
-  const [mediaCount, setMediaCount] = useState(0);
+  const [sessionCount, setSessionCount] = useState(1);
   const [customSlotCount, setCustomSlotCount] = useState(0);
   const [totalSlotCount, setTotalSlotCount] = useState(9);
 
@@ -23,13 +23,13 @@ export function AdminOverviewClient() {
     setLoading(true);
     setErrorMsg(null);
     try {
-      const [newsRes, mediaRes, contentRes] = await Promise.all([
+      const [newsRes, contentRes, sessionsRes] = await Promise.all([
         adminBrowserFetch<{ ok: true; items: FacebookPostItemDto[] }>('/admin/news'),
-        adminBrowserFetch<{ ok: true; items: MediaAssetItemDto[] }>('/admin/media'),
         adminBrowserFetch<{ ok: true; sections: AdminSectionItemDto[] }>('/admin/content/home'),
+        adminBrowserFetch<{ ok: true; items: ActiveAdminSessionItemDto[] }>('/auth/sessions'),
       ]);
       setNewsCount(newsRes.items.length);
-      setMediaCount(mediaRes.items.length);
+      setSessionCount(sessionsRes.items.length);
 
       let customized = 0;
       let total = 0;
@@ -55,32 +55,52 @@ export function AdminOverviewClient() {
   return (
     <div>
       <div className={styles.pageHeader}>
-        <h1 className={styles.pageTitle}>Bảng điều khiển Saigon Purrs</h1>
-        <p className={styles.pageDesc}>
-          Quản lý nhanh danh sách bài viết Facebook và toàn bộ hình ảnh hiển thị trên Trang chủ mà không cần sửa mã nguồn.
-        </p>
+        <div className={styles.pageHeaderCopy}>
+          <h1 className={styles.pageTitle}>Tổng quan</h1>
+          <p className={styles.pageDesc}>
+            Trạng thái hiện tại của Trang chủ, danh mục bài viết Facebook và phiên đăng nhập.
+          </p>
+        </div>
+        <div className={styles.pageHeaderActions}>
+          <button
+            type="button"
+            className={styles.btnGhost}
+            onClick={() => void loadSummary()}
+            disabled={loading}
+          >
+            <RefreshCw size={14} />
+            <span>Làm mới</span>
+          </button>
+        </div>
       </div>
 
       {errorMsg && (
         <div className={styles.alertError} role="alert">
           <span>{errorMsg}</span>
-          <button
-            type="button"
-            className={styles.btnSecondary}
-            style={{ marginLeft: 'auto' }}
-            onClick={() => void loadSummary()}
-          >
-            <RefreshCw size={14} />
-            <span>Thử lại</span>
-          </button>
         </div>
       )}
 
       <div className={styles.statsGrid}>
         <div className={styles.statCard}>
-          <span className={styles.statLabel}>Bài viết Facebook đã đăng</span>
-          <p className={styles.statValue}>{loading ? '...' : newsCount}</p>
-          <Link href="/admin/news" className={styles.btnSecondary} style={{ marginTop: 8 }}>
+          <div>
+            <span className={styles.statLabel}>Hình ảnh Trang chủ đã thay đổi</span>
+            <p className={styles.statValue}>
+              {loading ? '—' : `${customSlotCount} / ${totalSlotCount}`}
+            </p>
+          </div>
+          <Link href="/admin/content" className={styles.btnPrimary}>
+            <Layers size={15} />
+            <span>Quản lý ảnh Trang chủ</span>
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+
+        <div className={styles.statCard}>
+          <div>
+            <span className={styles.statLabel}>Bài viết Facebook đang hiển thị</span>
+            <p className={styles.statValue}>{loading ? '—' : newsCount}</p>
+          </div>
+          <Link href="/admin/news" className={styles.btnSecondary}>
             <Newspaper size={15} />
             <span>Quản lý Tin Facebook</span>
             <ArrowRight size={14} />
@@ -88,44 +108,54 @@ export function AdminOverviewClient() {
         </div>
 
         <div className={styles.statCard}>
-          <span className={styles.statLabel}>Vị trí ảnh Trang chủ đã tùy chỉnh</span>
-          <p className={styles.statValue}>
-            {loading ? '...' : `${customSlotCount} / ${totalSlotCount}`}
-          </p>
-          <Link href="/admin/content" className={styles.btnPrimary} style={{ marginTop: 8 }}>
-            <Layers size={15} />
-            <span>Đổi ảnh Trang chủ</span>
-            <ArrowRight size={14} />
-          </Link>
-        </div>
-
-        <div className={styles.statCard}>
-          <span className={styles.statLabel}>Ảnh đã tải lên Kho lưu trữ</span>
-          <p className={styles.statValue}>{loading ? '...' : mediaCount}</p>
-          <Link href="/admin/media" className={styles.btnSecondary} style={{ marginTop: 8 }}>
-            <ImageIcon size={15} />
-            <span>Mở Kho Ảnh</span>
+          <div>
+            <span className={styles.statLabel}>Phiên đăng nhập đang hoạt động</span>
+            <p className={styles.statValue}>{loading ? '—' : sessionCount}</p>
+          </div>
+          <Link href="/admin/security" className={styles.btnSecondary}>
+            <ShieldCheck size={15} />
+            <span>Bảo mật & mật khẩu</span>
             <ArrowRight size={14} />
           </Link>
         </div>
       </div>
 
-      <div className={styles.card}>
-        <h2 className={styles.cardTitle}>Hướng dẫn thao tác nhanh</h2>
-        <p className={styles.cardSub}>
-          Mọi thay đổi sau khi lưu sẽ cập nhật trực tiếp trên website mà không cần build hay deploy lại:
-        </p>
-        <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.75, fontSize: 14, color: '#52473E' }}>
-          <li>
-            <strong>Đổi hình ảnh Trang chủ:</strong> vào mục <em>Ảnh Trang Chủ</em>, chọn khu vực cần thay (Banner đầu trang, 4 thẻ mèo, Câu chuyện của chúng tôi, hoặc 3 thẻ điều hướng cuối trang) rồi bấm <em>Tải ảnh mới</em>.
-          </li>
-          <li>
-            <strong>Thêm bài viết Facebook:</strong> vào mục <em>Tin Facebook</em>, nhập tên bài viết và dán đường dẫn HTTPS của bài viết trên Facebook. Bài viết sẽ tự động hiển thị ở cuối trang <em>Tin tức</em>.
-          </li>
-          <li>
-            <strong>Bảo vệ vị trí các bé mèo:</strong> mọi hình ảnh tải lên đều được hệ thống tự động gỡ bỏ dữ liệu định vị EXIF/GPS và tối ưu sang chuẩn WebP nhẹ mượt.
-          </li>
-        </ul>
+      <div className={styles.rowsContainer}>
+        <div className={styles.rowItem}>
+          <div className={styles.postMeta}>
+            <p className={styles.postTitle}>1. Thay ảnh hiển thị trên Trang chủ</p>
+            <p className={styles.cardSub}>
+              Tải ảnh trực tiếp vào đúng vị trí (Banner, 4 thẻ mèo, Câu chuyện cộng đồng, 3 thẻ cuối trang). Ảnh tự động xóa định vị GPS/EXIF và xuất sang WebP.
+            </p>
+          </div>
+          <Link href="/admin/content" className={styles.btnGhost}>
+            <span>Mở Ảnh Trang Chủ</span>
+          </Link>
+        </div>
+
+        <div className={styles.rowItem}>
+          <div className={styles.postMeta}>
+            <p className={styles.postTitle}>2. Đăng liên kết bài viết Facebook</p>
+            <p className={styles.cardSub}>
+              Nhập tiêu đề và đường dẫn HTTPS bài viết công khai để hiển thị tại trang Tin tức.
+            </p>
+          </div>
+          <Link href="/admin/news" className={styles.btnGhost}>
+            <span>Mở Tin Facebook</span>
+          </Link>
+        </div>
+
+        <div className={styles.rowItem}>
+          <div className={styles.postMeta}>
+            <p className={styles.postTitle}>3. Khóa phiên lạ & đổi mật khẩu</p>
+            <p className={styles.cardSub}>
+              Kiểm tra thiết bị đang đăng nhập, thu hồi token từ xa hoặc đổi mật khẩu khi cần.
+            </p>
+          </div>
+          <Link href="/admin/security" className={styles.btnGhost}>
+            <span>Mở Bảo mật</span>
+          </Link>
+        </div>
       </div>
     </div>
   );

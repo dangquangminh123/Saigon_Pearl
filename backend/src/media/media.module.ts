@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto';
+import * as fs from 'node:fs/promises';
+import * as path from 'node:path';
 import {
   Body,
   ConflictException,
@@ -14,6 +16,7 @@ import {
   Param,
   ParseUUIDPipe,
   Post,
+  Res,
   UploadedFile,
   UseGuards,
   UseInterceptors,
@@ -21,12 +24,15 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Transform } from 'class-transformer';
 import { IsOptional, IsString, MaxLength } from 'class-validator';
+import type { Response } from 'express';
 import { memoryStorage } from 'multer';
 import { AdminSessionGuard, OriginCsrfGuard } from '../auth/auth.guards';
 import { RateLimit, RateLimitGuard } from '../common/guards/rate-limit.guard';
+import { APP_ENV_CONFIG, type AppEnvConfig } from '../config/env.config';
 import { PrismaService } from '../prisma/prisma.service';
 import { MAX_UPLOAD_BYTES, validateAndNormalizeImage } from './image-processor';
 import {
+  LocalDevDiskStorageAdapter,
   STORAGE_ADAPTER,
   SupabaseStorageAdapter,
   type ObjectStorageAdapter,
@@ -231,13 +237,63 @@ export class AdminMediaController {
   }
 }
 
+@Controller('public/local-media')
+export class PublicLocalMediaController {
+  private readonly rootDir = path.resolve(process.cwd(), '.local-storage');
+
+  constructor(@Inject(APP_ENV_CONFIG) private readonly env: AppEnvConfig) {}
+
+  @Get('images/:year/:month/:fileName')
+  async serveLocalWebp(
+    @Param('year') year: string,
+    @Param('month') month: string,
+    @Param('fileName') fileName: string,
+    @Res() res: Response,
+  ) {
+    if (this.env.isProduction) {
+      throw new NotFoundException();
+    }
+
+    if (
+      !/^\d{4}$/.test(year) ||
+      !/^\d{2}$/.test(month) ||
+      !/^[0-9a-f-]{36}\.webp$/i.test(fileName)
+    ) {
+      throw new NotFoundException();
+    }
+
+    const fullPath = path.resolve(this.rootDir, 'images', year, month, fileName);
+    if (!fullPath.startsWith(this.rootDir + path.sep)) {
+      throw new NotFoundException();
+    }
+
+    let buf: Buffer;
+    try {
+      buf = await fs.readFile(fullPath);
+    } catch {
+      throw new NotFoundException();
+    }
+
+    res.setHeader('Content-Type', 'image/webp');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.status(HttpStatus.OK).send(buf);
+  }
+}
+
 @Module({
-  controllers: [AdminMediaController],
+  controllers: [AdminMediaController, PublicLocalMediaController],
   providers: [
     MediaService,
     {
       provide: STORAGE_ADAPTER,
-      useClass: SupabaseStorageAdapter,
+      inject: [APP_ENV_CONFIG],
+      useFactory: (env: AppEnvConfig): ObjectStorageAdapter => {
+        if (!env.isProduction && (!env.supabaseUrl || !env.supabaseServiceRoleKey)) {
+          return new LocalDevDiskStorageAdapter(env.storageBucket);
+        }
+        return new SupabaseStorageAdapter(env);
+      },
     },
   ],
   exports: [MediaService, STORAGE_ADAPTER],

@@ -14,6 +14,15 @@ export interface AuthSessionResponseDto {
   csrfToken: string;
 }
 
+export interface ActiveAdminSessionItemDto {
+  id: string;
+  deviceLabel: string;
+  createdAt: string;
+  lastUsedAt: string;
+  expiresAt: string;
+  isCurrent: boolean;
+}
+
 export interface FacebookPostItemDto {
   id: string;
   title: string;

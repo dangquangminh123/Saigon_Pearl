@@ -32,8 +32,11 @@ async function main(): Promise<void> {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       throw new Error('Invalid admin email format.');
     }
-    if (password.length < 12) {
-      throw new Error('Admin bootstrap password must be at least 12 characters.');
+    const minPasswordLen = process.env.NODE_ENV === 'production' ? 12 : 8;
+    if (password.length < minPasswordLen) {
+      throw new Error(
+        `Admin bootstrap password must be at least ${minPasswordLen} characters.`,
+      );
     }
 
     const passwordHash = await argon2.hash(password, {

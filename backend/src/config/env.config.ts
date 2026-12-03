@@ -8,8 +8,10 @@ export interface AppEnvConfig {
   supabaseUrl: string;
   supabaseServiceRoleKey: string;
   storageBucket: string;
+  accessTokenTtlMinutes: number;
   sessionTtlHours: number;
   sessionCookieName: string;
+  refreshCookieName: string;
   isProduction: boolean;
 }
 
@@ -62,7 +64,16 @@ export function loadEnvConfig(raw: NodeJS.ProcessEnv = process.env): AppEnvConfi
     }
   }
 
-  const sessionTtlHours = Number(raw.SESSION_TTL_HOURS || 24);
+  const accessTokenTtlMinutes = Number(raw.ACCESS_TOKEN_TTL_MINUTES || 15);
+  if (
+    !Number.isFinite(accessTokenTtlMinutes) ||
+    accessTokenTtlMinutes < 5 ||
+    accessTokenTtlMinutes > 120
+  ) {
+    throw new Error('ACCESS_TOKEN_TTL_MINUTES must be between 5 and 120');
+  }
+
+  const sessionTtlHours = Number(raw.SESSION_TTL_HOURS || 168);
   if (!Number.isFinite(sessionTtlHours) || sessionTtlHours < 1 || sessionTtlHours > 720) {
     throw new Error('SESSION_TTL_HOURS must be between 1 and 720');
   }
@@ -75,8 +86,10 @@ export function loadEnvConfig(raw: NodeJS.ProcessEnv = process.env): AppEnvConfi
     supabaseUrl,
     supabaseServiceRoleKey,
     storageBucket,
+    accessTokenTtlMinutes,
     sessionTtlHours,
     sessionCookieName: isProduction ? '__Host-sp_session' : 'sp_session_dev',
+    refreshCookieName: isProduction ? '__Host-sp_refresh' : 'sp_refresh_dev',
     isProduction,
   };
 }

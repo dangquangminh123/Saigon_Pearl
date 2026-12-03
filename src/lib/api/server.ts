@@ -1,4 +1,4 @@
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import {
   isFacebookPostItemDto,
   isPublicPageContentResponseDto,
@@ -71,7 +71,14 @@ function getAllowedSupabaseHost(): string | null {
 
 export function resolveSafeNextImageSrc(candidate: string | undefined, fallback: string): string {
   if (!candidate) return fallback;
-  if (candidate.startsWith('/')) return candidate;
+  if (candidate.startsWith('/images/')) return candidate;
+  if (
+    process.env.NODE_ENV !== 'production' &&
+    candidate.startsWith('/backend/public/local-media/') &&
+    !candidate.includes('..')
+  ) {
+    return candidate;
+  }
   try {
     const parsed = new URL(candidate);
     const allowedHost = getAllowedSupabaseHost();
@@ -116,6 +123,7 @@ export async function fetchPublicHomeContent(): Promise<PublicPageContentRespons
 export type AdminServerSessionState =
   | { status: 'unconfigured' }
   | { status: 'unauthenticated' }
+  | { status: 'needs_refresh' }
   | { status: 'upstream_unavailable' }
   | { status: 'authenticated'; admin: AdminIdentityDto; csrfToken: string };
 
@@ -126,28 +134,36 @@ export async function verifyAdminServerSession(): Promise<AdminServerSessionStat
   }
 
   const cookieStore = await cookies();
+  const reqHeaders = await headers();
+  const browserUserAgent = reqHeaders.get('user-agent') || '';
+
   const prodCookie = cookieStore.get('__Host-sp_session');
   const devCookie = cookieStore.get('sp_session_dev');
   const sessionCookie = prodCookie ?? devCookie;
 
+  const prodRefreshCookie = cookieStore.get('__Host-sp_refresh');
+  const devRefreshCookie = cookieStore.get('sp_refresh_dev');
+  const hasRefreshCookie = Boolean((prodRefreshCookie ?? devRefreshCookie)?.value);
+
   if (!sessionCookie?.value) {
-    return { status: 'unauthenticated' };
+    return hasRefreshCookie ? { status: 'needs_refresh' } : { status: 'unauthenticated' };
   }
 
   try {
-    // Forward ONLY the exact session cookie — never forward unrelated cookies or headers
+    // Forward ONLY the exact session cookie and User-Agent fingerprint — never forward unrelated cookies
     const res = await fetch(`${origin}/api/v1/auth/me`, {
       method: 'GET',
       headers: {
         Accept: 'application/json',
         Cookie: `${sessionCookie.name}=${encodeURIComponent(sessionCookie.value)}`,
+        ...(browserUserAgent ? { 'User-Agent': browserUserAgent } : {}),
       },
       cache: 'no-store',
       signal: AbortSignal.timeout(6000),
     });
 
     if (res.status === 401) {
-      return { status: 'unauthenticated' };
+      return hasRefreshCookie ? { status: 'needs_refresh' } : { status: 'unauthenticated' };
     }
     if (!res.ok) {
       return { status: 'upstream_unavailable' };

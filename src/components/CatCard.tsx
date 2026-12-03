@@ -26,6 +26,7 @@ export function CatCard({ cat, locale }: { cat: Cat; locale: Locale }) {
             alt={`${cat.name} — ${locale === 'vi' ? 'ảnh mèo minh họa' : 'illustrative cat photo'}`}
             fill
             sizes="(max-width: 600px) 90vw, (max-width: 1000px) 48vw, 23vw"
+            unoptimized={cat.image.startsWith('/backend/')}
             className="cover-image"
           />
         </div>

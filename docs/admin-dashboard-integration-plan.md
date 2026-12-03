@@ -12,7 +12,7 @@
 - **Admin UI (`src/app/admin` — cùng app Next.js)**:
   - Root layout độc lập (`src/app/admin/layout.tsx`) không dùng Header/Footer công khai, gắn `noindex, nofollow`.
   - Gọi API qua reverse proxy cùng origin `/backend/*` -> `${BACKEND_ORIGIN}/api/v1/*` (`beforeFiles` rewrite trong `next.config.ts`).
-- **Backend (`backend/` — Render)**: NestJS độc lập, PostgreSQL (Supabase) qua Prisma 6, lưu trữ ảnh WebP qua Supabase Storage bucket `site-media`, xác thực phiên bằng cookie `HttpOnly` (`__Host-sp_session` trên HTTPS production, `sp_session_dev` ở local HTTP) + Argon2id + kiểm tra `Origin` & `x-csrf-token`.
+- **Backend (`backend/` — Render)**: NestJS độc lập, PostgreSQL (Supabase) qua Prisma 6, lưu trữ ảnh WebP qua Supabase Storage bucket `site-media` (kèm `LocalDevDiskStorageAdapter` tự động tại `backend/.local-storage` khi chạy local dev chưa cấu hình Supabase), xác thực bằng **Access Token ngắn hạn 15 phút + Refresh Token xoay vòng 7 ngày** trong cookie `HttpOnly` (`__Host-sp_session` / `__Host-sp_refresh` trên HTTPS production, `sp_session_dev` / `sp_refresh_dev` ở local HTTP) + Argon2id + ràng buộc dấu vân tay `User-Agent` + phát hiện dùng lại Refresh Token cũ (`TOKEN_REUSE_DETECTED`) + kiểm tra `Origin` & `x-csrf-token`.
 
 ---
 
