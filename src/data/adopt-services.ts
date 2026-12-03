@@ -93,14 +93,14 @@ export interface AdoptContent {
 
 export const adoptServicesVi: AdoptContent = {
   meta: {
-    title: 'Dịch Vụ & Kết Nối Nhận Nuôi Mèo Saigon Purrs',
+    title: 'Hành Trình Tìm Kiếm Yêu Thương | Saigon Purrs',
     description: 'Quy trình kết nối nhận nuôi mèo hoang tại Saigon Purrs: phi lợi nhuận, minh bạch, kiểm tra y tế và đồng hành trọn đời cùng người nhận nuôi.',
   },
   hero: {
     breadcrumbHome: 'Trang chủ',
-    breadcrumbCurrent: 'Nhận nuôi',
+    breadcrumbCurrent: 'Hành trình tìm kiếm yêu thương',
     badge: 'Dự án Cứu Hộ Phi Lợi Nhuận — Cộng Đồng Saigon Purrs',
-    title: 'Dịch Vụ & Kết Nối Nhận Nuôi Mèo',
+    title: 'Hành Trình Tìm Kiếm Yêu Thương',
     subtitle: 'Mỗi bé mèo được giải cứu bởi cộng đồng Saigon Purrs đều xứng đáng có một cơ hội thứ hai để sống khỏe mạnh, an toàn và được yêu thương trong một mái ấm trọn đời.',
     stats: [
       { value: '50+', label: 'Bé mèo đã có mái ấm' },
@@ -280,14 +280,14 @@ export const adoptServicesVi: AdoptContent = {
 
 export const adoptServicesEn: AdoptContent = {
   meta: {
-    title: 'Cat Adoption & Foster Services | Saigon Purrs',
+    title: 'Beautiful Adoption Stories | Saigon Purrs',
     description: 'Saigon Purrs stray cat adoption process: non-profit, transparent, vet-checked, and lifelong community support for adopters.',
   },
   hero: {
     breadcrumbHome: 'Home',
-    breadcrumbCurrent: 'Adopt',
+    breadcrumbCurrent: 'Beautiful Adoption Stories',
     badge: 'Non-Profit Community Initiative — Saigon Purrs Community',
-    title: 'Cat Adoption & Foster Services',
+    title: 'Beautiful Adoption Stories',
     subtitle: 'Every cat rescued with Saigon Purrs deserves a second chance to live safely, healthily, and happily in a permanent, loving home.',
     stats: [
       { value: '50+', label: 'Cats found forever homes' },

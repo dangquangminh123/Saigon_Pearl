@@ -305,7 +305,7 @@ export default async function JoinPage({ params }: Props) {
               </Link>
               <Link href={routeFor(locale, '/adopt')} className={styles.ctaSecondaryBtn}>
                 <PawPrint size={18} />
-                <span>{isVi ? 'Khám phá trang Nhận Nuôi' : 'Explore Adopt Page'}</span>
+                <span>{isVi ? 'Hành trình tìm kiếm yêu thương' : 'Beautiful Adoption Stories'}</span>
               </Link>
             </div>
           </EditorialReveal>
