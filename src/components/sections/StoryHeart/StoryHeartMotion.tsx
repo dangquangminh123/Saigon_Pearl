@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
-import styles from './RescueHeartDiagram.module.css';
+import styles from './StoryHeartDiagram.module.css';
 
 /**
  * Progressive-enhancement motion & 2-way interactive controller inspired by shape_code_all (Ih8HeartElements / Hfr6Heartwheel):
@@ -10,7 +10,7 @@ import styles from './RescueHeartDiagram.module.css';
  * - Tri-state active resolution (hovered ?? focused ?? pinned) syncs quadrants <-> mobile companion rows.
  * - ArrowRight/ArrowDown/ArrowLeft/ArrowUp/Home/End/Escape roving keyboard navigation + aria-live readout.
  */
-export function RescueHeartMotion({ children }: { children: ReactNode }) {
+export function StoryHeartMotion({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

@@ -9,6 +9,7 @@ import { pageMetadata } from '@/lib/site';
 import { aboutStory } from '@/data/about-story';
 import { EditorialReveal } from '@/components/motion/EditorialMotion';
 import { ShapeSpotlightGroup, ShapeSpotlightItem } from '@/components/motion/ShapeMotion';
+import { StoryHeartDiagram } from '@/components/sections/StoryHeart/StoryHeartDiagram';
 import { AboutGallery } from './_components/AboutGallery';
 import { RevealOnScroll } from './_components/RevealOnScroll';
 import styles from './about.module.css';
@@ -246,6 +247,9 @@ export default async function AboutPage({ params }: Props) {
           </div>
         </RevealOnScroll>
       </section>
+
+      {/* 09. Standalone 4-segment SVG Heart — four heartfelt expressions of love & devotion for cats */}
+      <StoryHeartDiagram locale={locale} />
     </div>
   );
 }

@@ -330,7 +330,8 @@ img { display: block; }
   font-weight: 600;
   white-space: nowrap;
   color: #2E2722;
-  padding: 10px 2px;
+  padding: 10px 4px;
+  border-radius: 6px;
   position: relative;
   transition: color 0.2s ease;
   text-decoration: none;

@@ -1,7 +1,7 @@
 import type { Locale } from '@/lib/i18n';
 
 export type RescueHeartPosition = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
-export type RescueHeartIcon = 'clipboard' | 'shield' | 'stethoscope' | 'house';
+export type RescueHeartIcon = 'heart' | 'hand-heart' | 'paw' | 'house';
 
 export type RescueHeartStep = {
   id: string;
@@ -13,63 +13,83 @@ export type RescueHeartStep = {
 };
 
 /**
- * These are community principles, not claims that a rescue service is
- * already operating 24/7 or that any particular cat has received treatment.
+ * Four heartfelt expressions of love, empathy, patience, and sincere devotion
+ * toward cats — displayed in the 4-part SVG Heart diagram on Our Story (/about).
  */
 export const rescueHeartSteps: readonly RescueHeartStep[] = [
   {
-    id: 'report-and-assess', order: '01', position: 'topLeft', icon: 'clipboard',
-    title: { vi: 'Báo tin & đánh giá', en: 'Report & assess' },
+    id: 'gentle-empathy',
+    order: '01',
+    position: 'topLeft',
+    icon: 'heart',
+    title: { vi: 'Thấu cảm dịu dàng', en: 'Gentle empathy' },
     description: {
-      vi: 'Chia sẻ tình trạng mèo cần giúp đỡ và xác minh thông tin trước khi hành động.',
-      en: 'Share what the cat needs and verify the situation before taking action.',
+      vi: 'Lắng nghe nỗi sợ và nhu cầu riêng của từng bé bằng sự dịu dàng, ấm áp.',
+      en: 'Listen to each cat’s quiet fears and needs with warmth and tenderness.',
     },
   },
   {
-    id: 'safe-rescue', order: '02', position: 'topRight', icon: 'shield',
-    title: { vi: 'Cứu hộ an toàn', en: 'Rescue with care' },
+    id: 'patient-kindness',
+    order: '02',
+    position: 'topRight',
+    icon: 'hand-heart',
+    title: { vi: 'Kiên nhẫn vỗ về', en: 'Patient kindness' },
     description: {
-      vi: 'Ưu tiên an toàn của người và mèo, tìm hỗ trợ phù hợp khi cần thiết.',
-      en: 'Keep people and cats safe, and seek appropriate help when needed.',
+      vi: 'Trao cho mèo khoảng lặng an toàn, chậm rãi chờ bé tự mở lòng tin.',
+      en: 'Give shy cats safe space and gentle time to trust at their own pace.',
     },
   },
   {
-    id: 'recovery-and-care', order: '03', position: 'bottomLeft', icon: 'stethoscope',
-    title: { vi: 'Chăm sóc phục hồi', en: 'Care & recovery' },
+    id: 'sincere-care',
+    order: '03',
+    position: 'bottomLeft',
+    icon: 'paw',
+    title: { vi: 'Chân thành sẻ chia', en: 'Sincere care' },
     description: {
-      vi: 'Theo dõi sức khỏe và tham khảo bác sĩ thú y khi mèo bị thương hoặc mắc bệnh.',
-      en: 'Monitor wellbeing and consult a veterinarian when a cat is hurt or unwell.',
+      vi: 'Từ bát nước sạch đến sự chăm nom tử tế, mọi cử chỉ đều xuất phát từ tâm.',
+      en: 'From fresh water to attentive care, every gesture comes from the heart.',
     },
   },
   {
-    id: 'responsible-adoption', order: '04', position: 'bottomRight', icon: 'house',
-    title: { vi: 'Kết nối mái ấm', en: 'Find a safe home' },
+    id: 'lasting-warmth',
+    order: '04',
+    position: 'bottomRight',
+    icon: 'house',
+    title: { vi: 'Gắn bó trọn lòng', en: 'Lasting warmth' },
     description: {
-      vi: 'Chia sẻ hồ sơ đã xác minh và kết nối người nhận nuôi có trách nhiệm.',
-      en: 'Share verified cat profiles and connect with responsible adopters.',
+      vi: 'Trân quý mỗi bé như người bạn nhỏ, đồng hành bền lâu bằng chân tình.',
+      en: 'Cherish each cat as a dear companion with steady, heartfelt love.',
     },
   },
 ] as const;
 
-export const rescueHeartCopy: Record<Locale, {
-  heading: string;
-  diagramLabel: string;
-  center: string;
-  centerSmall: string;
-  mobileMore: string;
-}> = {
+export const rescueHeartCopy: Record<
+  Locale,
+  {
+    eyebrow: string;
+    heading: string;
+    diagramLabel: string;
+    center: string;
+    centerSmall: string;
+    mobileMore: string;
+  }
+> = {
   vi: {
-    heading: 'Cộng đồng Saigon Purrs cùng cứu hộ, chăm sóc và tìm mái ấm cho mèo',
-    diagramLabel: 'Bốn nguyên tắc cộng đồng Saigon Purrs cùng thực hiện để hỗ trợ mèo cần giúp đỡ',
-    center: 'Vì mỗi bé mèo',
+    eyebrow: 'TẤM LÒNG DÀNH CHO LOÀI MÈO',
+    heading: 'Bốn điều chân tình nuôi dưỡng tình thương dành cho mỗi bé mèo',
+    diagramLabel:
+      'Mỗi mảnh ghép của trái tim là một cách bày tỏ sự thấu cảm, dịu dàng và tấm lòng chân thành với những sinh linh bé nhỏ.',
+    center: 'Bằng cả trái tim',
     centerSmall: 'Saigon Purrs',
-    mobileMore: 'Tìm hiểu bốn cách cùng chung tay',
+    mobileMore: 'Bốn cách bày tỏ tình thương chân thành dành cho mèo',
   },
   en: {
-    heading: 'How Saigon Purrs supports community cats through rescue, care and adoption',
-    diagramLabel: 'Four community principles for helping cats in need at Saigon Purrs',
-    center: 'Every paw matters',
+    eyebrow: 'A HEART FOR EVERY CAT',
+    heading: 'Four heartfelt ways we express genuine love and care for cats',
+    diagramLabel:
+      'Each piece of the heart reflects sincerity, gentle patience, and heartfelt devotion toward every little life.',
+    center: 'With all our heart',
     centerSmall: 'Saigon Purrs',
-    mobileMore: 'Four ways we can help together',
+    mobileMore: 'Four heartfelt ways to show love for cats',
   },
 };

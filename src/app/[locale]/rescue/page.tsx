@@ -7,7 +7,6 @@ import { isLocale, routeFor, type Locale } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/site';
 import { rescueData, guideArticles } from '@/data/rescue-guide';
 import { RescueCatalog } from './_components/RescueCatalog';
-import { RescueHeartDiagram } from './_components/RescueHeartDiagram';
 import { EditorialReveal } from '@/components/motion/EditorialMotion';
 import styles from './rescue.module.css';
 
@@ -118,9 +117,6 @@ export default async function RescuePage({ params }: Props) {
           </section>
         </EditorialReveal>
       </main>
-
-      {/* 06. Standalone SVG heart at the end of /vi/rescue & /en/rescue */}
-      <RescueHeartDiagram locale={locale} />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { ClipboardCheck, HeartHandshake, House, ShieldCheck, Stethoscope } from 'lucide-react';
+import { HandHeart, Heart, HeartHandshake, House, PawPrint } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import type { Locale } from '@/lib/i18n';
 import {
@@ -6,34 +6,34 @@ import {
   rescueHeartSteps,
   type RescueHeartIcon,
 } from '@/data/rescue-heart';
-import { RescueHeartMotion } from './RescueHeartMotion';
-import styles from './RescueHeartDiagram.module.css';
+import { StoryHeartMotion } from './StoryHeartMotion';
+import styles from './StoryHeartDiagram.module.css';
 
-const ICONS: Record<RescueHeartIcon, typeof ClipboardCheck> = {
-  clipboard: ClipboardCheck,
-  shield: ShieldCheck,
-  stethoscope: Stethoscope,
+const ICONS: Record<RescueHeartIcon, typeof Heart> = {
+  heart: Heart,
+  'hand-heart': HandHeart,
+  paw: PawPrint,
   house: House,
 };
 
 /**
- * A SINGLE, centered, full-width standalone infographic section.
- * Use only at the very END of /[locale]/rescue, after all existing sections.
- * The four quadrants and heart are cut by the five ORIGINAL supplied SVG paths.
+ * Standalone 4-segment SVG Heart infographic displayed on /[locale]/about (Our Story).
+ * The four quadrants and concentric core heart use the five ORIGINAL supplied SVG paths,
+ * presenting four heartfelt expressions of love, empathy, patience, and devotion for cats.
  */
-export function RescueHeartDiagram({ locale }: { locale: Locale }) {
+export function StoryHeartDiagram({ locale }: { locale: Locale }) {
   const copy = rescueHeartCopy[locale];
 
   return (
-    <section className={styles.section} aria-labelledby="rescue-heart-heading" data-rescue-heart>
+    <section className={styles.section} aria-labelledby="story-heart-heading" data-rescue-heart>
       <div className={styles.inner}>
         <header className={styles.heading}>
-          <p className={styles.eyebrow}>{copy.centerSmall}</p>
-          <h2 id="rescue-heart-heading">{copy.heading}</h2>
+          <p className={styles.eyebrow}>{copy.eyebrow}</p>
+          <h2 id="story-heart-heading">{copy.heading}</h2>
           <p className={styles.intro}>{copy.diagramLabel}</p>
         </header>
 
-        <RescueHeartMotion>
+        <StoryHeartMotion>
           <div className={styles.diagram} role="group" aria-label={copy.diagramLabel}>
             {rescueHeartSteps.map((step, index) => {
               const Icon = ICONS[step.icon];
@@ -76,9 +76,9 @@ export function RescueHeartDiagram({ locale }: { locale: Locale }) {
               </span>
             </div>
           </div>
-        </RescueHeartMotion>
+        </StoryHeartMotion>
 
-        {/* The same copy is shown in readable cards only when the heart is small. */}
+        {/* Readable companion cards shown at small viewport sizes. */}
         <div className={styles.mobileDetails} aria-label={copy.mobileMore}>
           {rescueHeartSteps.map((step, index) => {
             const Icon = ICONS[step.icon];

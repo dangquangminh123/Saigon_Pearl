@@ -26,6 +26,7 @@
   margin: 0 auto;
   padding: 80px 20px 92px;
   background: var(--cream);
+  border-top: 1px solid rgba(155, 120, 98, 0.14);
   color: var(--brown);
   font-family: var(--font-be-vietnam), system-ui, sans-serif;
   isolation: isolate;
