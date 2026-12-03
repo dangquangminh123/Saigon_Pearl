@@ -192,6 +192,9 @@
 }
 .topicList { display: flex; flex-wrap: wrap; gap: 9px; }
 .topicButton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: 42px;
   padding: 10px 17px;
   border-radius: 999px;
@@ -201,12 +204,23 @@
   cursor: pointer;
   font-size: 12px;
   font-weight: 600;
-  transition: background .2s, border-color .2s, transform .2s;
+  transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .topicActive, .topicButton:hover {
   background: var(--news-ink);
   border-color: var(--news-ink);
   color: var(--news-cream);
+}
+.topicActive[data-motion-pill="true"] {
+  background: transparent;
+}
+.topicPillBg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--news-ink);
+  z-index: 0;
+  pointer-events: none;
 }
 .searchBox {
   display: flex;
@@ -465,6 +479,8 @@
   to { opacity: 1; transform: translateY(0); }
 }
 @media (hover: hover) and (pointer: fine) {
+  .postGrid:has(.postCard:hover, .postCard:focus-within) .postCard:not(:hover):not(:focus-within) { opacity: .82; filter: saturate(.88); }
+  .relatedGrid:has(.relatedCard:hover, .relatedCard:focus-within) .relatedCard:not(:hover):not(:focus-within) { opacity: .82; filter: saturate(.88); }
   .postCard:hover { transform: translateY(-5px); box-shadow: var(--news-shadow); border-color: rgba(155,120,98,.38); }
   .postCard:hover .coverImage,
   .featuredImageWrap:hover .coverImage,

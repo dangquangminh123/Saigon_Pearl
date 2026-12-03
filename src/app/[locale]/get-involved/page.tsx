@@ -25,6 +25,8 @@ import {
 import { isLocale, routeFor } from '@/lib/i18n';
 import { getDictionary } from '@/lib/dictionaries';
 import { pageMetadata } from '@/lib/site';
+import { EditorialReveal } from '@/components/motion/EditorialMotion';
+import { ShapeSpotlightGroup, ShapeSpotlightItem } from '@/components/motion/ShapeMotion';
 import styles from './join.module.css';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -186,7 +188,7 @@ export default async function JoinPage({ params }: Props) {
           =================================================================== */}
       <section className={styles.heroBanner}>
         <div className={styles.container}>
-          <div className={styles.heroInner}>
+          <EditorialReveal className={styles.heroInner} y={18}>
             {/* Breadcrumbs */}
             <div className={styles.breadcrumbs}>
               <Link href={routeFor(locale, '/')}>
@@ -210,7 +212,7 @@ export default async function JoinPage({ params }: Props) {
 
             <h1 className={styles.heroTitle}>{t.join.title}</h1>
             <p className={styles.heroSubtitle}>{t.join.description}</p>
-          </div>
+          </EditorialReveal>
         </div>
       </section>
 
@@ -219,7 +221,7 @@ export default async function JoinPage({ params }: Props) {
           =================================================================== */}
       <section className={styles.waysSection}>
         <div className={styles.container}>
-          <div className={styles.sectionHeader}>
+          <EditorialReveal className={styles.sectionHeader} y={18}>
             <span className={styles.eyebrow}>
               <PawPrint size={15} />
               {t.join.eyebrow}
@@ -230,13 +232,18 @@ export default async function JoinPage({ params }: Props) {
                 ? 'Bạn không cần phải làm tất cả — chỉ cần một việc bạn có thể làm tốt là đã đủ để thay đổi cuộc đời một chú mèo.'
                 : "You do not need to do everything — just one thing you do well can already change a cat's life."}
             </p>
-          </div>
+          </EditorialReveal>
 
-          <div className={styles.waysGrid}>
+          <ShapeSpotlightGroup count={t.join.ways.length} className={styles.waysGrid}>
             {t.join.ways.map((item, i) => {
               const Icon = wayIcons[i];
               return (
-                <div key={item.title} className={styles.wayCard}>
+                <ShapeSpotlightItem
+                  key={item.title}
+                  index={i}
+                  interactive={false}
+                  className={styles.wayCard}
+                >
                   <div className={styles.wayIconWrap}>
                     <Icon size={28} strokeWidth={1.6} />
                   </div>
@@ -249,10 +256,10 @@ export default async function JoinPage({ params }: Props) {
                     <span>{isVi ? 'Liên hệ ngay' : 'Get in touch'}</span>
                     <ArrowRight size={15} />
                   </Link>
-                </div>
+                </ShapeSpotlightItem>
               );
             })}
-          </div>
+          </ShapeSpotlightGroup>
         </div>
       </section>
 
@@ -261,7 +268,7 @@ export default async function JoinPage({ params }: Props) {
           =================================================================== */}
       <section className={styles.processSection}>
         <div className={styles.container}>
-          <div className={styles.sectionHeader}>
+          <EditorialReveal className={styles.sectionHeader} y={18}>
             <span className={styles.eyebrow}>
               <PawPrint size={15} />
               {isVi ? 'Các bước thực hiện' : 'How It Works'}
@@ -274,18 +281,23 @@ export default async function JoinPage({ params }: Props) {
                 ? 'Hành trình từ người ngoài thành người đồng hành thật sự của cộng đồng Saigon Purrs.'
                 : 'The journey from curious observer to a genuine Saigon Purrs community partner.'}
             </p>
-          </div>
+          </EditorialReveal>
 
-          <div className={styles.processGrid}>
+          <ShapeSpotlightGroup count={processSteps.length} className={styles.processGrid}>
             {processSteps.map((st, i) => (
-              <div key={i} className={styles.processCard}>
+              <ShapeSpotlightItem
+                key={i}
+                index={i}
+                className={styles.processCard}
+                label={`${st.step}. ${st.title}: ${st.desc}`}
+              >
                 <span className={styles.stepNumber}>{st.step}</span>
                 <div className={styles.stepIconWrap}>{st.icon}</div>
                 <h3 className={styles.stepTitle}>{st.title}</h3>
                 <p className={styles.stepDesc}>{st.desc}</p>
-              </div>
+              </ShapeSpotlightItem>
             ))}
-          </div>
+          </ShapeSpotlightGroup>
         </div>
       </section>
 
@@ -294,7 +306,7 @@ export default async function JoinPage({ params }: Props) {
           =================================================================== */}
       <section className={styles.requirementsSection}>
         <div className={styles.container}>
-          <div className={styles.reqBox}>
+          <EditorialReveal className={styles.reqBox} y={20}>
             <div className={styles.reqHeader}>
               <span className={styles.eyebrow}>
                 <ShieldCheck size={16} />
@@ -309,9 +321,14 @@ export default async function JoinPage({ params }: Props) {
                   : 'For our community to remain sustainable, healthy, and transparent, we ask each member to honor 4 key commitments:'}
               </p>
             </div>
-            <div className={styles.reqGrid}>
+            <ShapeSpotlightGroup count={commitments.length} className={styles.reqGrid}>
               {commitments.map((item, idx) => (
-                <div key={idx} className={styles.reqItem}>
+                <ShapeSpotlightItem
+                  key={idx}
+                  index={idx}
+                  className={styles.reqItem}
+                  label={`${item.title}: ${item.desc}`}
+                >
                   <div className={styles.reqIcon}>
                     <CheckCircle2 size={22} />
                   </div>
@@ -319,10 +336,10 @@ export default async function JoinPage({ params }: Props) {
                     <h4 className={styles.reqTitle}>{item.title}</h4>
                     <p className={styles.reqDesc}>{item.desc}</p>
                   </div>
-                </div>
+                </ShapeSpotlightItem>
               ))}
-            </div>
-          </div>
+            </ShapeSpotlightGroup>
+          </EditorialReveal>
         </div>
       </section>
 
@@ -331,7 +348,7 @@ export default async function JoinPage({ params }: Props) {
           =================================================================== */}
       <section className={styles.faqSection}>
         <div className={styles.container}>
-          <div className={styles.sectionHeader}>
+          <EditorialReveal className={styles.sectionHeader} y={18}>
             <span className={styles.eyebrow}>
               <AlertCircle size={15} />
               {isVi ? 'Hỏi đáp nhanh' : 'FAQ'}
@@ -339,18 +356,20 @@ export default async function JoinPage({ params }: Props) {
             <h2 className={styles.sectionTitle}>
               {isVi ? 'Câu Hỏi Thường Gặp Về Việc Tham Gia' : 'Common Questions About Getting Involved'}
             </h2>
-          </div>
+          </EditorialReveal>
           <div className={styles.faqList}>
             {faqs.map((faq, idx) => (
-              <details key={idx} className={styles.faqItem}>
-                <summary className={styles.faqSummary}>
-                  <span>{faq.q}</span>
-                  <span className={styles.faqIcon}>
-                    <ChevronDown size={18} />
-                  </span>
-                </summary>
-                <p className={styles.faqBody}>{faq.a}</p>
-              </details>
+              <EditorialReveal key={idx} delay={idx * 0.04} y={14}>
+                <details className={styles.faqItem}>
+                  <summary className={styles.faqSummary}>
+                    <span>{faq.q}</span>
+                    <span className={styles.faqIcon}>
+                      <ChevronDown size={18} />
+                    </span>
+                  </summary>
+                  <p className={styles.faqBody}>{faq.a}</p>
+                </details>
+              </EditorialReveal>
             ))}
           </div>
         </div>
@@ -361,7 +380,7 @@ export default async function JoinPage({ params }: Props) {
           =================================================================== */}
       <section className={styles.ctaSection}>
         <div className={styles.container}>
-          <div className={styles.ctaCard}>
+          <EditorialReveal className={styles.ctaCard} y={20}>
             <h2 className={styles.ctaTitle}>
               {t.join.closingTitle}
             </h2>
@@ -378,7 +397,7 @@ export default async function JoinPage({ params }: Props) {
                 <span>{isVi ? 'Khám phá trang Nhận Nuôi' : 'Explore Adopt Page'}</span>
               </Link>
             </div>
-          </div>
+          </EditorialReveal>
         </div>
       </section>
     </div>

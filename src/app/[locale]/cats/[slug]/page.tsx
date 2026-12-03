@@ -9,6 +9,7 @@ import { getDictionary } from '@/lib/dictionaries';
 import { pageMetadata } from '@/lib/site';
 import { catAge } from '@/components/CatCard';
 import { ButtonLink } from '@/components/Ui';
+import { EditorialReveal } from '@/components/motion/EditorialMotion';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 export function generateStaticParams() { return cats.map((cat) => ({ slug: cat.slug })); }
@@ -30,7 +31,7 @@ export default async function CatProfilePage({ params }: Props) {
           <span>{t.nav.cats}</span>
         </Link>
         <div className="cat-profile-grid">
-          <div className="cat-profile-photo">
+          <EditorialReveal className="cat-profile-photo sp-sheen-surface" y={20}>
             <Image
               src={cat.image}
               alt={`${cat.name} — ${locale === 'vi' ? 'ảnh minh họa' : 'illustrative photo'}`}
@@ -39,8 +40,8 @@ export default async function CatProfilePage({ params }: Props) {
               sizes="(max-width: 820px) 94vw, 48vw"
               className="cover-image"
             />
-          </div>
-          <div className="cat-profile-copy">
+          </EditorialReveal>
+          <EditorialReveal className="cat-profile-copy" delay={0.08} y={20}>
             <p className="eyebrow">{t.cats.sampleBadge}</p>
             <p className="cat-profile-subtitle">{t.cats.detailTitle}</p>
             <h1 className="cat-profile-name">{cat.name}</h1>
@@ -61,21 +62,25 @@ export default async function CatProfilePage({ params }: Props) {
             <ButtonLink href={routeFor(locale, '/adopt')} arrow>
               {t.cats.cta}
             </ButtonLink>
+          </EditorialReveal>
+        </div>
+        <EditorialReveal y={16}>
+          <div className="notice-inline">
+            <Info size={19} aria-hidden="true" />
+            <span>{t.cats.disclaimer}</span>
           </div>
-        </div>
-        <div className="notice-inline">
-          <Info size={19} aria-hidden="true" />
-          <span>{t.cats.disclaimer}</span>
-        </div>
-        <div className="cta-panel" style={{ marginTop: 44 }}>
-          <div>
-            <h2>{t.cats.contactTitle}</h2>
-            <p>{t.cats.contactDesc}</p>
+        </EditorialReveal>
+        <EditorialReveal y={18}>
+          <div className="cta-panel sp-sheen-surface" style={{ marginTop: 44 }}>
+            <div>
+              <h2>{t.cats.contactTitle}</h2>
+              <p>{t.cats.contactDesc}</p>
+            </div>
+            <ButtonLink href={routeFor(locale, '/contact?topic=adopt')} variant="outline">
+              {t.common.contactUs}
+            </ButtonLink>
           </div>
-          <ButtonLink href={routeFor(locale, '/contact?topic=adopt')} variant="outline">
-            {t.common.contactUs}
-          </ButtonLink>
-        </div>
+        </EditorialReveal>
       </div>
     </section>
   );

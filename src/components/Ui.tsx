@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import { EditorialReveal } from './motion/EditorialMotion';
 
 export function ButtonLink({
   href,
@@ -18,7 +19,10 @@ export function ButtonLink({
   icon?: ReactNode;
 }) {
   return (
-    <Link href={href} className={`btn btn-${variant} ${className}`}>
+    <Link
+      href={href}
+      className={`btn btn-${variant}${variant === 'primary' ? ' sp-sheen-surface' : ''} ${className}`.trim()}
+    >
       {icon && <span className="btn-icon">{icon}</span>}
       <span>{children}</span>
       {arrow && <ArrowRight size={16} strokeWidth={2} aria-hidden="true" className="btn-arrow" />}
@@ -73,12 +77,12 @@ export function PageIntro({
   return (
     <section className="page-intro">
       <div className="container page-intro-inner">
-        <div className="page-intro-content">
+        <EditorialReveal className="page-intro-content" y={18}>
           <p className="eyebrow">{eyebrow}</p>
           <h1>{title}</h1>
           <p>{description}</p>
           {children}
-        </div>
+        </EditorialReveal>
         <div className="page-intro-art" aria-hidden="true">
           <span className="art-ring art-ring-one" />
           <span className="art-ring art-ring-two" />

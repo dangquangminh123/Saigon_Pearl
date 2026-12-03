@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Clock, AlertTriangle, X, ShieldCheck } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { handleRovingTabKeyDown } from '@/components/motion/ShapeMotion';
 import type { Locale } from '@/lib/i18n';
 import type { GuideCategory, GuideArticle } from '@/data/rescue-guide';
 import styles from '../rescue.module.css';
@@ -28,6 +29,7 @@ export function RescueCatalog({
   const [activeArticle, setActiveArticle] = useState<GuideArticle | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const pillRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     if (!activeArticle) {
@@ -82,17 +84,34 @@ export function RescueCatalog({
     <>
       {/* 1. Category Filter Pills */}
       <nav className={styles.filterBar} aria-label={locale === 'vi' ? 'Lọc chuyên mục cẩm nang' : 'Filter guide categories'}>
-        {categories.map((cat) => {
+        {categories.map((cat, idx) => {
           const isSelected = selectedCategory === cat.key;
           return (
             <button
               type="button"
               key={cat.key}
+              ref={(el) => {
+                pillRefs.current[idx] = el;
+              }}
               className={`${styles.filterPill} ${isSelected ? styles.filterPillActive : ''}`}
+              data-motion-pill={shouldReduce ? undefined : 'true'}
               onClick={() => setSelectedCategory(cat.key)}
+              onKeyDown={(e) =>
+                handleRovingTabKeyDown(e, idx, pillRefs.current, (nextIdx) => {
+                  const nextCat = categories[nextIdx];
+                  if (nextCat) setSelectedCategory(nextCat.key);
+                })
+              }
               aria-pressed={isSelected}
             >
-              {cat.label}
+              {isSelected && !shouldReduce && (
+                <motion.span
+                  layoutId="rescueFilterPill"
+                  className={styles.filterPillBg}
+                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                />
+              )}
+              <span style={{ position: 'relative', zIndex: 1 }}>{cat.label}</span>
             </button>
           );
         })}
@@ -101,96 +120,126 @@ export function RescueCatalog({
       {/* 2. Articles List / Grid */}
       <div className={styles.articlesList}>
         {/* Featured Large Card */}
-        {featuredArticle && (
-          <article className={`${styles.card} ${styles.cardLarge}`} onClick={() => setActiveArticle(featuredArticle)}>
-            <div className={styles.cardLargeImageWrap}>
-              <Image
-                src={featuredArticle.image}
-                alt={featuredArticle.alt[locale]}
-                fill
-                sizes="(max-width: 768px) 100vw, 55vw"
-                className={styles.cardImage}
-              />
-              <span className={styles.featuredBadge}>
-                <AlertTriangle size={13} aria-hidden="true" />
-                {featuredBadgeLabel}
-              </span>
-            </div>
-
-            <div className={styles.cardLargeBody}>
-              <div className={styles.cardCategoryRow}>
-                <span className={styles.readTime}>
-                  <Clock size={13} aria-hidden="true" />
-                  {featuredArticle.readTime[locale]}
-                </span>
-                <span className={styles.categoryBadge}>{featuredArticle.categoryLabel[locale]}</span>
-              </div>
-
-              <h2 className={styles.cardLargeTitle}>
-                <button type="button" className={styles.titleLink}>
-                  {featuredArticle.title[locale]}
-                </button>
-              </h2>
-
-              <p className={styles.cardSummary}>{featuredArticle.summary[locale]}</p>
-
-              <div className={styles.cardFooter}>
-                <time className={styles.cardDate}>{featuredArticle.date}</time>
-                <span className={styles.readMoreBtn}>
-                  {readMoreLabel}
-                  <ArrowRight size={15} aria-hidden="true" className={styles.arrowIcon} />
-                </span>
-              </div>
-            </div>
-          </article>
-        )}
-
-        {/* Regular Horizontal Cards Grid */}
-        <div className={styles.horizontalCardsGrid}>
-          {regularArticles.map((article) => (
-            <article
-              key={article.id}
-              className={`${styles.card} ${styles.cardHorizontal}`}
-              onClick={() => setActiveArticle(article)}
+        <AnimatePresence mode="popLayout" initial={false}>
+          {featuredArticle && (
+            <motion.article
+              key={featuredArticle.id}
+              layout={!shouldReduce}
+              initial={shouldReduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={
+                shouldReduce
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.97, transition: { duration: 0.16, ease: [0.4, 0, 1, 1] } }
+              }
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className={`${styles.card} ${styles.cardLarge} sp-sheen-surface`}
+              onClick={() => setActiveArticle(featuredArticle)}
             >
-              <div className={styles.cardHorizontalImageWrap}>
+              <div className={styles.cardLargeImageWrap}>
                 <Image
-                  src={article.image}
-                  alt={article.alt[locale]}
+                  src={featuredArticle.image}
+                  alt={featuredArticle.alt[locale]}
                   fill
-                  sizes="(max-width: 480px) 130px, 240px"
+                  sizes="(max-width: 768px) 100vw, 55vw"
                   className={styles.cardImage}
                 />
+                <span className={styles.featuredBadge}>
+                  <AlertTriangle size={13} aria-hidden="true" />
+                  {featuredBadgeLabel}
+                </span>
               </div>
 
-              <div className={styles.cardHorizontalBody}>
+              <div className={styles.cardLargeBody}>
                 <div className={styles.cardCategoryRow}>
                   <span className={styles.readTime}>
-                    <Clock size={12} aria-hidden="true" />
-                    {article.readTime[locale]}
+                    <Clock size={13} aria-hidden="true" />
+                    {featuredArticle.readTime[locale]}
                   </span>
-                  <span className={styles.categoryBadge}>{article.categoryLabel[locale]}</span>
+                  <span className={styles.categoryBadge}>{featuredArticle.categoryLabel[locale]}</span>
                 </div>
 
-                <h3 className={styles.cardHorizontalTitle}>
+                <h2 className={styles.cardLargeTitle}>
                   <button type="button" className={styles.titleLink}>
-                    {article.title[locale]}
+                    {featuredArticle.title[locale]}
                   </button>
-                </h3>
+                </h2>
 
-                <p className={styles.cardSummaryHorizontal}>{article.summary[locale]}</p>
+                <p className={styles.cardSummary}>{featuredArticle.summary[locale]}</p>
 
                 <div className={styles.cardFooter}>
-                  <time className={styles.cardDate}>{article.date}</time>
+                  <time className={styles.cardDate}>{featuredArticle.date}</time>
                   <span className={styles.readMoreBtn}>
                     {readMoreLabel}
-                    <ArrowRight size={14} aria-hidden="true" className={styles.arrowIcon} />
+                    <ArrowRight size={15} aria-hidden="true" className={styles.arrowIcon} />
                   </span>
                 </div>
               </div>
-            </article>
-          ))}
-        </div>
+            </motion.article>
+          )}
+        </AnimatePresence>
+
+        {/* Regular Horizontal Cards Grid */}
+        <motion.div layout className={styles.horizontalCardsGrid}>
+          <AnimatePresence mode="popLayout" initial={false}>
+            {regularArticles.map((article, idx) => (
+              <motion.article
+                key={article.id}
+                layout={!shouldReduce}
+                initial={shouldReduce ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={
+                  shouldReduce
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.96, transition: { duration: 0.16, ease: [0.4, 0, 1, 1] } }
+                }
+                transition={{
+                  duration: 0.26,
+                  delay: shouldReduce ? 0 : Math.min(idx * 0.035, 0.18),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={`${styles.card} ${styles.cardHorizontal} sp-sheen-surface`}
+                onClick={() => setActiveArticle(article)}
+              >
+                <div className={styles.cardHorizontalImageWrap}>
+                  <Image
+                    src={article.image}
+                    alt={article.alt[locale]}
+                    fill
+                    sizes="(max-width: 480px) 130px, 240px"
+                    className={styles.cardImage}
+                  />
+                </div>
+
+                <div className={styles.cardHorizontalBody}>
+                  <div className={styles.cardCategoryRow}>
+                    <span className={styles.readTime}>
+                      <Clock size={12} aria-hidden="true" />
+                      {article.readTime[locale]}
+                    </span>
+                    <span className={styles.categoryBadge}>{article.categoryLabel[locale]}</span>
+                  </div>
+
+                  <h3 className={styles.cardHorizontalTitle}>
+                    <button type="button" className={styles.titleLink}>
+                      {article.title[locale]}
+                    </button>
+                  </h3>
+
+                  <p className={styles.cardSummaryHorizontal}>{article.summary[locale]}</p>
+
+                  <div className={styles.cardFooter}>
+                    <time className={styles.cardDate}>{article.date}</time>
+                    <span className={styles.readMoreBtn}>
+                      {readMoreLabel}
+                      <ArrowRight size={14} aria-hidden="true" className={styles.arrowIcon} />
+                    </span>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
 
       {/* 3. Detail Lightbox Modal when clicking an article */}

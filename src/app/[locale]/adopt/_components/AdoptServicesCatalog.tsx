@@ -21,6 +21,7 @@ import {
   Heart
 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { handleRovingTabKeyDown } from '@/components/motion/ShapeMotion';
 import styles from '../adopt.module.css';
 import type { AdoptContent, AdoptServiceItem } from '@/data/adopt-services';
 import { routeFor } from '@/lib/i18n';
@@ -34,6 +35,7 @@ export function AdoptServicesCatalog({ content, locale }: Props) {
   const shouldReduce = useReducedMotion();
   const [activeTab, setActiveTab] = useState<string>('all');
   const [selectedService, setSelectedService] = useState<AdoptServiceItem | null>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   // Form state
   const [fullName, setFullName] = useState('');
@@ -174,64 +176,103 @@ export function AdoptServicesCatalog({ content, locale }: Props) {
 
           {/* Filter Tabs */}
           <div className={styles.filterTabs} role="tablist">
-            {content.filterTabs.map((tab) => (
-              <button
-                key={tab.id}
-                role="tab"
-                aria-selected={activeTab === tab.id}
-                className={`${styles.filterBtn} ${activeTab === tab.id ? styles.filterBtnActive : ''}`}
-                onClick={() => setActiveTab(tab.id)}
-              >
-                {tab.label}
-              </button>
-            ))}
+            {content.filterTabs.map((tab, idx) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
+                  role="tab"
+                  type="button"
+                  aria-selected={isActive}
+                  className={`${styles.filterBtn} ${isActive ? styles.filterBtnActive : ''}`}
+                  data-motion-pill={shouldReduce ? undefined : 'true'}
+                  onClick={() => setActiveTab(tab.id)}
+                  onKeyDown={(e) =>
+                    handleRovingTabKeyDown(e, idx, tabRefs.current, (nextIdx) => {
+                      const nextTab = content.filterTabs[nextIdx];
+                      if (nextTab) setActiveTab(nextTab.id);
+                    })
+                  }
+                >
+                  {isActive && !shouldReduce && (
+                    <motion.span
+                      layoutId="adoptFilterPill"
+                      className={styles.filterPillBg}
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                    />
+                  )}
+                  <span style={{ position: 'relative', zIndex: 1 }}>{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* 4-Columns Grid */}
-          <div className={styles.servicesGrid}>
-            {filteredServices.map((service) => (
-              <article key={service.id} className={styles.masterImageBox}>
-                {/* Thumb on top (circle) */}
-                <div className={styles.thumb}>
-                  <div className={styles.thumbInner}>
-                    <Image
-                      src={service.image}
-                      alt={service.title}
-                      width={240}
-                      height={240}
-                      className={styles.thumbImg}
-                      loading="lazy"
-                    />
-                  </div>
-                  {/* Badge Icon on edge */}
-                  <div className={styles.iconWrap}>
-                    <div className={styles.masterIcon} title={service.tag}>
-                      {renderIcon(service.iconName, 22)}
+          <motion.div layout className={styles.servicesGrid}>
+            <AnimatePresence mode="popLayout" initial={false}>
+              {filteredServices.map((service, idx) => (
+                <motion.article
+                  key={service.id}
+                  layout={!shouldReduce}
+                  initial={shouldReduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={
+                    shouldReduce
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.95, transition: { duration: 0.16, ease: [0.4, 0, 1, 1] } }
+                  }
+                  transition={{
+                    duration: 0.28,
+                    delay: shouldReduce ? 0 : Math.min(idx * 0.035, 0.2),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={styles.masterImageBox}
+                >
+                  {/* Thumb on top (circle) */}
+                  <div className={styles.thumb}>
+                    <div className={styles.thumbInner}>
+                      <Image
+                        src={service.image}
+                        alt={service.title}
+                        width={240}
+                        height={240}
+                        className={styles.thumbImg}
+                        loading="lazy"
+                      />
+                    </div>
+                    {/* Badge Icon on edge */}
+                    <div className={styles.iconWrap}>
+                      <div className={styles.masterIcon} title={service.tag}>
+                        {renderIcon(service.iconName, 22)}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Content body */}
-                <div className={styles.contentWrap}>
-                  <span className={styles.cardTag}>{service.tag}</span>
-                  <h3 className={styles.headline}>{service.title}</h3>
-                  <p className={styles.desc}>{service.shortDesc}</p>
+                  {/* Content body */}
+                  <div className={`${styles.contentWrap} sp-sheen-surface`}>
+                    <span className={styles.cardTag}>{service.tag}</span>
+                    <h3 className={styles.headline}>{service.title}</h3>
+                    <p className={styles.desc}>{service.shortDesc}</p>
 
-                  {/* Button at bottom revealed on hover */}
-                  <div className={styles.urlWrap}>
-                    <button
-                      type="button"
-                      className={styles.masterButton}
-                      onClick={() => setSelectedService(service)}
-                    >
-                      <span>{locale === 'vi' ? 'Xem chi tiết' : 'Learn More'}</span>
-                      <ArrowRight size={15} />
-                    </button>
+                    {/* Button at bottom revealed on hover */}
+                    <div className={styles.urlWrap}>
+                      <button
+                        type="button"
+                        className={styles.masterButton}
+                        onClick={() => setSelectedService(service)}
+                      >
+                        <span>{locale === 'vi' ? 'Xem chi tiết' : 'Learn More'}</span>
+                        <ArrowRight size={15} />
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                </motion.article>
+              ))}
+            </AnimatePresence>
+          </motion.div>
         </div>
       </section>
 

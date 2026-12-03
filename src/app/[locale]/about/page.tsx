@@ -7,6 +7,8 @@ import { getDictionary } from '@/lib/dictionaries';
 import { isLocale, routeFor } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/site';
 import { aboutStory } from '@/data/about-story';
+import { EditorialReveal } from '@/components/motion/EditorialMotion';
+import { ShapeSpotlightGroup, ShapeSpotlightItem } from '@/components/motion/ShapeMotion';
 import { AboutGallery } from './_components/AboutGallery';
 import { RevealOnScroll } from './_components/RevealOnScroll';
 import styles from './about.module.css';
@@ -46,12 +48,12 @@ export default async function AboutPage({ params }: Props) {
             <span aria-hidden="true">/</span>
             <span aria-current="page">{c.breadcrumb}</span>
           </nav>
-          <div className={styles.heroText}>
+          <EditorialReveal className={styles.heroText} y={20}>
             <span className={styles.eyebrow}>{c.eyebrow}</span>
             <h1 id="story-title">{c.title}</h1>
             <p>{c.lead}</p>
             <span className={styles.heroHandwritten}>{c.heroFootnote}</span>
-          </div>
+          </EditorialReveal>
         </div>
       </section>
 
@@ -104,20 +106,25 @@ export default async function AboutPage({ params }: Props) {
             <p className={styles.eyebrow}>{c.valuesEyebrow}</p>
             <h2 id="story-values-title">{c.valuesTitle}</h2>
           </RevealOnScroll>
-          <div className={styles.valuesGrid}>
+          <ShapeSpotlightGroup count={c.values.length} className={styles.valuesGrid}>
             {c.values.map((value, i) => {
               const Icon = valueIcons[i] ?? HeartHandshake;
               return (
-                <RevealOnScroll key={value.title} className={styles.valueCard}>
+                <ShapeSpotlightItem
+                  key={value.title}
+                  index={i}
+                  className={styles.valueCard}
+                  label={`${value.title}: ${value.description}`}
+                >
                   <span className={styles.valueIcon}>
                     <Icon size={32} strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <h3>{value.title}</h3>
                   <p>{value.description}</p>
-                </RevealOnScroll>
+                </ShapeSpotlightItem>
               );
             })}
-          </div>
+          </ShapeSpotlightGroup>
         </div>
       </section>
 
@@ -155,11 +162,11 @@ export default async function AboutPage({ params }: Props) {
 
       {/* 05. Quiet statement: no fabricated testimonials */}
       <section className={styles.quoteBand} aria-label={c.quoteCaption}>
-        <div className={styles.container}>
+        <EditorialReveal className={styles.container} y={18}>
           <PawPrint size={30} strokeWidth={1.2} aria-hidden="true" />
           <blockquote>“{c.quote}”</blockquote>
           <p>{c.quoteCaption}</p>
-        </div>
+        </EditorialReveal>
       </section>
 
       {/* 06. Asymmetric clickable photo mosaic + lightbox */}
@@ -190,21 +197,27 @@ export default async function AboutPage({ params }: Props) {
             <p className={styles.eyebrow}>{c.stepsEyebrow}</p>
             <h2 id="story-steps-title">{c.stepsTitle}</h2>
           </RevealOnScroll>
-          <ol className={styles.stepsGrid}>
+          <ShapeSpotlightGroup as="ol" count={c.steps.length} className={styles.stepsGrid}>
             {c.steps.map((step, index) => (
-              <li key={step.title} className={styles.step}>
+              <ShapeSpotlightItem
+                as="li"
+                key={step.title}
+                index={index}
+                className={styles.step}
+                label={`${String(index + 1).padStart(2, '0')}. ${step.title}: ${step.description}`}
+              >
                 <span className={styles.stepNumber}>{String(index + 1).padStart(2, '0')}</span>
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
-              </li>
+              </ShapeSpotlightItem>
             ))}
-          </ol>
+          </ShapeSpotlightGroup>
         </div>
       </section>
 
       {/* 08. Ending: two real internal routes */}
       <section className={styles.ctaSection} aria-labelledby="story-cta-title">
-        <div className={`${styles.container} ${styles.ctaGrid}`}>
+        <RevealOnScroll className={`${styles.container} ${styles.ctaGrid}`}>
           <div className={styles.ctaContent}>
             <p className={styles.eyebrow}>{c.ctaEyebrow}</p>
             <h2 id="story-cta-title">{c.ctaTitle}</h2>
@@ -231,7 +244,7 @@ export default async function AboutPage({ params }: Props) {
               <House size={33} strokeWidth={1.4} />
             </span>
           </div>
-        </div>
+        </RevealOnScroll>
       </section>
     </div>
   );

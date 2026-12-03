@@ -1,10 +1,11 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Search, BookOpen } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { handleRovingTabKeyDown } from '@/components/motion/ShapeMotion';
 import type { Article } from '@/data/articles';
 import type { Locale } from '@/lib/i18n';
 import { routeFor } from '@/lib/i18n';
@@ -35,6 +36,7 @@ export function NewsExplorer({ locale, items }: Props) {
   const [topic, setTopic] = useState<NewsTopic>('all');
   const [term, setTerm] = useState('');
   const [visibleCount, setVisibleCount] = useState(6);
+  const topicRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const shown = useMemo(() => {
     const query = normalize(term.trim());
@@ -59,20 +61,43 @@ export function NewsExplorer({ locale, items }: Props) {
     <>
       <div className={styles.explorerTools}>
         <div className={styles.topicList} aria-label={copy.filterTitle}>
-          {availableTopics.map((item) => (
-            <button
-              key={item}
-              type="button"
-              className={`${styles.topicButton} ${topic === item ? styles.topicActive : ''}`}
-              onClick={() => {
-                setTopic(item);
-                setVisibleCount(6);
-              }}
-              aria-pressed={topic === item}
-            >
-              {copy.category[item]}
-            </button>
-          ))}
+          {availableTopics.map((item, idx) => {
+            const isActive = topic === item;
+            return (
+              <button
+                key={item}
+                ref={(el) => {
+                  topicRefs.current[idx] = el;
+                }}
+                type="button"
+                className={`${styles.topicButton} ${isActive ? styles.topicActive : ''}`}
+                data-motion-pill={shouldReduce ? undefined : 'true'}
+                onClick={() => {
+                  setTopic(item);
+                  setVisibleCount(6);
+                }}
+                onKeyDown={(e) =>
+                  handleRovingTabKeyDown(e, idx, topicRefs.current, (nextIdx) => {
+                    const nextTopic = availableTopics[nextIdx];
+                    if (nextTopic) {
+                      setTopic(nextTopic);
+                      setVisibleCount(6);
+                    }
+                  })
+                }
+                aria-pressed={isActive}
+              >
+                {isActive && !shouldReduce && (
+                  <motion.span
+                    layoutId="newsTopicPill"
+                    className={styles.topicPillBg}
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                  />
+                )}
+                <span style={{ position: 'relative', zIndex: 1 }}>{copy.category[item]}</span>
+              </button>
+            );
+          })}
         </div>
         <label className={styles.searchBox}>
           <Search size={19} aria-hidden="true" />
@@ -94,7 +119,7 @@ export function NewsExplorer({ locale, items }: Props) {
           {shown.slice(0, visibleCount).map((article, idx) => (
             <motion.article
               layout={!shouldReduce}
-              className={styles.postCard}
+              className={`${styles.postCard} sp-sheen-surface`}
               key={article.slug}
               initial={shouldReduce ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}

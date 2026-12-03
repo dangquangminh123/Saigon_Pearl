@@ -102,7 +102,16 @@ export function HomeCommunityWheel({ locale }: { locale: Locale }) {
                   '--nx': percent(NUMBER_CENTERS[index].x),
                   '--ny': percent(NUMBER_CENTERS[index].y),
                 } as CSSProperties;
-                return <span key={step.number} style={style} className={styles.number}>{step.number}</span>;
+                return (
+                  <span
+                    key={step.number}
+                    style={style}
+                    className={styles.number}
+                    data-petal={step.number}
+                  >
+                    {step.number}
+                  </span>
+                );
               })}
             </div>
 
@@ -145,7 +154,12 @@ export function HomeCommunityWheel({ locale }: { locale: Locale }) {
           {homeWheelSteps.map(step => {
             const Icon = ICONS[step.icon];
             return (
-              <Link key={step.number} href={routeFor(locale, step.href)} className={styles.mobileDetail}>
+              <Link
+                key={step.number}
+                href={routeFor(locale, step.href)}
+                className={styles.mobileDetail}
+                data-petal={step.number}
+              >
                 <span className={styles.mobileNo}>{step.number}</span>
                 <span className={styles.mobileIcon}><Icon size={23} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span className={styles.mobileText}>

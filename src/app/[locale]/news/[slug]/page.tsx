@@ -10,6 +10,7 @@ import { newsCopy, newsEditorial, topicForArticle } from '@/data/news-editorial'
 import { isLocale, routeFor } from '@/lib/i18n';
 import { brand, pageMetadata, siteUrl } from '@/lib/site';
 import { ShareArticle } from '../_components/ShareArticle';
+import { NewsReveal } from '../_components/NewsReveal';
 import styles from '../news.module.css';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -112,23 +113,25 @@ export default async function ArticlePage({ params }: Props) {
       </section>
 
       <div className={styles.container}>
-        <figure className={styles.articleHeroImage}>
-          <div className={styles.articleHeroMedia}>
-            <Image
-              src={article.image}
-              alt={
-                info?.imageVerified
-                  ? (info.imageAlt?.[locale] ?? t.imagePlaceholder)
-                  : t.imagePlaceholder
-              }
-              fill
-              priority
-              sizes="(max-width: 900px) 94vw, 1100px"
-              className={styles.coverImage}
-            />
-          </div>
-          {!info?.imageVerified && <figcaption>{t.imagePlaceholder}</figcaption>}
-        </figure>
+        <NewsReveal>
+          <figure className={styles.articleHeroImage}>
+            <div className={`${styles.articleHeroMedia} sp-sheen-surface`}>
+              <Image
+                src={article.image}
+                alt={
+                  info?.imageVerified
+                    ? (info.imageAlt?.[locale] ?? t.imagePlaceholder)
+                    : t.imagePlaceholder
+                }
+                fill
+                priority
+                sizes="(max-width: 900px) 94vw, 1100px"
+                className={styles.coverImage}
+              />
+            </div>
+            {!info?.imageVerified && <figcaption>{t.imagePlaceholder}</figcaption>}
+          </figure>
+        </NewsReveal>
 
         <div className={styles.articleReadingGrid}>
           <article className={styles.articleBody}>
@@ -168,7 +171,7 @@ export default async function ArticlePage({ params }: Props) {
             </h2>
             <div className={styles.relatedGrid}>
               {related.map((item) => (
-                <article key={item.slug} className={styles.relatedCard}>
+                <article key={item.slug} className={`${styles.relatedCard} sp-sheen-surface`}>
                   <Link href={routeFor(locale, `/news/${item.slug}`)}>
                     <span className={styles.categoryLabel}>
                       {t.category[topicForArticle(item.slug)]}

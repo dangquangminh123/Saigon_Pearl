@@ -12,6 +12,7 @@ import { ButtonLink, SectionIntro } from '@/components/Ui';
 import { RescueCareIcon, FindHomeIcon, CommunityIcon, SupportHandsIcon } from '@/components/PillarIcons';
 import { HomeCommunityWheel } from '@/components/sections/HomeCommunityWheel/HomeCommunityWheel';
 import { EditorialReveal, FloatingBadge } from '@/components/motion/EditorialMotion';
+import { CountUpStat } from '@/components/motion/ShapeMotion';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -297,7 +298,7 @@ export default async function HomePage({ params }: Props) {
               <SolidPawIcon />
             </div>
             <div className="impact-info">
-              <h3>{t.home.impact[0].title}</h3>
+              <h3><CountUpStat value={t.home.impact[0].title} /></h3>
               <p>{t.home.impact[0].description}</p>
             </div>
           </EditorialReveal>
@@ -308,7 +309,7 @@ export default async function HomePage({ params }: Props) {
               <SolidHomeIcon />
             </div>
             <div className="impact-info">
-              <h3>{t.home.impact[1].title}</h3>
+              <h3><CountUpStat value={t.home.impact[1].title} /></h3>
               <p>{t.home.impact[1].description}</p>
             </div>
           </EditorialReveal>
@@ -319,7 +320,7 @@ export default async function HomePage({ params }: Props) {
               <Heart size={34} fill="currentColor" strokeWidth={0} aria-hidden="true" />
             </div>
             <div className="impact-info">
-              <h3>{t.home.impact[2].title}</h3>
+              <h3><CountUpStat value={t.home.impact[2].title} /></h3>
               <p>{t.home.impact[2].description}</p>
             </div>
           </EditorialReveal>
@@ -344,7 +345,7 @@ export default async function HomePage({ params }: Props) {
             {t.home.actions.map((item, index) => (
               <EditorialReveal key={item.title} delay={index * 0.05} y={14}>
                 <Link
-                  className="action-card"
+                  className="action-card sp-sheen-surface"
                   href={routeFor(locale, actions[index].path)}
                   aria-label={`${item.title}: ${item.cta}`}
                 >

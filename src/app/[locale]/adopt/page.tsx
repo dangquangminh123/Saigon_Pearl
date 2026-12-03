@@ -6,6 +6,8 @@ import { getAdoptContent } from '@/data/adopt-services';
 import { AdoptServicesCatalog } from './_components/AdoptServicesCatalog';
 import styles from './adopt.module.css';
 import { RescueFlower } from '@/components/sections/RescueFlower/RescueFlower';
+import { EditorialReveal } from '@/components/motion/EditorialMotion';
+import { CountUpStat } from '@/components/motion/ShapeMotion';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -28,7 +30,7 @@ export default async function AdoptPage({ params }: Props) {
           =================================================================== */}
       <section id="featured-title" className={styles.featuredTitle}>
         <div className={styles.container}>
-          <div className={styles.featuredInner}>
+          <EditorialReveal className={styles.featuredInner} y={18}>
             {/* Main title */}
             <h1 className={styles.mainTitle}>{content.hero.title}</h1>
             {/* Subtitle */}
@@ -36,13 +38,13 @@ export default async function AdoptPage({ params }: Props) {
             {/* 4 Quick Stats */}
             <div className={styles.statsRow}>
               {content.hero.stats.map((st, i) => (
-                <div key={i} className={styles.statItem}>
-                  <span className={styles.statValue}>{st.value}</span>
+                <div key={i} className={`${styles.statItem} sp-sheen-surface`}>
+                  <CountUpStat value={st.value} className={styles.statValue} />
                   <span className={styles.statLabel}>{st.label}</span>
                 </div>
               ))}
             </div>
-          </div>
+          </EditorialReveal>
         </div>
       </section>
 

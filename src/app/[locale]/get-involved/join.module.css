@@ -185,10 +185,15 @@
   transition: all 0.3s ease;
 }
 
-.wayCard:hover .wayIconWrap {
+.wayCard:hover .wayIconWrap,
+.wayCard:global(.sp-is-active) .wayIconWrap {
   background: #9B7862;
   color: #FFFEFB;
   transform: rotate(6deg) scale(1.06);
+}
+.wayCard:global(.sp-is-active)::before {
+  background: #9B7862;
+  height: 5px;
 }
 
 .wayTitle {
@@ -294,6 +299,14 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 16px;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background 0.24s ease, color 0.24s ease;
+}
+.processCard { cursor: pointer; }
+.processCard:hover .stepIconWrap,
+.processCard:global(.sp-is-active) .stepIconWrap {
+  background: #9B7862;
+  color: #FFFEFB;
+  transform: scale(1.08) rotate(-5deg);
 }
 
 .stepTitle {
@@ -364,6 +377,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background 0.24s ease, color 0.24s ease;
+}
+.reqItem { cursor: pointer; }
+.reqItem:hover .reqIcon,
+.reqItem:global(.sp-is-active) .reqIcon {
+  background: #9B7862;
+  color: #FFFEFB;
+  transform: scale(1.1) rotate(-4deg);
 }
 
 .reqTitle {

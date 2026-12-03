@@ -8,6 +8,7 @@ import { pageMetadata } from '@/lib/site';
 import { rescueData, guideArticles } from '@/data/rescue-guide';
 import { RescueCatalog } from './_components/RescueCatalog';
 import { RescueHeartDiagram } from './_components/RescueHeartDiagram';
+import { EditorialReveal } from '@/components/motion/EditorialMotion';
 import styles from './rescue.module.css';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -30,7 +31,7 @@ export default async function RescuePage({ params }: Props) {
     <div className={styles.page} data-page="rescue-care">
       {/* 01. Head Section with Wave Bottom */}
       <header className={styles.headSection}>
-        <div className={styles.container}>
+        <EditorialReveal className={styles.container} y={18}>
           <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
             <Link href={routeFor(locale, '')}>{t.nav.home}</Link>
             <span aria-hidden="true">/</span>
@@ -47,7 +48,7 @@ export default async function RescuePage({ params }: Props) {
           </h1>
 
           <p className={styles.pageSubtitle}>{data.subtitle}</p>
-        </div>
+        </EditorialReveal>
       </header>
 
       {/* 02. Main Handbook Section with Filter Tabs & Cards Grid */}
@@ -61,55 +62,61 @@ export default async function RescuePage({ params }: Props) {
         />
 
         {/* 03. Medical Caution Note */}
-        <section className={styles.cautionBox} aria-label="Lưu ý y tế quan trọng">
-          <AlertCircle size={28} className={styles.cautionIcon} aria-hidden="true" />
-          <div className={styles.cautionText}>
-            <h3>{data.noteTitle}</h3>
-            <p>{data.noteText}</p>
-          </div>
-        </section>
+        <EditorialReveal y={18}>
+          <section className={`${styles.cautionBox} sp-sheen-surface`} aria-label="Lưu ý y tế quan trọng">
+            <AlertCircle size={28} className={styles.cautionIcon} aria-hidden="true" />
+            <div className={styles.cautionText}>
+              <h3>{data.noteTitle}</h3>
+              <p>{data.noteText}</p>
+            </div>
+          </section>
+        </EditorialReveal>
 
         {/* 04. Emergency FAQ Accordion */}
         <section className={styles.faqSection} aria-labelledby="faq-title">
-          <div className={styles.faqHeader}>
+          <EditorialReveal className={styles.faqHeader} y={18}>
             <h2 id="faq-title">{data.faqTitle}</h2>
             <p>{data.faqSubtitle}</p>
-          </div>
+          </EditorialReveal>
 
           <div className={styles.faqList}>
             {data.faqs.map((faq, index) => (
-              <details key={faq.question} className={styles.faqItem} open={index === 0}>
-                <summary className={styles.faqSummary}>{faq.question}</summary>
-                <div className={styles.faqContent}>
-                  <p>{faq.answer}</p>
-                </div>
-              </details>
+              <EditorialReveal key={faq.question} delay={index * 0.04} y={14}>
+                <details className={styles.faqItem} open={index === 0}>
+                  <summary className={styles.faqSummary}>{faq.question}</summary>
+                  <div className={styles.faqContent}>
+                    <p>{faq.answer}</p>
+                  </div>
+                </details>
+              </EditorialReveal>
             ))}
           </div>
         </section>
 
         {/* 05. Emergency CTA Hotline Block */}
-        <section className={styles.ctaBlock} aria-labelledby="rescue-cta-title">
-          <div className={styles.ctaIconWrap} aria-hidden="true">
-            <LifeBuoy size={36} strokeWidth={1.8} />
-          </div>
+        <EditorialReveal y={20}>
+          <section className={styles.ctaBlock} aria-labelledby="rescue-cta-title">
+            <div className={styles.ctaIconWrap} aria-hidden="true">
+              <LifeBuoy size={36} strokeWidth={1.8} />
+            </div>
 
-          <div className={styles.ctaInfo}>
-            <h2 id="rescue-cta-title">{data.ctaTitle}</h2>
-            <p>{data.ctaSubtitle}</p>
-          </div>
+            <div className={styles.ctaInfo}>
+              <h2 id="rescue-cta-title">{data.ctaTitle}</h2>
+              <p>{data.ctaSubtitle}</p>
+            </div>
 
-          <div className={styles.ctaButtons}>
-            <Link href={routeFor(locale, '/contact?topic=rescue')} className={styles.ctaBtnPrimary}>
-              <span>{data.ctaPrimary}</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <Link href={routeFor(locale, '/transparency')} className={styles.ctaBtnSecondary}>
-              <ShieldCheck size={16} aria-hidden="true" />
-              <span>{data.ctaSecondary}</span>
-            </Link>
-          </div>
-        </section>
+            <div className={styles.ctaButtons}>
+              <Link href={routeFor(locale, '/contact?topic=rescue')} className={`${styles.ctaBtnPrimary} sp-sheen-surface`}>
+                <span>{data.ctaPrimary}</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link href={routeFor(locale, '/transparency')} className={styles.ctaBtnSecondary}>
+                <ShieldCheck size={16} aria-hidden="true" />
+                <span>{data.ctaSecondary}</span>
+              </Link>
+            </div>
+          </section>
+        </EditorialReveal>
       </main>
 
       {/* 06. Standalone SVG heart at the end of /vi/rescue & /en/rescue */}

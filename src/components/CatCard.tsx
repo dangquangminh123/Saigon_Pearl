@@ -18,7 +18,7 @@ export function CatCard({ cat, locale }: { cat: Cat; locale: Locale }) {
   const href = routeFor(locale, `/cats/${cat.slug}`);
 
   return (
-    <article className="cat-card">
+    <article className="cat-card sp-sheen-surface">
       <Link href={href} className="cat-card-image-link" tabIndex={-1} aria-hidden="true">
         <div className="cat-image-wrap">
           <Image

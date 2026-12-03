@@ -4,16 +4,18 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { Heart, Menu, Search, X } from 'lucide-react';
-import { AnimatePresence } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { Locale } from '@/lib/i18n';
 import { routeFor } from '@/lib/i18n';
 import { navigation } from '@/lib/nav';
 import { getDictionary } from '@/lib/dictionaries';
 import { Brand } from './Brand';
 import { SearchDialog } from './SearchDialog';
+import { ScrollProgressRibbon } from './motion/ShapeMotion';
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
+  const shouldReduce = useReducedMotion();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -65,8 +67,20 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               const href = routeFor(locale, path);
               const isActive = pathname === href || (path === '' && pathname === `/${locale}`);
               return (
-                <Link key={key} href={href} className={`nav-link ${isActive ? 'active' : ''}`}>
-                  {t.nav[key]}
+                <Link
+                  key={key}
+                  href={href}
+                  className={`nav-link ${isActive ? 'active' : ''}`}
+                  data-motion-line={shouldReduce ? undefined : 'true'}
+                >
+                  <span>{t.nav[key]}</span>
+                  {isActive && !shouldReduce && (
+                    <motion.span
+                      layoutId="headerNavActiveUnderline"
+                      className="nav-active-underline"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                  )}
                 </Link>
               );
             })}
@@ -96,6 +110,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             </button>
           </div>
         </div>
+        <ScrollProgressRibbon />
 
         {/* Mobile Navigation Drawer & Backdrop */}
         <div

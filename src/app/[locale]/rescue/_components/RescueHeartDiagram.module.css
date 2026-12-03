@@ -117,9 +117,16 @@
   min-width: 0;
   min-height: 0;
   color: var(--tile-color);
-  transition: transform .38s cubic-bezier(.2,.8,.2,1), filter .38s ease;
+  cursor: pointer;
+  outline: none;
+  transition: transform .34s cubic-bezier(0.16, 1, 0.3, 1), filter .3s ease, opacity .26s ease;
   transform-origin: 50% 50%;
   will-change: auto;
+}
+.quadrant:focus-visible {
+  outline: 3px solid var(--earth);
+  outline-offset: 4px;
+  border-radius: 18px;
 }
 
 .topLeft {
@@ -247,6 +254,52 @@
   text-wrap: pretty;
 }
 
+/* Shape_Code_All spotlight sibling dimming + 2-way active quadrant & center heart sync */
+.section[data-active-step] .quadrant {
+  opacity: 0.78;
+  filter: saturate(0.88) brightness(0.96);
+}
+.section[data-active-step='01'] .quadrant[data-heart-step='01'],
+.section[data-active-step='02'] .quadrant[data-heart-step='02'],
+.section[data-active-step='03'] .quadrant[data-heart-step='03'],
+.section[data-active-step='04'] .quadrant[data-heart-step='04'] {
+  opacity: 1;
+  filter: brightness(1.04) saturate(1.06);
+  transform: translateY(-4px) scale(1.015);
+  z-index: 3;
+}
+.section[data-active-step='01'] .quadrant[data-heart-step='01'] .shapeHighlight,
+.section[data-active-step='02'] .quadrant[data-heart-step='02'] .shapeHighlight,
+.section[data-active-step='03'] .quadrant[data-heart-step='03'] .shapeHighlight,
+.section[data-active-step='04'] .quadrant[data-heart-step='04'] .shapeHighlight {
+  opacity: .75;
+}
+.section[data-active-step='01'] .quadrant[data-heart-step='01'] .shapeHighlight::after,
+.section[data-active-step='02'] .quadrant[data-heart-step='02'] .shapeHighlight::after,
+.section[data-active-step='03'] .quadrant[data-heart-step='03'] .shapeHighlight::after,
+.section[data-active-step='04'] .quadrant[data-heart-step='04'] .shapeHighlight::after {
+  opacity: .82;
+  transform: translateX(90%) skewX(-14deg);
+}
+.section[data-active-step='01'] .quadrant[data-heart-step='01'] .quadrantIcon,
+.section[data-active-step='02'] .quadrant[data-heart-step='02'] .quadrantIcon,
+.section[data-active-step='03'] .quadrant[data-heart-step='03'] .quadrantIcon,
+.section[data-active-step='04'] .quadrant[data-heart-step='04'] .quadrantIcon {
+  transform: translateY(-2px) scale(1.09);
+}
+.section[data-active-step] .centerHeart {
+  transform: translate(-50%, -50%) scale(1.042);
+  filter: drop-shadow(0 10px 22px rgba(155, 120, 98, .28));
+}
+.section[data-active-step='01'] .detailRow[data-heart-mobile='01'],
+.section[data-active-step='02'] .detailRow[data-heart-mobile='02'],
+.section[data-active-step='03'] .detailRow[data-heart-mobile='03'],
+.section[data-active-step='04'] .detailRow[data-heart-mobile='04'] {
+  border-color: var(--earth);
+  box-shadow: 0 10px 24px rgba(69, 61, 53, .10);
+  transform: translateY(-2px);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .quadrant:hover { transform: translateY(-4px) scale(1.014); z-index: 2; }
   .quadrant:hover .shapeHighlight { opacity: .75; }
@@ -264,6 +317,7 @@
   aspect-ratio: 2337 / 2062;
   transform: translate(-50%, -50%);
   filter: drop-shadow(0 6px 14px rgba(69,61,53,.18));
+  transition: transform .34s cubic-bezier(0.16, 1, 0.3, 1), filter .3s ease;
   pointer-events: none;
 }
 .heartLayer {
@@ -374,6 +428,8 @@
     border-radius: 14px;
     box-shadow: 0 5px 14px rgba(69,61,53,.04);
     color: #453D35;
+    cursor: pointer;
+    transition: transform .22s cubic-bezier(0.16, 1, 0.3, 1), border-color .2s ease, box-shadow .2s ease;
   }
   .detailRow svg { color: #9B7862; width: 21px; height: 21px; flex: 0 0 auto; margin-top: 2px; }
   .detailRow h3 { font-size: 14px; font-weight: 800; line-height: 1.35; margin: 0 0 5px; }

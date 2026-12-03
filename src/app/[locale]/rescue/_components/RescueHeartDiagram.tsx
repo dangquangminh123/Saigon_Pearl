@@ -37,10 +37,15 @@ export function RescueHeartDiagram({ locale }: { locale: Locale }) {
           <div className={styles.diagram} role="group" aria-label={copy.diagramLabel}>
             {rescueHeartSteps.map((step, index) => {
               const Icon = ICONS[step.icon];
+              const stepCode = String(index + 1).padStart(2, '0');
               return (
                 <article
                   key={step.id}
                   className={`${styles.quadrant} ${styles[step.position]}`}
+                  data-heart-step={stepCode}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`${step.title[locale]}: ${step.description[locale]}`}
                   style={{ '--step-index': index } as CSSProperties}
                 >
                   <div className={styles.shapeStack} aria-hidden="true">
@@ -75,10 +80,18 @@ export function RescueHeartDiagram({ locale }: { locale: Locale }) {
 
         {/* The same copy is shown in readable cards only when the heart is small. */}
         <div className={styles.mobileDetails} aria-label={copy.mobileMore}>
-          {rescueHeartSteps.map((step) => {
+          {rescueHeartSteps.map((step, index) => {
             const Icon = ICONS[step.icon];
+            const stepCode = String(index + 1).padStart(2, '0');
             return (
-              <div key={step.id} className={styles.detailRow}>
+              <div
+                key={step.id}
+                className={styles.detailRow}
+                data-heart-mobile={stepCode}
+                tabIndex={0}
+                role="button"
+                aria-label={`${step.title[locale]}: ${step.description[locale]}`}
+              >
                 <Icon aria-hidden="true" size={21} strokeWidth={1.8} />
                 <div>
                   <h3>{step.title[locale]}</h3>
@@ -88,6 +101,7 @@ export function RescueHeartDiagram({ locale }: { locale: Locale }) {
             );
           })}
         </div>
+        <span className={styles.srOnly} data-heart-live aria-live="polite" aria-atomic="true" />
       </div>
     </section>
   );

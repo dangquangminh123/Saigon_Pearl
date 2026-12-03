@@ -78,7 +78,7 @@ export default async function NewsPage({ params }: Props) {
             <NewsReveal className={styles.featuredGrid}>
               <Link
                 href={routeFor(locale, `/news/${featured.slug}`)}
-                className={styles.featuredImageWrap}
+                className={`${styles.featuredImageWrap} sp-sheen-surface`}
                 aria-label={featured.title[locale]}
               >
                 <Image
@@ -153,18 +153,20 @@ export default async function NewsPage({ params }: Props) {
           </NewsReveal>
           <div className={styles.galleryGrid}>
             {galleryImages.map((src, index) => (
-              <figure key={src} className={styles.galleryFigure}>
-                <div className={styles.galleryImageWrap}>
-                  <Image
-                    src={src}
-                    alt={`${copy.imagePlaceholder}: ${copy.galleryCaptions[index]}`}
-                    fill
-                    sizes="(max-width: 700px) 100vw, 32vw"
-                    className={styles.coverImage}
-                  />
-                </div>
-                <figcaption>{copy.galleryCaptions[index]}</figcaption>
-              </figure>
+              <NewsReveal key={src}>
+                <figure className={styles.galleryFigure}>
+                  <div className={`${styles.galleryImageWrap} sp-sheen-surface`}>
+                    <Image
+                      src={src}
+                      alt={`${copy.imagePlaceholder}: ${copy.galleryCaptions[index]}`}
+                      fill
+                      sizes="(max-width: 700px) 100vw, 32vw"
+                      className={styles.coverImage}
+                    />
+                  </div>
+                  <figcaption>{copy.galleryCaptions[index]}</figcaption>
+                </figure>
+              </NewsReveal>
             ))}
           </div>
           <p className={styles.galleryNotice}>{copy.galleryNotice}</p>
@@ -173,7 +175,7 @@ export default async function NewsPage({ params }: Props) {
 
       {/* 6. Community CTA; real routes, no fake donation form */}
       <section className={styles.ctaSection} aria-labelledby="news-cta-title">
-        <div className={`${styles.container} ${styles.ctaInner}`}>
+        <NewsReveal className={`${styles.container} ${styles.ctaInner}`}>
           <div>
             <p className={styles.eyebrow}>{copy.ctaEyebrow}</p>
             <h2 id="news-cta-title">{copy.ctaTitle}</h2>
@@ -192,7 +194,7 @@ export default async function NewsPage({ params }: Props) {
           <div className={styles.ctaIcon} aria-hidden="true">
             <PawPrint size={86} strokeWidth={1.15} />
           </div>
-        </div>
+        </NewsReveal>
       </section>
     </div>
   );

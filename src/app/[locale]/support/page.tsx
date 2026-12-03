@@ -7,6 +7,8 @@ import { getDictionary } from '@/lib/dictionaries';
 import { pageMetadata } from '@/lib/site';
 import { PageIntro, SectionIntro, ButtonLink } from '@/components/Ui';
 import { VerifiedDonationQR } from '@/components/VerifiedDonationQR';
+import { EditorialReveal } from '@/components/motion/EditorialMotion';
+import { ShapeSpotlightGroup, ShapeSpotlightItem } from '@/components/motion/ShapeMotion';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -28,19 +30,26 @@ export default async function SupportPage({ params }: Props) {
       <PageIntro eyebrow={t.support.eyebrow} title={t.support.title} description={t.support.description} />
       <section className="page-content">
         <div className="container">
-          <SectionIntro title={t.support.supportTitle} />
-          <div className="value-grid">
+          <EditorialReveal y={18}>
+            <SectionIntro title={t.support.supportTitle} />
+          </EditorialReveal>
+          <ShapeSpotlightGroup count={t.support.ways.length} className="value-grid">
             {t.support.ways.map((item, i) => {
               const Icon = icons[i];
               return (
-                <div className="value-card" key={item.title}>
+                <ShapeSpotlightItem
+                  className="value-card"
+                  key={item.title}
+                  index={i}
+                  label={`${item.title}: ${item.description}`}
+                >
                   <div className="value-icon"><Icon size={27} aria-hidden="true" /></div>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
-                </div>
+                </ShapeSpotlightItem>
               );
             })}
-          </div>
+          </ShapeSpotlightGroup>
 
           {/* Fail-closed Cryptographically Verified Donation QR */}
           <VerifiedDonationQR locale={locale} />
@@ -49,7 +58,7 @@ export default async function SupportPage({ params }: Props) {
 
       <section className="soft-section">
         <div className="container two-column">
-          <div>
+          <EditorialReveal y={20}>
             <p className="eyebrow">{t.home.eyebrow}</p>
             <h2 className="content-heading">{t.support.principlesTitle}</h2>
             <ul className="principle-list">
@@ -60,8 +69,8 @@ export default async function SupportPage({ params }: Props) {
             <div className="inline-cta">
               <ButtonLink href={routeFor(locale, '/transparency')} arrow>{t.support.cta}</ButtonLink>
             </div>
-          </div>
-          <div className="photo-large">
+          </EditorialReveal>
+          <EditorialReveal className="photo-large sp-sheen-surface" delay={0.08} y={20}>
             <Image
               src="/images/cta-care.webp"
               alt={locale === 'vi' ? 'Ảnh minh họa chăm sóc mèo cộng đồng' : 'Illustrative photo of community cat care'}
@@ -69,7 +78,7 @@ export default async function SupportPage({ params }: Props) {
               sizes="(max-width: 991px) 92vw, 44vw"
               className="cover-image"
             />
-          </div>
+          </EditorialReveal>
         </div>
       </section>
     </>
