@@ -6,10 +6,9 @@ export const navigation = [
   { key: 'news', path: '/news' },
   { key: 'contact', path: '/contact' },
   { key: 'cats', path: '/cats' },
-  { key: 'support', path: '/support' },
 ] as const;
 
 export const staticPaths = [
   '', '/about', '/cats', '/adopt', '/get-involved',
-  '/support', '/transparency', '/news', '/contact',
+  '/transparency', '/news', '/contact',
 ] as const;

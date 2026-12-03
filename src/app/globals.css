@@ -1080,8 +1080,10 @@ img { display: block; }
 }
 .action-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1040px;
+  margin-inline: auto;
+  gap: 20px;
 }
 .action-card {
   display: grid;
@@ -2543,13 +2545,6 @@ body:has([data-page="community-stories"]) .site-footer,
 body:has([data-page="community-article"]) .site-header,
 body:has([data-page="community-article"]) .site-footer {
   background-color: #F7F4EE;
-}
-body:has([data-page="our-story"]) .header-donate,
-body:has([data-page="adopt-services"]) .header-donate,
-body:has([data-page="get-involved"]) .header-donate,
-body:has([data-page="community-stories"]) .header-donate,
-body:has([data-page="community-article"]) .header-donate {
-  box-shadow: 0 4px 14px rgba(69, 61, 53, .13);
 }
 body:has([data-page="our-story"]) .mobile-nav,
 body:has([data-page="adopt-services"]) .mobile-nav,

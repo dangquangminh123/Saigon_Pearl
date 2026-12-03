@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
-import { Heart, Menu, Search, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { Locale } from '@/lib/i18n';
 import { routeFor } from '@/lib/i18n';
@@ -54,8 +54,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     };
   }, [menuOpen]);
 
-  // Menu items filter (matching editorial header bar; /cats & /support stay in hero/CTA & mobile drawer)
-  const menuNav = navigation.filter((item) => item.key !== 'support' && item.key !== 'cats');
+  // Menu items filter (matching editorial header bar; /cats stays in hero/CTA & mobile drawer)
+  const menuNav = navigation.filter((item) => item.key !== 'cats');
 
   return (
     <>
@@ -94,10 +94,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <button type="button" className="icon-button search-button" onClick={() => setSearchOpen(true)} aria-label={t.nav.search}>
               <Search size={18} strokeWidth={2} />
             </button>
-            <Link href={routeFor(locale, '/support')} className="header-donate">
-              <Heart size={14} fill="currentColor" aria-hidden="true" />
-              <span>{t.nav.donate}</span>
-            </Link>
             <button
               type="button"
               className="icon-button mobile-menu-toggle"
@@ -140,14 +136,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             })}
           </div>
           <div className="mobile-nav-footer">
-            <Link
-              href={routeFor(locale, '/support')}
-              className="mobile-nav-donate-btn"
-              onClick={() => setMenuOpen(false)}
-            >
-              <Heart size={16} fill="currentColor" aria-hidden="true" />
-              <span>{t.nav.donate}</span>
-            </Link>
             <div className="mobile-lang-switch">
               <span className="mobile-lang-label">{t.nav.language}:</span>
               <Link href={localeLink('vi')} className={locale === 'vi' ? 'is-current' : ''} onClick={() => setMenuOpen(false)}>VI</Link>

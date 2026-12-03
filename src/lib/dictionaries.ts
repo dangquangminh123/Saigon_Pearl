@@ -22,9 +22,9 @@ export const dictionaries = {
     },
     nav: {
       home: 'Trang chủ', story: 'Câu chuyện', cats: 'Các bé mèo',
-      adopt: 'Nhận nuôi', join: 'Tham gia cùng chúng tôi', support: 'Ủng hộ', transparency: 'Minh bạch',
+      adopt: 'Nhận nuôi', join: 'Tham gia cùng chúng tôi', transparency: 'Minh bạch',
       news: 'Tin tức', contact: 'Liên hệ', search: 'Tìm kiếm', menu: 'Mở menu',
-      close: 'Đóng menu', language: 'Chọn ngôn ngữ', donate: 'Ủng hộ',
+      close: 'Đóng menu', language: 'Chọn ngôn ngữ',
     },
     home: {
       announcement: 'Một cộng đồng nhỏ, thật nhiều yêu thương dành cho những bé mèo cần giúp đỡ.',
@@ -62,7 +62,6 @@ export const dictionaries = {
       actionsTitle: 'Những hành động thiết thực bạn có thể bắt đầu ngay',
       actions: [
         { title: 'Nhận nuôi một bé mèo', description: 'Cho các bé một cơ hội thứ hai trong cuộc đời.', cta: 'Tìm hiểu nhận nuôi' },
-        { title: 'Ủng hộ các bé mèo', description: 'Hỗ trợ thức ăn, chăm sóc y tế và nhu cầu hàng ngày.', cta: 'Cách ủng hộ' },
         { title: 'Tham gia cùng chúng tôi', description: 'Làm tình nguyện viên, nuôi dưỡng tạm thời hoặc lan tỏa yêu thương.', cta: 'Cùng tham gia' },
         { title: 'Tin tức mới nhất', description: 'Cập nhật câu chuyện thành công và các hoạt động sắp tới.', cta: 'Đọc bài viết' },
       ],
@@ -147,27 +146,6 @@ export const dictionaries = {
       closingDesc: 'Kể cho cộng đồng biết bạn muốn góp sức như thế nào. Khi có kênh liên hệ chính thức, nhóm sẽ có thể kết nối phù hợp.',
       cta: 'Để lại lời nhắn',
     },
-    support: {
-      eyebrow: 'CHUNG TAY VÌ CÁC BÉ MÈO',
-      title: 'Góp một chút hôm nay, mở ra thêm cơ hội ngày mai.',
-      description: 'Sự hỗ trợ có thể là thức ăn, vật dụng, công sức hoặc đóng góp tài chính khi có kênh xác minh. Không đóng góp nào là quá nhỏ.',
-      supportTitle: 'Những hình thức đồng hành thiết thực',
-      ways: [
-        { title: 'Thức ăn & vật dụng', description: 'Thức ăn phù hợp, cát vệ sinh, khăn lót, lồng vận chuyển và vật dụng theo nhu cầu được công bố.' },
-        { title: 'Chăm sóc sức khỏe', description: 'Hỗ trợ chi phí thú y khi đã có hồ sơ, hóa đơn và đầu mối tiếp nhận rõ ràng.' },
-        { title: 'Thời gian & kỹ năng', description: 'Đưa đón, chụp ảnh, cập nhật nội dung và điều phối tình nguyện.' },
-      ],
-      noPaymentsTitle: 'Chưa mở kênh quyên góp tài chính trên bản demo',
-      noPaymentsDesc: 'Dự án chưa cung cấp tài khoản ngân hàng, ví điện tử hoặc cổng thanh toán đã xác thực. Vui lòng không chuyển tiền dựa trên thông tin không được công bố chính thức.',
-      principlesTitle: 'Mỗi khoản hỗ trợ cần được ghi nhận rõ ràng',
-      principles: [
-        'Công bố đầu mối chịu trách nhiệm và mục đích tiếp nhận.',
-        'Ghi nhận ngày nhận, hạng mục, số tiền/hiện vật theo phạm vi được phép.',
-        'Lưu chứng từ chi phí; đối chiếu số dư và cập nhật định kỳ.',
-        'Tôn trọng sự riêng tư của người ủng hộ và người tiếp nhận.',
-      ],
-      cta: 'Đọc nguyên tắc minh bạch',
-    },
     transparency: {
       eyebrow: 'CÔNG KHAI VÀ MINH BẠCH',
       title: 'Minh bạch để yêu thương đi được thật xa.',
@@ -230,7 +208,6 @@ export const dictionaries = {
       story: ['Câu chuyện cộng đồng', 'Tìm hiểu tầm nhìn, giá trị và tinh thần kết nối cư dân của Saigon Purrs.'],
       adopt: ['Hướng dẫn nhận nuôi', 'Tìm hiểu những bước chuẩn bị để nhận nuôi mèo có trách nhiệm và tạo một mái ấm an toàn.'],
       join: ['Cùng tham gia cộng đồng', 'Đồng hành cùng cộng đồng Saigon Purrs bằng thời gian, kỹ năng, kết nối hoặc hỗ trợ vật dụng.'],
-      support: ['Ủng hộ có trách nhiệm', 'Tìm hiểu các hình thức hỗ trợ cộng đồng mèo và nguyên tắc tiếp nhận đóng góp minh bạch.'],
       transparency: ['Minh bạch hoạt động', 'Nguyên tắc công khai thông tin, chứng từ thu chi và báo cáo của dự án mèo cộng đồng Saigon Purrs.'],
       news: ['Góc chia sẻ kiến thức về mèo', 'Bài viết hữu ích về nhận nuôi, cứu hộ và chăm sóc mèo cộng đồng.'],
       contact: ['Liên hệ Saigon Purrs', 'Liên hệ và kết nối với cộng đồng yêu mèo Saigon Purrs.'],
@@ -257,9 +234,9 @@ export const dictionaries = {
     },
     nav: {
       home: 'Home', story: 'Our Story', cats: 'Our Cats',
-      adopt: 'Adopt', join: 'Join Us', support: 'Support', transparency: 'Transparency',
+      adopt: 'Adopt', join: 'Join Us', transparency: 'Transparency',
       news: 'News', contact: 'Contact', search: 'Search', menu: 'Open menu',
-      close: 'Close menu', language: 'Choose language', donate: 'Support',
+      close: 'Close menu', language: 'Choose language',
     },
     home: {
       announcement: 'One small community, so much love for cats who need a little help.',
@@ -297,7 +274,6 @@ export const dictionaries = {
       actionsTitle: 'Meaningful actions you can take today',
       actions: [
         { title: 'Adopt a Cat', description: 'Give them a second chance at a loving life.', cta: 'Adoption guide' },
-        { title: 'Support Our Cats', description: 'Help with food, medical care, and daily essentials.', cta: 'How to support' },
         { title: 'Join Our Community', description: 'Volunteer, foster temporarily, or spread love.', cta: 'Get involved' },
         { title: 'Latest Stories', description: 'Updates on rescue success stories and upcoming events.', cta: 'Read stories' },
       ],
@@ -382,27 +358,6 @@ export const dictionaries = {
       closingDesc: 'Tell the community how you would like to help. Once official contact channels exist, the team can connect volunteers with suitable needs.',
       cta: 'Prepare a message',
     },
-    support: {
-      eyebrow: 'SUPPORT OUR CATS',
-      title: 'A little help today. More hope tomorrow.',
-      description: 'Support can mean food, supplies, time, skills, or verified financial contributions when an official channel is available. Every kind act matters.',
-      supportTitle: 'Meaningful ways to help',
-      ways: [
-        { title: 'Food & supplies', description: 'Suitable food, litter, clean blankets, carriers, and requested essentials.' },
-        { title: 'Health & veterinary care', description: 'Support documented vet costs once records, invoices, and the receiving contact are verified.' },
-        { title: 'Time & expertise', description: 'Transport, photography, content updates, and volunteer coordination.' },
-      ],
-      noPaymentsTitle: 'No financial donation channel is active in this demo',
-      noPaymentsDesc: 'The project has not provided a verified bank account, e-wallet, or payment gateway. Please do not transfer money based on unofficial payment details.',
-      principlesTitle: 'Every contribution deserves accountability',
-      principles: [
-        'Publish the responsible recipient and purpose of contributions.',
-        'Log the date, type, amount or items received, with appropriate privacy.',
-        'Keep spending receipts, reconcile balances, and report regularly.',
-        'Respect the privacy of donors and beneficiaries.',
-      ],
-      cta: 'Read our transparency principles',
-    },
     transparency: {
       eyebrow: 'OPEN & ACCOUNTABLE',
       title: 'Transparency lets kindness travel further.',
@@ -465,7 +420,6 @@ export const dictionaries = {
       story: ['Our Community Story', 'Learn about the values, vision and neighbor-to-neighbor spirit of Saigon Purrs.'],
       adopt: ['Responsible Cat Adoption', 'How to prepare for responsible cat adoption and create a safe, loving home.'],
       join: ['Get Involved', 'Support the Saigon Purrs community with time, skills, connections and supplies.'],
-      support: ['Support Our Cats', 'Ways to support community cats and principles for transparent, accountable contributions.'],
       transparency: ['Transparency & Accountability', 'How Saigon Purrs plans to record activity, document finances and publish trustworthy reports.'],
       news: ['Cat Care Stories & Guides', 'Practical reading on cat adoption, rescue, and responsible community care.'],
       contact: ['Contact Saigon Purrs', 'Get in touch and connect with the Saigon Purrs cat-loving community.'],

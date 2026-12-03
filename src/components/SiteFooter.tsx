@@ -34,7 +34,7 @@ function BotanicalCorner({ flip = false }: { flip?: boolean }) {
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
-  const footerNav = navigation.filter((item) => item.key !== 'support' && item.key !== 'cats');
+  const footerNav = navigation.filter((item) => item.key !== 'cats');
   const gmailHref = contactEmail ? `mailto:${contactEmail}` : 'mailto:saigonpurrs@gmail.com';
 
   return (

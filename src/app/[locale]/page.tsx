@@ -71,7 +71,6 @@ export default async function HomePage({ params }: Props) {
 
   const actions = [
     { path: '/adopt', image: '/images/cta-adopt.webp' },
-    { path: '/support', image: '/images/cta-care.webp' },
     { path: '/get-involved', image: '/images/cta-community.webp' },
     { path: '/news', image: '/images/cta-news.webp' },
   ];
