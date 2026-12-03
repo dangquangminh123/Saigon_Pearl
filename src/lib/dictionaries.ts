@@ -39,10 +39,8 @@ export const dictionaries = {
       heroStickerB: 'vì một cộng đồng hạnh phúc hơn cho những chú mèo',
       heroStickerC: 'Saigon Purrs!',
       pillars: [
-        { title: 'Cứu hộ & Chăm sóc', description: 'Cứu hộ mèo bị bỏ rơi, chăm sóc y tế và triệt sản.' },
         { title: 'Tìm mái ấm', description: 'Giúp các bé tìm được gia đình yêu thương.' },
         { title: 'Cộng đồng', description: 'Kết nối những cư dân cùng chung tay tạo nên sự thay đổi.' },
-        { title: 'Ủng hộ', description: 'Sự giúp đỡ của bạn mang đến cuộc sống khỏe mạnh và tươi sáng hơn cho các bé.' },
       ],
       catsEyebrow: 'GẶP MỘT SỐ BÉ MÈO TUYỆT VỜI ĐANG CHỜ GIA ĐÌNH MÃI MÃI.',
       catsTitle: 'Những bé mèo đang tìm mái ấm',
@@ -298,10 +296,8 @@ export const dictionaries = {
       heroStickerB: 'for a happier community for the cats of',
       heroStickerC: 'Saigon Purrs!',
       pillars: [
-        { title: 'Rescue & Care', description: 'Rescue abandoned cats, medical care and sterilization.' },
         { title: 'Find a Home', description: 'Helping cats find loving families.' },
         { title: 'Community', description: 'Connecting residents together to create meaningful change.' },
-        { title: 'Support', description: 'Your help brings a healthy and brighter life to the cats.' },
       ],
       catsEyebrow: 'MEET SOME WONDERFUL CATS WAITING FOR THEIR FOREVER FAMILIES.',
       catsTitle: 'Cats looking for a forever home',

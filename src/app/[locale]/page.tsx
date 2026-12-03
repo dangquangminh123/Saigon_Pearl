@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/site';
 import { cats } from '@/data/cats';
 import { CatCard } from '@/components/CatCard';
 import { ButtonLink, SectionIntro } from '@/components/Ui';
-import { RescueCareIcon, FindHomeIcon, CommunityIcon, SupportHandsIcon } from '@/components/PillarIcons';
+import { FindHomeIcon, CommunityIcon } from '@/components/PillarIcons';
 import { HomeCommunityWheel } from '@/components/sections/HomeCommunityWheel/HomeCommunityWheel';
 import { EditorialReveal, FloatingBadge } from '@/components/motion/EditorialMotion';
 import { CountUpStat } from '@/components/motion/ShapeMotion';
@@ -67,7 +67,7 @@ export default async function HomePage({ params }: Props) {
   const locale: Locale = value;
   const t = getDictionary(locale);
 
-  const pillarIcons = [RescueCareIcon, FindHomeIcon, CommunityIcon, SupportHandsIcon];
+  const pillarIcons = [FindHomeIcon, CommunityIcon];
 
   const actions = [
     { path: '/adopt', image: '/images/cta-adopt.webp' },
@@ -152,12 +152,12 @@ export default async function HomePage({ params }: Props) {
         </FloatingBadge>
       </section>
 
-      {/* 2. Four Pillars */}
-      <section className="pillars-section" aria-label={locale === 'vi' ? 'Bốn giá trị cộng đồng' : 'Four community pillars'}>
+      {/* 2. Two Core Pillars (Find a Home & Community) */}
+      <section className="pillars-section" aria-label={locale === 'vi' ? 'Giá trị cộng đồng' : 'Community pillars'}>
         <div className="container pillars-grid">
           {t.home.pillars.map((item, index) => {
             const Icon = pillarIcons[index];
-            const pillarLinks = ['/rescue', '/adopt', '/about', '/support'];
+            const pillarLinks = ['/adopt', '/about'];
             return (
               <EditorialReveal key={item.title} delay={index * 0.07} y={22} className="pillar-cell">
                 <Link
